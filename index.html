@@ -145,6 +145,21 @@ button.streak{min-height:44px}
 .coupon.used{opacity:.55}
 .gapline{font-size:24px;font-weight:800;line-height:1.6;margin:0 0 16px}
 .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--rosa);color:var(--rosa);text-align:center;padding:0 6px}
+/* conversations */
+.talk{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bub{max-width:86%;padding:10px 14px;border-radius:20px;background:var(--card);border:2px solid var(--line);text-align:left;font-size:19px;line-height:1.3;transition:transform 160ms var(--ease-out),border-color 160ms ease,background-color 160ms ease}
+.bub small{display:block;font-size:13px;font-weight:800;color:var(--mute);margin-bottom:2px}
+.bub.me{align-self:flex-end;background:var(--sel);border-bottom-right-radius:6px}
+.bub:not(.me){border-bottom-left-radius:6px}
+.bub.now{border-color:var(--rosa);transform:scale(1.02)}
+.bub{background-color:#fffaf0}.bub.me{background-color:#ffe9a8}
+:root[data-theme=dark] .bub{background-color:#2a2118}:root[data-theme=dark] .bub.me{background-color:#4a3612}
+.tcard{background-color:#fffaf0}:root[data-theme=dark] .tcard{background-color:#2a2118}
+.bub:active{transform:scale(.98)}
+.tcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+.tcard .em{font-size:34px;flex:none}
+.tcard b{display:block;font-size:20px}
+.q-opts{display:grid;gap:10px;margin-top:10px}
 details summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
 /* corners: cheat (left) and dark mode (right) */
 .cornerL{position:fixed;top:12px;left:12px;z-index:30;display:flex;gap:8px;align-items:center}
@@ -246,7 +261,7 @@ const KEY = "esp-v2";
 const INTERVAL = [0, 1, 2, 4, 7, 14, 30];          // days until next review, by strength 0-6
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const CHEERS = ["¡Muy bien!", "¡Órale!", "¡Eso!", "¡Qué padre!", "¡Excelente!", "¡Perfecto!"];
-let UNITS = [], LESSONS = [], ITEMS = {}, ALL = [];
+let UNITS = [], LESSONS = [], ITEMS = {}, ALL = [], TALKS = [];
 // Little notes from Ali that pop up on right answers, and bigger ones at the end of a lesson.
 const LOVE = [
   "no confidence but 100% accuracy. sureeee", "\"i don't know spanish\" ok juju 🙄", "lucky guess? sureeee",
@@ -341,10 +356,10 @@ const strength = id => (S.cards[id] ? S.cards[id].box : 0);
 /* ---------------- navigation ---------------- */
 let tab = "home";
 function go(t) {
-  tab = t; window.scrollTo(0, 0);
+  tab = t; window.scrollTo(0, 0); stopTalk();
   $("#nav").classList.remove("hidden");
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ({ home, lessons, walk, words, prizes, more })[t]();
+  ({ home, lessons, walk, words, prizes, more, talks })[t]();
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
 app.addEventListener("click", e => {
@@ -379,6 +394,7 @@ function home() {
          : `<div class="card"><b>You finished every lesson. 🌻</b> Keep listening and reviewing so it sticks.</div>`}
   ${d && nl ? `<button class="big soft" id="newl"><span class="ic" aria-hidden="true">📖</span><span><b>New lesson</b><span>${esc(nl.title)}</span></span></button>` : ""}
   <button class="big gold" id="toWalk"><span class="ic" aria-hidden="true">🎧</span><span><b>Listen on my walk</b><span>Audio lessons for your headphones</span></span></button>
+  ${TALKS.length ? `<button class="big soft" id="toTalks"><span class="ic" aria-hidden="true">💬</span><span><b>Real conversations</b><span>Hear Spanish like it's really spoken</span></span></button>` : ""}
   <h2>Palabra del día<span class="cheat-en">Word of the day</span></h2>
   <div class="card">${itemRow(wotd)}</div>
   <button class="btn ghost" id="myw">📝 See all my words (${learned.length})</button>`;
@@ -386,6 +402,7 @@ function home() {
   if (d && nl) $("#newl").onclick = () => intro(next);
   $("#toWalk").onclick = () => go("walk");
   $("#pts").onclick = () => go("prizes");
+  if ($("#toTalks")) $("#toTalks").onclick = () => go("talks");
   $("#myw").onclick = () => go("words");
 }
 
@@ -744,6 +761,79 @@ function words() {
 }
 
 /* ---------------- SETTINGS ---------------- */
+/* ---------------- CONVERSATIONS ---------------- */
+const TALK_EM = { saludos: "👋", trabajo: "📬", familia: "📷", serestar: "📞", comida: "🌮", diario: "🏠", platicar: "🎉", tradiciones: "🎄" };
+// A conversation opens once the first lesson of its topic is done.
+const talkOpen = d => { const L = LESSONS.find(l => l.unit.id === d.unit); return !L || !!S.done[L.key] || L.idx < S.unlocked - 1; };
+function talks() {
+  const done = S.talks || {};
+  app.innerHTML = `<h1>💬 Pláticas<span class="cheat-en">Conversations</span></h1>
+    <p class="mute">Short, real conversations. Listen first, then answer 3 questions.</p>` +
+    TALKS.map((d, i) => { const open = talkOpen(d), L = LESSONS.find(l => l.unit.id === d.unit);
+      return `<button class="card tcard${open ? "" : " locked"}" data-talk="${i}" ${open ? "" : "disabled"}><span class="em" aria-hidden="true">${TALK_EM[d.unit] || "💬"}</span>
+      <span style="flex:1"><b>${esc(d.title)}</b><span class="small mute">${open ? esc(d.scene) : `🔒 Finish “${esc(L.title)}” to open`}</span></span>
+      ${done[d.id] ? `<span aria-label="Done" style="font-size:24px">✅</span>` : ""}</button>`; }).join("");
+  app.querySelectorAll("[data-talk]").forEach(b => b.onclick = () => talk(+b.dataset.talk));
+}
+let talkAudio = null;
+function stopTalk() { if (talkAudio) { talkAudio.pause(); talkAudio = null; } }
+function talk(i) {
+  const d = TALKS[i]; stopTalk(); window.scrollTo(0, 0);
+  $("#nav").classList.add("hidden");
+  app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><span class="mute small">Conversation</span></div>
+    <h1>${esc(d.title)}</h1><p class="mute" style="margin-top:-4px">${esc(d.scene)}</p>
+    <button class="btn" id="playAll">▶ Play the conversation</button>
+    <div class="talk">${d.lines.map((l, n) => `<button class="bub${l.me ? " me" : ""}" data-line="${n}"><small>${esc(l.who === "Julia" ? (S.name || "Julia") : l.who)}</small>${esc(l.es)}<span class="cheat-en">${esc(l.en)}</span></button>`).join("")}</div>
+    <p class="mute small" style="text-align:center">Tap any line to hear it again.</p>
+    <button class="btn gold" id="toQuiz">I listened. Ask me questions!</button>`;
+  $("#back").onclick = () => { stopTalk(); go("talks"); };
+  const bubs = [...app.querySelectorAll(".bub")], mark = n => bubs.forEach((b, k) => b.classList.toggle("now", k === n));
+  app.querySelectorAll("[data-line]").forEach(b => b.onclick = () => {
+    stopTalk(); const n = +b.dataset.line; mark(n);
+    talkAudio = new Audio(`audio/d-${d.id}-${n}.mp3`); talkAudio.playbackRate = S.speed; talkAudio.play().catch(() => speakFallback(d.lines[n].es));
+    talkAudio.onended = () => mark(-1);
+  });
+  $("#playAll").onclick = () => {
+    if (talkAudio && !talkAudio.paused) { stopTalk(); mark(-1); $("#playAll").textContent = "▶ Play the conversation"; return; }
+    stopTalk(); const a = talkAudio = new Audio(`audio/d-${d.id}.mp3`); a.playbackRate = S.speed;
+    $("#playAll").textContent = "❚❚ Pause";
+    a.ontimeupdate = () => { let n = -1; d.lines.forEach((l, k) => { if (a.currentTime >= l.t) n = k; }); if (!bubs[n] || !bubs[n].classList.contains("now")) { mark(n); if (bubs[n]) bubs[n].scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
+    a.onended = () => { mark(-1); $("#playAll").textContent = "▶ Play it again"; };
+    a.play().catch(() => {});
+  };
+  $("#toQuiz").onclick = () => { stopTalk(); talkQuiz(i, 0, 0); };
+}
+function talkQuiz(i, k, right) {
+  const d = TALKS[i];
+  if (k >= d.questions.length) {
+    const pts = right * 10, first = !(S.talks || {})[d.id];
+    if (pts) addXp(pts);
+    if (right >= 2) { (S.talks = S.talks || {})[d.id] = true; save(); }
+    app.innerHTML = `<p class="done-big">${right === 3 ? "¡Perfecto!" : right === 2 ? "¡Muy bien!" : "¡Casi!"}</p><div class="done-in">
+      <h1 style="text-align:center">${right} of 3 right</h1>
+      <p class="mute" style="text-align:center">${right >= 2 ? `+${pts} points. ${first ? "Conversation complete! ✅" : ""}` : "Listen once more and try again. Tap the lines you missed."}</p>
+      ${right >= 2 ? `<div class="card note-big"><b>💌 from ali</b>${esc(pick(LOVE_BIG))}</div>` : ""}
+      <button class="btn" id="again">${right >= 2 ? "Listen again" : "Try again"}</button>
+      <button class="btn ghost" id="more">More conversations</button></div>`;
+    $("#again").onclick = () => talk(i); $("#more").onclick = () => go("talks");
+    if (right >= 2) confetti();
+    return;
+  }
+  const q = d.questions[k], opts = shuffle([q.a].concat(q.wrong));
+  app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><div class="bar"><div style="width:${k / d.questions.length * 100}%"></div></div></div>
+    <p class="qkind">${esc(d.title)} · question ${k + 1} of ${d.questions.length}</p><p class="qtext">${esc(q.q)}</p>
+    <button class="btn ghost" id="replay" style="margin-top:0">🔊 Hear the conversation again</button>
+    <div class="q-opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  $("#back").onclick = () => { stopTalk(); go("talks"); };
+  $("#replay").onclick = () => { stopTalk(); talkAudio = new Audio(`audio/d-${d.id}.mp3`); talkAudio.playbackRate = S.speed; talkAudio.play().catch(() => {}); };
+  app.querySelectorAll(".opt").forEach(o => o.onclick = () => {
+    const ok = o.dataset.v === q.a; ding(ok); stopTalk();
+    app.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.v === q.a) x.classList.add("right"); });
+    if (!ok) o.classList.add("wrong");
+    setTimeout(() => talkQuiz(i, k + 1, right + (ok ? 1 : 0)), ok ? 700 : 1500);
+  });
+}
+
 /* ---------------- PRIZES ---------------- */
 function prizes() {
   const b = bal(), C = S.coupons || [];
@@ -906,7 +996,8 @@ $("#shame").onclick = e => { if (e.target.id === "shame") closeShame(); };
 new Image().src = "kanye-happy.jpg";
 
 /* ---------------- boot ---------------- */
-fetch("content.json").then(r => r.json()).then(units => {
+Promise.all([fetch("content.json").then(r => r.json()), fetch("dialogues.json").then(r => r.json()).catch(() => [])]).then(([units, talks]) => {
+  TALKS = talks;
   UNITS = units; let idx = 0;
   UNITS.forEach(u => u.lessons.forEach((l, li) => {
     l.idx = idx; LESSONS.push({ idx, key: u.id + "-" + li, title: l.title, tip: l.tip, items: l.items, unit: u, review: !!l.review }); idx++;
