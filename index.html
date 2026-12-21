@@ -143,6 +143,8 @@ button.streak{min-height:44px}
 .coupon{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .coupon .btn{width:auto;margin:0;min-height:44px;padding:0 14px;font-size:15px}
 .coupon.used{opacity:.55}
+.gapline{font-size:24px;font-weight:800;line-height:1.6;margin:0 0 16px}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--rosa);color:var(--rosa);text-align:center;padding:0 6px}
 details summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
 /* corners: cheat (left) and dark mode (right) */
 .cornerL{position:fixed;top:12px;left:12px;z-index:30;display:flex;gap:8px;align-items:center}
@@ -184,6 +186,29 @@ body.cheating .cheat-en{display:block}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:20}
 @keyframes fall{to{transform:translateY(106vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.bar>div{transition:none}}
+/* motion polish: strong ease-out, short, only where it gives feedback or bridges a change */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+.btn,.big{transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out)}
+.opt,.tile,.corner,button.streak,nav button,.choice button,.go,.wbtn,.play,.bigplay,.count{transition:transform 140ms var(--ease-out),background-color 160ms ease,border-color 160ms ease}
+.opt:active,.tile:active,.corner:active,button.streak:active,nav button:active,.choice button:active,.go:active,.wbtn:active,.play:active,.bigplay:active,.count:active{transform:scale(.97)}
+.sheet:not(.hidden){animation:sheetUp 320ms var(--ease-drawer)}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+.modal:not(.hidden){animation:fadeIn 200ms ease}
+.modal:not(.hidden)>*{animation:popIn 260ms var(--ease-out)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong,.shake{animation:shake 320ms var(--ease-out)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+@keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.done-big,.done-in>*{animation:rise 420ms var(--ease-out) backwards}
+.done-big{animation:pop 520ms cubic-bezier(.34,1.56,.64,1) backwards}
+.done-in>*:nth-child(1){animation-delay:120ms}.done-in>*:nth-child(2){animation-delay:170ms}.done-in>*:nth-child(3){animation-delay:240ms}
+.done-in>*:nth-child(4){animation-delay:300ms}.done-in>*:nth-child(5){animation-delay:380ms}.done-in>*:nth-child(n+6){animation-delay:440ms}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.sheet:not(.hidden),.modal:not(.hidden)>*,.opt.wrong,.shake,.done-big,.done-in>*{animation:fadeIn 200ms ease}
+  .opt:active,.tile:active,.corner:active,button.streak:active,nav button:active,.choice button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -276,6 +301,21 @@ function play(id) {
   a.playbackRate = S.speed; cur = a;
   a.play().catch(() => speakFallback(it.es));
 }
+// Tiny right/wrong sounds (made in code, no files). Can be turned off in Settings.
+let AC = null;
+function actx() { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = AC || new C(); if (AC.state === "suspended") AC.resume(); return AC; }
+function ding(ok) {
+  if (S.sounds === false) return;
+  try {
+    const a = actx(); if (!a) return; const t = a.currentTime + .01;
+    (ok ? [[880, 0, .09], [1318.5, .08, .16]] : [[196, 0, .16], [174.6, .1, .2]]).forEach(([f, d, len]) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = ok ? "sine" : "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(ok ? .18 : .14, t + d + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d + len);
+      o.connect(g).connect(a.destination); o.start(t + d); o.stop(t + d + len + .02);
+    });
+  } catch (e) {}
+}
 function speakFallback(text) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
@@ -327,7 +367,7 @@ function home() {
   const goalMet = xpToday >= S.goal;
   // One main button: review first if words are waiting, otherwise the next lesson.
   const main = d ? { t: "Start today's practice", s: `Review ${Math.min(d, 15)} ${d === 1 ? "word" : "words"} · about ${Math.max(1, Math.round(Math.min(d, 15) * .25))} min`, f: startReview }
-    : nl ? { t: S.done[LESSONS[0].key] ? "Start today's practice" : "Start my first lesson", s: `New lesson: ${nl.title} · about 5 min`, f: () => intro(next) }
+    : nl ? { t: S.done[LESSONS[0].key] ? "Start today's practice" : "Start my first lesson", s: nl.review ? `⭐ Checkpoint: ${nl.unit.title} · about 5 min` : `New lesson: ${nl.title} · about 5 min`, f: () => intro(next) }
     : null;
   app.innerHTML = `
   <div class="hello"><h1>${hi}, ${esc(S.name)}!<span class="cheat-en">${h < 12 ? "Good morning" : h < 19 ? "Good afternoon" : "Good evening"}, ${esc(S.name)}!</span></h1>
@@ -357,7 +397,7 @@ function lessons() {
       u.lessons.map(l => {
         const L = LESSONS[l.idx], open = l.idx < S.unlocked || S.done[L.key];
         const st = S.done[L.key] ? "done" : l.idx === firstOpen && open ? "now" : "";
-        return `<div class="lrow"><span class="dot ${st}">${S.done[L.key] ? "✓" : l.idx + 1}</span><div><b>${esc(l.title)}</b><div class="mute small">${l.items.length} phrases</div></div>
+        return `<div class="lrow"><span class="dot ${st}">${S.done[L.key] ? "✓" : l.idx + 1}</span><div><b>${esc(l.title)}</b><div class="mute small">${L.review ? "⭐ Checkpoint quiz" : l.items.length + " phrases"}</div></div>
           ${open ? `<button class="go" data-l="${l.idx}">${S.done[L.key] ? "Again" : "Start"}</button>` : `<span class="mute small" style="margin-left:auto">🔒</span>`}</div>`;
       }).join("") + `</div>`).join("");
   app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => intro(+b.dataset.l));
@@ -365,6 +405,16 @@ function lessons() {
 
 function intro(i) {
   const L = LESSONS[i];
+  if (L.review) {
+    $("#nav").classList.add("hidden"); window.scrollTo(0, 0);
+    app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><span class="mute small">${esc(L.unit.title)} · Checkpoint</span></div>
+      <h1>⭐ Repaso<span class="cheat-en">Review</span></h1>
+      <div class="card tip"><b>Checkpoint</b>Everything from “${esc(L.unit.title)}”, mixed with phrases from earlier topics. No new words, and no multiple choice shortcuts. Get 8 out of 10 right the first time to pass.</div>
+      <button class="btn" id="go">Start the checkpoint</button>`;
+    $("#back").onclick = () => go("lessons");
+    $("#go").onclick = () => runLesson(i);
+    return;
+  }
   $("#nav").classList.add("hidden"); window.scrollTo(0, 0);
   app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><span class="mute small">${esc(L.unit.title)} · Lesson ${i + 1}</span></div>
     <h1>${esc(L.title)}</h1><p class="cheat-en" style="margin-top:-4px">${esc(L.unit.en)}</p>
@@ -385,7 +435,44 @@ function others(it, n, field) {
   return out;
 }
 const toks = s => s.split(" ");
+// Near-miss wrong answers: same phrase with one small thing wrong (gender, ser/estar, a swapped word,
+// word order), so you can only pick the right one if you really learned it.
+const FLIP = { el: "la", la: "el", los: "las", las: "los", un: "una", una: "un", buenos: "buenas", buenas: "buenos",
+  mi: "mis", mis: "mi", tu: "tus", tus: "tu", su: "sus", sus: "su", este: "esta", esta: "este", es: "está", está: "es",
+  soy: "estoy", estoy: "soy", eres: "estás", estás: "eres", son: "están", están: "son", del: "de la", al: "a la",
+  tengo: "tiene", tiene: "tengo", me: "te", te: "me", muy: "mucho", mucho: "muy", hace: "hay", hay: "hace", qué: "que", cómo: "como" };
+const split = w => { const m = w.match(/^([¿¡]*)(.*?)([?!.,]*)$/); return [m[1], m[2], m[3]]; };
+const keepCase = (from, to) => from[0] && from[0] === from[0].toUpperCase() && from[0] !== from[0].toLowerCase() ? to[0].toUpperCase() + to.slice(1) : to;
+function nearMiss(it, n) {
+  const w = toks(it.es), real = new Set([loose(it.es)]), out = [], add = s => { const k = loose(s); if (!real.has(k) && !out.some(o => loose(o) === k)) out.push(s); };   // never differ only by accents
+  const lesson = LESSONS.find(L => L.items.includes(it)), unit = lesson ? lesson.unit : null;
+  const pool = (lesson ? lesson.items : []).concat(unit ? unit.lessons.flatMap(l => l.items) : []).filter(x => x !== it);
+  const words = [...new Set(pool.flatMap(x => toks(x.es).map(t => split(t)[1])).filter(t => t.length > 1))];
+  // 1) real phrases from the same lesson that share a word (Buenas tardes / Buenas noches)
+  const share = shuffle(pool.filter(x => toks(x.es).some(t => w.map(y => split(y)[1].toLowerCase()).includes(split(t)[1].toLowerCase()))));
+  // 2) grammar flips  3) one word swapped  4) word order
+  const flips = [], swaps = [], order = [];
+  w.forEach((t, i) => {
+    const [a, core, z] = split(t), lc = core.toLowerCase();
+    const set = (rep) => w.map((u, j) => j === i ? a + keepCase(core, rep) + z : u).join(" ");
+    if (FLIP[lc]) flips.push(set(FLIP[lc]));
+    else if (core.length > 3 && /[oa]s?$/.test(lc) && !/^[A-ZÁÉÍÓÚ]/.test(core.slice(1)) && i > 0) flips.push(set(/os?$/.test(lc) ? core.replace(/o(s?)$/, "a$1") : core.replace(/a(s?)$/, "o$1")));
+    if (core.length > 2) { const r = pick(words.filter(x => x.toLowerCase() !== lc && x.length > 2) || []); if (r) swaps.push(set(r.toLowerCase())); }
+  });
+  if (w.length >= 3) { const i = 1 + Math.floor(Math.random() * (w.length - 2)); const v = w.slice(); [v[i], v[i + 1]] = [v[i + 1], v[i]]; order.push(v.join(" ")); }
+  const mix = shuffle(flips).slice(0, 2).concat(share.slice(0, 1).map(x => x.es), shuffle(swaps).slice(0, 1), order, shuffle(flips).slice(2), share.slice(1).map(x => x.es), shuffle(swaps));
+  for (const s2 of mix) { if (out.length >= n) break; add(s2); }
+  for (const x of others(it, n * 2, "es")) { if (out.length >= n) break; add(x.es); }
+  return out.slice(0, n);
+}
+const IDK = `<button class="btn ghost" id="idk" style="margin-top:14px">🤷 I don't know yet</button>`;
+function sameLesson(it, n) {
+  const L = LESSONS.find(l => l.items.includes(it)), mine = L ? shuffle(L.items.filter(x => x !== it && x.en !== it.en)) : [];
+  return mine.concat(others(it, n, "en").filter(x => !mine.includes(x))).slice(0, n);
+}
 function makeEx(it, kind) {
+  if (kind === "listen-es") return { it, kind: "listen", es: true };
+  if (kind === "gap" && toks(it.es).length < 2) kind = "choose";
   if (kind === "build" && toks(it.es).length < 3) kind = "choose";
   if (kind === "type" && it.es.length > 28) kind = "build";
   return { it, kind };
@@ -398,25 +485,47 @@ function session(exs, mode, onEnd) {
 }
 function runLesson(i) {
   const L = LESSONS[i];
-  const first = shuffle(L.items).map(it => makeEx(it, pick(["listen", "choose"])));
-  const second = shuffle(L.items).map(it => makeEx(it, pick(["build", "type", "speak", "build"])));
+  if (L.review) return runCheckpoint(i);
+  const first = shuffle(L.items).map(it => makeEx(it, pick(["listen", "listen-es", "choose", "choose"])));
+  const second = shuffle(L.items).map(it => makeEx(it, pick(["gap", "build", "type", "type", "gap", "speak"])));
+  // Mix in a few older phrases she already learned, so earlier lessons keep coming back.
+  const old = shuffle(Object.keys(S.cards).filter(id => ITEMS[id] && !L.items.includes(ITEMS[id]))).slice(0, 3)
+    .map(id => makeEx(ITEMS[id], pick(["gap", "type", "choose", "listen-es"])));
+  old.forEach(e => second.splice(Math.floor(Math.random() * (second.length + 1)), 0, e));
   session(first.concat(second), "lesson", () => {
     L.items.forEach(it => learn(it.id));
     S.done[L.key] = true; S.unlocked = Math.max(S.unlocked, i + 2); save();
     finish(`Lesson complete!`, `${L.items.length} new phrases. They'll come back in your reviews so you don't forget them.`);
   });
 }
+function runCheckpoint(i) {
+  const L = LESSONS[i], unitItems = L.unit.lessons.flatMap(l => l.items);
+  const earlier = LESSONS.filter(x => x.idx < i && x.unit !== L.unit).flatMap(x => x.items);
+  const picks = shuffle(unitItems).slice(0, 7).concat(shuffle(earlier).slice(0, 3));
+  const exs = shuffle(picks).map(it => makeEx(it, pick(["gap", "type", "type", "build", "listen-es", "choose"])));
+  const n = exs.length;
+  session(exs, "lesson", () => {
+    const first = n - [...X.missed].filter(id => picks.some(p => p.id === id)).length, pass = first >= Math.ceil(n * .8);
+    picks.forEach(it => learn(it.id));
+    if (pass) { S.done[L.key] = true; S.unlocked = Math.max(S.unlocked, i + 2); }
+    save();
+    finish(pass ? "Checkpoint passed! ⭐" : "Almost there",
+      pass ? `${first} out of ${n} right the first time. The next topic is open.`
+           : `${first} out of ${n} right the first time. You need ${Math.ceil(n * .8)} to pass. Review the lessons in this topic and try again.`);
+  });
+}
 function startReview() {
   const ids = shuffle(due()).slice(0, 15);
-  session(ids.map(id => makeEx(ITEMS[id], pick(["listen", "choose", "type", "build", "speak"]))), "review", () => {
+  session(ids.map(id => makeEx(ITEMS[id], pick(["listen-es", "choose", "gap", "type", "type", "build", "listen"]))), "review", () => {
     finish("Review done!", "Words you knew will wait longer before coming back. Missed ones come back tomorrow.");
   });
 }
 function placement() {
-  const qs = UNITS.map(u => makeEx(pick(u.lessons[0].items.concat(u.lessons[1].items)), "choose"));
+  // Two harder questions per unit (from its second lesson). A unit counts only if both are right.
+  const qs = UNITS.flatMap(u => { const two = shuffle(u.lessons[1].items).slice(0, 2); return [makeEx(two[0], "choose"), makeEx(two[1], pick(["gap", "listen-es"]))]; });
   session(qs, "placement", () => {
     let n = 0;
-    for (const e of X.exs.slice(0, UNITS.length)) { if (X.missed.has(e.it.id)) break; n++; }
+    for (let k = 0; k < UNITS.length; k++) { const a = X.exs[2 * k], b = X.exs[2 * k + 1]; if (X.missed.has(a.it.id) || X.missed.has(b.it.id)) break; n++; }
     S.placed = true;
     S.unlocked = Math.max(1, UNITS.slice(0, n).reduce((a, u) => a + u.lessons.length, 0) + 1);
     save();
@@ -428,21 +537,32 @@ function placement() {
 
 function render() {
   const e = X.exs[X.i], it = e.it;
+  window.scrollTo(0, 0);
   X.cheat = false;
   const pct = X.i / X.exs.length * 100;
   let body = "";
   const head = `<div class="xhead"><button class="x" id="quit" aria-label="Quit">✕</button><div class="bar"><div style="width:${pct}%"></div></div></div>`;
   if (e.kind === "choose") {
-    const opts = shuffle([it].concat(others(it, 3, "es")));
-    body = `<p class="qkind">Choose the Spanish</p><p class="qtext">${esc(it.en)}</p><div class="opts">${opts.map(o => `<button class="opt" data-v="${o.id}">${esc(o.es)}<span class="cheat-en">${esc(o.en)}</span></button>`).join("")}</div>`;
+    const opts = shuffle([it.es].concat(nearMiss(it, 3)));
+    body = `<p class="qkind">Choose the Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">Answer: ${esc(it.es)}</p><div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${IDK}`;
   } else if (e.kind === "listen") {
-    const opts = shuffle([it].concat(others(it, 3, "en")));
-    body = `<p class="qkind">What did you hear?</p><div class="row" style="margin-bottom:18px"><button class="bigplay" data-play="${it.id}" aria-label="Play again">${PLAY}</button><span class="mute">Tap to hear it again</span></div><p class="cheat-en" style="margin:-6px 0 14px">You heard: ${esc(it.es)} = ${esc(it.en)}</p>
-      <div class="opts">${opts.map(o => `<button class="opt" data-v="${o.id}">${esc(o.en)}</button>`).join("")}</div>`;
+    const sp = e.es, opts = sp ? shuffle([it.es].concat(nearMiss(it, 3))) : shuffle([it].concat(sameLesson(it, 3))).map(o => o.en);
+    body = `<p class="qkind">${sp ? "Which one did you hear?" : "What does it mean?"}</p><div class="row" style="margin-bottom:18px"><button class="bigplay" data-play="${it.id}" aria-label="Play again">${PLAY}</button><span class="mute">Tap to hear it again</span></div><p class="cheat-en" style="margin:-6px 0 14px">You heard: ${esc(it.es)} = ${esc(it.en)}</p>
+      <div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${IDK}`;
     setTimeout(() => play(it.id), 250);
+  } else if (e.kind === "gap") {
+    const w = toks(it.es), cand = w.map((t, i) => [i, split(t)[1]]).filter(([, c]) => c.length > 1), k = (cand.find(([, c]) => FLIP[c.toLowerCase()]) && Math.random() < .6 ? cand.filter(([, c]) => FLIP[c.toLowerCase()]) : cand);
+    const [gi, gw] = pick(k), [ga, , gz] = split(w[gi]);
+    const wrong = nearMiss(it, 6).map(s2 => toks(s2)[gi]).filter(Boolean).map(t => split(t)[1]);
+    const opts = shuffle([gw].concat([...new Set(wrong.filter(x => norm(x) !== norm(gw)).concat(FLIP[gw.toLowerCase()] ? [keepCase(gw, FLIP[gw.toLowerCase()])] : []))].slice(0, 3)));
+    e.gap = gw;
+    body = `<p class="qkind">Fill in the missing word</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p>
+      <p class="gapline">${w.map((t, i) => i === gi ? `${esc(ga)}<span class="blank" id="blank">?</span>${esc(gz)}` : esc(t)).join(" ")}</p>
+      <div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${IDK}`;
   } else if (e.kind === "build") {
-    const extra = others(it, 4, "es").flatMap(o => toks(o.es)).filter(w => !toks(it.es).includes(w));
-    const tiles = shuffle(toks(it.es).concat(shuffle([...new Set(extra)]).slice(0, 3)));
+    const mine = toks(it.es), flipT = mine.map(t => { const [a, c, z] = split(t); return FLIP[c.toLowerCase()] ? a + keepCase(c, FLIP[c.toLowerCase()]) + z : null; }).filter(t => t && !mine.includes(t));
+    const extra = others(it, 4, "es").flatMap(o => toks(o.es)).filter(w => !mine.includes(w));
+    const tiles = shuffle(mine.concat(shuffle(flipT).slice(0, 2), shuffle([...new Set(extra)]).slice(0, 4 - Math.min(2, flipT.length))));
     body = `<p class="qkind">Build it in Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p><div class="answer" id="ans"></div><div class="bank" id="bank">${tiles.map((w, k) => `<button class="tile" data-k="${k}">${esc(w)}</button>`).join("")}</div>`;
   } else if (e.kind === "type") {
     body = `<p class="qkind">Type it in Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p>
@@ -462,14 +582,17 @@ function render() {
   btn.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;z-index:8";
   app.appendChild(btn);
   let val = null, built = [];
-  if (e.kind === "choose" || e.kind === "listen") {
+  if (e.kind === "choose" || e.kind === "listen" || e.kind === "gap") {
     btn.textContent = "Check"; btn.disabled = true;
+    const right = e.kind === "gap" ? e.gap : e.kind === "listen" && !e.es ? it.en : it.es;
     app.querySelectorAll(".opt").forEach(o => o.onclick = () => {
       app.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); o.classList.add("sel");
       val = o.dataset.v; btn.disabled = false;
-      if (e.kind === "choose") play(val);
+      if (e.kind === "gap") $("#blank").textContent = val;
     });
-    btn.onclick = () => answer(val === it.id);
+    e.ans = right;
+    btn.onclick = () => answer(norm(val) === norm(right));
+    $("#idk").onclick = () => answer(false);
   } else if (e.kind === "build") {
     btn.textContent = "Check"; btn.disabled = true;
     app.querySelectorAll("#bank .tile").forEach(t => t.onclick = () => {
@@ -507,12 +630,18 @@ function answer(ok, note = "", quiet = false) {
   const e = X.exs[X.i], it = e.it;
   if (X.mode === "review") grade(it.id, ok && !X.missed.has(it.id));
   X.row = ok ? (X.row || 0) + 1 : 0;
-  if (ok) { X.right++; if ((!X.missed.has(it.id) || X.mode !== "placement") && !X.cheat) X.xp += 10; if (!quiet && e.kind !== "listen") play(it.id); }
-  else { X.missed.add(it.id); if (X.mode !== "placement") X.exs.push(makeEx(it, pick(["choose", "listen"]))); }
+  if (ok) { X.right++; if ((!X.missed.has(it.id) || X.mode !== "placement") && !X.cheat) X.xp += quiet ? 5 : 10; if (!quiet && e.kind !== "listen") play(it.id); }
+  else { X.missed.add(it.id); if (X.mode !== "placement") X.exs.push(makeEx(it, pick(["choose", "listen-es", "gap", "type"]))); }
   save();
+  ding(ok);
+  // show which answer was right; wrong picks get a small shake
+  const sel = app.querySelector(".opt.sel");
+  app.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (!ok && e.ans && norm(o.dataset.v) === norm(e.ans)) o.classList.add("right"); });
+  if (sel) sel.classList.add(ok ? "right" : "wrong");
+  else if (!ok) { const box = $("#ans") || $("#typed"); if (box) { box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); } }
   const sh = $("#sheet");
   sh.className = "sheet " + (ok ? "good" : "bad");
-  $("#sheetT").textContent = ok ? pick(CHEERS) : X.mode === "placement" ? "That's OK" : "Almost";
+  $("#sheetT").textContent = ok ? pick(CHEERS) + (X.row >= 3 && X.mode !== "placement" ? `  🔥 ${X.row} in a row!` : "") : X.mode === "placement" ? "That's OK" : "Almost";
   $("#sheetP").textContent = ok ? (X.cheat ? "No points this time, because you peeked. " : "") + (note || `${it.es} = ${it.en}`) : `Correct answer: ${it.es} = ${it.en}`;
   const L = $("#sheetL"), showLove = ok && !X.cheat && X.mode !== "placement" && (X.row % 3 === 0 || Math.random() < .12);
   L.classList.toggle("hidden", !showLove); if (showLove) { let n; do n = pick(LOVE); while (n === L.dataset.last); L.dataset.last = n; L.textContent = "💌 " + n + " — ali"; }
@@ -536,14 +665,14 @@ function finish(title, text, placed) {
       : `<div class="card tear"><img src="mariachi-cry.webp" alt="" style="filter:saturate(1.3)"><div><b>🎉 ¡Ya no llora!</b>His tears are all dry. He's proud of you, ${esc(S.name || "mija")}.</div></div>`;
   }
   window.scrollTo(0, 0);
-  app.innerHTML = `<p class="done-big">${X.mode === "placement" ? "¡Listo!" : "¡Muy bien!"}</p><h1 style="text-align:center">${esc(title)}</h1>
+  app.innerHTML = `<p class="done-big">${X.mode === "placement" ? "¡Listo!" : "¡Muy bien!"}</p><div class="done-in"><h1 style="text-align:center">${esc(title)}</h1>
     <p class="mute" style="text-align:center">${esc(text)}</p>
     ${X.mode === "placement" ? "" : `<div class="stats"><div class="stat">+${X.xp}<small>points</small></div><div class="stat">${Math.round(X.right / Math.max(1, X.exs.length) * 100)}%<small>right first time</small></div><div class="stat">${S.streak}<small>day streak</small></div></div>`}
     ${X.mode === "placement" ? "" : `<div class="card note-big"><b>💌 from ali</b>${esc(pick(LOVE_BIG))}</div>`}
     ${newPrize ? `<button class="card tip" id="toPz" style="width:100%;text-align:left;font-size:inherit"><b>🎁 You can get a prize!</b>${newPrize[0]} ${esc(newPrize[1])}: ${esc(newPrize[2])}. Tap to see your prizes.</button>` : ""}
     ${dried}
     ${goalHit ? `<div class="card tip"><b>Daily goal reached!</b>¡Qué padre, ${esc(S.name)}! You hit today's goal.</div>` : ""}
-    <button class="btn" id="fin">Continue</button>`;
+    <button class="btn" id="fin">Continue</button></div>`;
   $("#fin").onclick = () => go(placed ? "lessons" : "home");
   if ($("#toPz")) $("#toPz").onclick = () => go("prizes");
   if (X.mode !== "placement") confetti();
@@ -663,6 +792,7 @@ function more() {
   <div class="card"><label for="nm"><b>Your name</b></label><input type="text" id="nm" value="${esc(S.name)}" style="margin-top:6px"></div>
   <div class="card"><b>Daily goal</b><div class="choice">${goals.map(([v, t, m]) => `<button data-goal="${v}" class="${S.goal === v ? "on" : ""}">${t}<br><span class="small">${m}</span></button>`).join("")}</div></div>
   <div class="card"><b>Voice speed</b><div class="choice">${[[.75, "🐢 Slow"], [1, "Normal"]].map(([v, t]) => `<button data-speed="${v}" class="${S.speed === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
+  <div class="card"><b>Right / wrong sounds</b><div class="choice">${[[true, "🔔 On"], [false, "🔕 Off"]].map(([v, t]) => `<button data-snd="${v}" class="${(S.sounds !== false) === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
   <div class="card"><b>Back up my progress</b><p class="mute small" style="margin:4px 0 0">Progress is saved on this phone. Tap below, then paste it into Notes to keep it safe.</p>
     <button class="btn" id="copy">📋 Copy my backup</button>
     <p class="small" id="msg" role="status"></p>
@@ -672,6 +802,7 @@ function more() {
   <div class="card"><b>Start over</b><p class="mute small">Erases all progress on this phone.</p><button class="btn ghost" id="reset">Reset everything</button></div>`;
   $("#nm").oninput = e => { S.name = e.target.value.trim() || "Julia"; save(); };
   app.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); app.querySelectorAll("[data-goal]").forEach(x => x.classList.toggle("on", x === b)); });
+  app.querySelectorAll("[data-snd]").forEach(b => b.onclick = () => { S.sounds = b.dataset.snd === "true"; save(); app.querySelectorAll("[data-snd]").forEach(x => x.classList.toggle("on", x === b)); ding(true); });
   app.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => { S.speed = +b.dataset.speed; save(); app.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("on", x === b)); });
   const backup = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   $("#copy").onclick = async () => {
@@ -691,7 +822,7 @@ function welcome() {
   $("#nav").classList.add("hidden");
   app.innerHTML = `<div class="hello" style="margin-top:30px"><h1>¡Hola, ${esc(S.name)}! 🌻</h1></div>
     <div class="card"><p style="margin:0">Spanish the way your family speaks it: Mexican Spanish from Guadalajara, Jalisco. A few minutes a day, plus audio lessons for your route.</p></div>
-    <button class="big" id="pl"><span class="ic" aria-hidden="true">✨</span><span><b>Find my level</b><span>${UNITS.length} quick questions. It's OK to guess.</span></span></button>
+    <button class="big" id="pl"><span class="ic" aria-hidden="true">✨</span><span><b>Find my level</b><span>${UNITS.length * 2} quick questions. Tap “I don't know yet” instead of guessing.</span></span></button>
     <button class="big soft" id="sk"><span class="ic" aria-hidden="true">🌱</span><span><b>Start from the beginning</b><span>Best if Spanish is new to you</span></span></button>`;
   $("#pl").onclick = placement;
   $("#sk").onclick = () => { S.placed = true; save(); go("home"); };
@@ -778,10 +909,13 @@ new Image().src = "kanye-happy.jpg";
 fetch("content.json").then(r => r.json()).then(units => {
   UNITS = units; let idx = 0;
   UNITS.forEach(u => u.lessons.forEach((l, li) => {
-    l.idx = idx; LESSONS.push({ idx, key: u.id + "-" + li, title: l.title, tip: l.tip, items: l.items, unit: u }); idx++;
+    l.idx = idx; LESSONS.push({ idx, key: u.id + "-" + li, title: l.title, tip: l.tip, items: l.items, unit: u, review: !!l.review }); idx++;
     l.items.forEach(it => { ITEMS[it.id] = it; ALL.push(it); });
   }));
   load();
+  // New lessons can be added inside topics: never lock a lesson that comes before one already finished.
+  const lastDone = Math.max(-1, ...LESSONS.filter(l => S.done[l.key]).map(l => l.idx));
+  if (S.unlocked < lastDone + 2) { S.unlocked = lastDone + 2; save(); }
   S.placed ? go("home") : welcome();
 }).catch(() => { app.innerHTML = `<h1>Couldn't load the lessons</h1><p>Check your connection and open the app again.</p>`; });
 }
