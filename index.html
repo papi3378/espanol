@@ -160,6 +160,19 @@ button.streak{min-height:44px}
 .tcard .em{font-size:34px;flex:none}
 .tcard b{display:block;font-size:20px}
 .q-opts{display:grid;gap:10px;margin-top:10px}
+/* welcome note + reminders */
+.letter{background:#fffaf0;border:2px solid #e58fb0;border-radius:22px;padding:18px 18px 14px;font-size:19px;line-height:1.5;white-space:pre-line;color:#3a2408}
+:root[data-theme=dark] .letter{background:#2a2118;color:#f6ead6}
+.letter .sig{display:block;text-align:right;font-weight:800;color:#b02e63;margin-top:6px}
+:root[data-theme=dark] .letter .sig{color:#ff8fbf}
+.steps{display:grid;gap:10px;margin:16px 0}
+.step{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.step .em{font-size:30px;flex:none;width:44px;text-align:center}
+.step b{display:block;font-size:18px}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.times a{display:grid;place-items:center;min-height:54px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--field);font-weight:800;text-decoration:none;color:var(--ink)}
+.times a.on{border-color:var(--blue);background:var(--sel);color:var(--blue)}
+.times a:active{transform:scale(.97)}
 details summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
 /* corners: cheat (left) and dark mode (right) */
 .cornerL{position:fixed;top:12px;left:12px;z-index:30;display:flex;gap:8px;align-items:center}
@@ -393,6 +406,9 @@ function home() {
   ${main ? `<button class="big" id="main"><span class="ic" aria-hidden="true">▶</span><span><b>${main.t}</b><span>${esc(main.s)}</span></span></button>`
          : `<div class="card"><b>You finished every lesson. 🌻</b> Keep listening and reviewing so it sticks.</div>`}
   ${d && nl ? `<button class="big soft" id="newl"><span class="ic" aria-hidden="true">📖</span><span><b>New lesson</b><span>${esc(nl.title)}</span></span></button>` : ""}
+  ${!S.remindAsked && S.done && Object.keys(S.done).length ? `<div class="card" id="remCard"><b>⏰ Want a daily reminder?</b><p class="small mute" style="margin:4px 0 0">Pick a time. Your phone will ask to add it to your calendar. Tap <b>Add</b>.</p>
+    <div class="times">${timeLinks(R_TIMES.filter(r => ["0700", "1200", "1700", "2000"].includes(r[0])))}</div>
+    <button class="btn ghost" id="remNo" style="margin-bottom:0">No thanks</button></div>` : ""}
   <button class="big gold" id="toWalk"><span class="ic" aria-hidden="true">🎧</span><span><b>Listen on my walk</b><span>Audio lessons for your headphones</span></span></button>
   ${TALKS.length ? `<button class="big soft" id="toTalks"><span class="ic" aria-hidden="true">💬</span><span><b>Real conversations</b><span>Hear Spanish like it's really spoken</span></span></button>` : ""}
   <h2>Palabra del día<span class="cheat-en">Word of the day</span></h2>
@@ -403,6 +419,7 @@ function home() {
   $("#toWalk").onclick = () => go("walk");
   $("#pts").onclick = () => go("prizes");
   if ($("#toTalks")) $("#toTalks").onclick = () => go("talks");
+  if ($("#remCard")) { $("#remNo").onclick = () => { S.remindAsked = true; save(); $("#remCard").remove(); }; hookTimes(() => { const c = $("#remCard"); if (c) c.innerHTML = `<b>✅ Reminder set!</b><p class="small mute" style="margin:4px 0 0">If your phone asked, tap <b>Add</b>. You can change the time in Settings.</p>`; }); }
   $("#myw").onclick = () => go("words");
 }
 
@@ -761,6 +778,30 @@ function words() {
 }
 
 /* ---------------- SETTINGS ---------------- */
+/* ---------------- WELCOME NOTE (first open only) ---------------- */
+function hello() {
+  $("#nav").classList.add("hidden"); window.scrollTo(0, 0);
+  app.innerHTML = `<p class="done-big" style="font-size:44px">💌</p><div class="done-in">
+    <div class="letter">hey juju ❤️
+i made this for you. it's spanish the way your family speaks it, guadalajara style.
+5 minutes a day. that's it. no pressure.
+and yes, i'll know if you cheat 😏<span class="sig">— ali</span></div>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="em">▶️</span><span><b>Tap the big brown button</b><span class="small mute">Once a day. It always knows what's next.</span></span></div>
+      <div class="step"><span class="em">🎧</span><span><b>On your route, tap Listen</b><span class="small mute">Audio lessons. Keeps playing with your phone locked.</span></span></div>
+      <div class="step"><span class="em">🎁</span><span><b>Right answers earn points</b><span class="small mute">Trade them for real prizes from ali.</span></span></div>
+    </div>
+    <button class="btn" id="vamos">¡Vámonos! <span style="font-weight:700;opacity:.85">(Let's go!)</span></button></div>`;
+  $("#vamos").onclick = () => { S.welcomed = true; save(); S.placed ? go("home") : welcome(); };
+}
+// Daily reminder: each time is a small calendar file; the iPhone offers to add a daily alert.
+const R_TIMES = [["0600", "6:00 AM"], ["0700", "7:00 AM"], ["0800", "8:00 AM"], ["1200", "12:00 PM"], ["1500", "3:00 PM"], ["1700", "5:00 PM"], ["1800", "6:00 PM"], ["1900", "7:00 PM"], ["2000", "8:00 PM"], ["2100", "9:00 PM"]];
+const timeLinks = list => list.map(([t, label]) => `<a href="reminders/remind-${t}.ics" data-rt="${t}" class="${S.remindAt === t ? "on" : ""}">${label}</a>`).join("");
+function hookTimes(after) {
+  app.querySelectorAll("[data-rt]").forEach(a => a.addEventListener("click", () => { S.remindAt = a.dataset.rt; S.remindAsked = true; save(); setTimeout(after, 400); }));
+}
+
 /* ---------------- CONVERSATIONS ---------------- */
 const TALK_EM = { saludos: "👋", trabajo: "📬", familia: "📷", serestar: "📞", comida: "🌮", diario: "🏠", platicar: "🎉", tradiciones: "🎄" };
 // A conversation opens once the first lesson of its topic is done.
@@ -881,6 +922,7 @@ function more() {
   app.innerHTML = `<h1>Settings</h1>
   <div class="card"><label for="nm"><b>Your name</b></label><input type="text" id="nm" value="${esc(S.name)}" style="margin-top:6px"></div>
   <div class="card"><b>Daily goal</b><div class="choice">${goals.map(([v, t, m]) => `<button data-goal="${v}" class="${S.goal === v ? "on" : ""}">${t}<br><span class="small">${m}</span></button>`).join("")}</div></div>
+  <div class="card"><b>⏰ Daily reminder</b><p class="small mute" style="margin:4px 0 0">${S.remindAt ? `Set for ${R_TIMES.find(r => r[0] === S.remindAt)[1]}. ` : ""}Pick a time and your phone will ask to add a daily alert to your calendar. Tap <b>Add</b>. To change it later, delete the old one in your Calendar app.</p><div class="times">${timeLinks(R_TIMES)}</div></div>
   <div class="card"><b>Voice speed</b><div class="choice">${[[.75, "🐢 Slow"], [1, "Normal"]].map(([v, t]) => `<button data-speed="${v}" class="${S.speed === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
   <div class="card"><b>Right / wrong sounds</b><div class="choice">${[[true, "🔔 On"], [false, "🔕 Off"]].map(([v, t]) => `<button data-snd="${v}" class="${(S.sounds !== false) === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
   <div class="card"><b>Back up my progress</b><p class="mute small" style="margin:4px 0 0">Progress is saved on this phone. Tap below, then paste it into Notes to keep it safe.</p>
@@ -904,7 +946,7 @@ function more() {
     catch (e) { $("#msg").textContent = "That didn't work. Make sure you pasted the whole backup."; }
   };
   let armed = false;
-  $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Tap again to erase everything"; return; } S = blank(); save(); welcome(); };
+  $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Tap again to erase everything"; return; } S = blank(); save(); hello(); };
 }
 
 /* ---------------- WELCOME ---------------- */
@@ -1007,7 +1049,7 @@ Promise.all([fetch("content.json").then(r => r.json()), fetch("dialogues.json").
   // New lessons can be added inside topics: never lock a lesson that comes before one already finished.
   const lastDone = Math.max(-1, ...LESSONS.filter(l => S.done[l.key]).map(l => l.idx));
   if (S.unlocked < lastDone + 2) { S.unlocked = lastDone + 2; save(); }
-  S.placed ? go("home") : welcome();
+  !S.welcomed ? hello() : S.placed ? go("home") : welcome();
 }).catch(() => { app.innerHTML = `<h1>Couldn't load the lessons</h1><p>Check your connection and open the app again.</p>`; });
 }
 </script>
