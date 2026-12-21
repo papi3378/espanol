@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4cf">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="apple-mobile-web-app-title" content="Español">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Español para ti</title>
+<meta name="claude:search" content="A Spanish learning app in Mexican Spanish for one learner: a placement check, short lessons with plain-English grammar tips, daily review of words that come back at growing intervals, and audio lessons to play while walking. Exercises include picking answers, listening, building sentences, typing and saying phrases aloud, with a streak and daily goal. Similar to gamified language courses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#fff8e6;--card:rgba(255,255,255,.94);--line:#eedfb8;--ink:#2e2412;--mute:#6e6250;
+  --blue:#6b3f0e;--blue-d:#45270a;--gold:#f7c51e;--gold-d:#c99a00;--rosa:#c4560a;--good:#2f7d32;--bad:#c62f3a;--leaf:#4f7d25;
+  --sel:var(--sel);--field:#fff;--sky:linear-gradient(#fff4cf,#fff8e6 40%,#fdf3d6);--navbg:rgba(255,250,235,.97);--goodbg:#d9f2d4;--goodink:#1d5a21;--badbg:#fde0e2;--badink:#8e1d26}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17130c;--card:rgba(38,31,20,.94);--line:#4d3f27;--ink:#f6ecd6;--mute:#c9b99a;--blue:#a8661a;--blue-d:#6e420f;--rosa:#ffa257;
+  --sel:#4a3a14;--field:#241d12;--sky:linear-gradient(#241b0d,#17130c 45%);--navbg:rgba(28,23,15,.97);--goodbg:#173b1b;--goodink:#bfeec3;--badbg:#45161a;--badink:#ffd2d5}
+:root[data-theme=dark] .garden{filter:brightness(.5) saturate(.85)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--sky);min-height:100vh;color:var(--ink);font:18px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.garden{position:fixed;left:0;right:0;bottom:0;height:46vh;background:url(sunflowers.svg) center bottom/cover no-repeat;z-index:0;pointer-events:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100vh;padding:70px 16px 130px}
+h1{font-size:34px;line-height:1.1;margin:8px 0 6px;font-weight:900}
+h2{font-size:24px;margin:24px 0 10px;font-weight:900}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.hidden{display:none!important}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(120,80,10,.08)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar{height:16px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--rosa));border-radius:999px;transition:width .4s}
+.btn{display:block;width:100%;min-height:60px;border-radius:18px;font-weight:900;font-size:20px;padding:14px 18px;background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blue-d);margin:12px 0}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blue-d)}
+.btn.gold{background:var(--gold);color:#2b2210;box-shadow:0 5px 0 var(--gold-d)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{background:var(--line);color:var(--mute);box-shadow:none}
+.small{font-size:15px}
+/* home */
+.hello{text-align:center;padding:6px 0 2px}
+.hello h1{font-size:36px}
+.streak{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:900;font-size:19px}
+.goal{margin:16px 0 4px}
+.goal .row{justify-content:space-between;font-weight:800;margin-bottom:6px}
+.big{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border-radius:26px;padding:22px 20px;margin:14px 0;box-shadow:0 6px 0 var(--blue-d);background:var(--blue);color:#fff}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 var(--blue-d)}
+.big .ic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:rgba(255,255,255,.18)}
+.big b{display:block;font-size:24px;line-height:1.15}
+.big span{display:block;font-size:16px;opacity:.9;margin-top:2px}
+.big.gold{background:var(--gold);color:#2b2210;box-shadow:0 6px 0 var(--gold-d)}
+.big.gold .ic{background:rgba(255,255,255,.5)}
+.big.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.big.soft .ic{background:var(--sel)}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--navbg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:130px;min-height:64px;border-radius:16px;font-weight:900;font-size:15px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button i{font-style:normal;font-size:26px;line-height:1}
+nav button.on{color:var(--blue);background:var(--sel)}
+/* lesson list */
+.unit h3{margin:0;font-size:21px}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.lrow:first-of-type{border-top:0}
+.dot{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--line);color:var(--mute)}
+.dot.done{background:var(--gold);color:#2b2210}.dot.now{background:var(--rosa);color:#fff}
+.lrow button.go{margin-left:auto;min-height:52px;padding:0 20px;border-radius:14px;font-weight:900;background:var(--blue);color:#fff}
+/* items */
+.item{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{flex:1}.item .es{font-weight:800;font-size:20px}.item .en{color:var(--mute);font-size:16px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#2b2210;display:grid;place-items:center}
+.play svg{width:24px;height:24px;fill:currentColor}
+.str{flex:none;display:flex;gap:2px}.str i{width:6px;height:18px;border-radius:2px;background:var(--line)}.str i.on{background:var(--good)}
+/* exercise */
+.xhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.xhead .bar{flex:1}
+.x{width:52px;height:52px;font-size:26px;color:var(--mute);border-radius:50%;background:var(--card)}
+.qkind{font-size:16px;font-weight:900;color:var(--rosa);margin:18px 0 2px}
+.qtext{font-size:27px;font-weight:900;line-height:1.2;margin:0 0 18px}
+.bigplay{width:96px;height:96px;border-radius:50%;background:var(--gold);color:#2b2210;display:grid;place-items:center;box-shadow:0 5px 0 var(--gold-d)}
+.bigplay svg{width:42px;height:42px;fill:currentColor}
+.opts{display:grid;gap:12px}
+.opt,.tile{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:15px 16px;font-size:20px;text-align:left;min-height:60px}
+.opt.sel{border-color:var(--blue);background:var(--sel)}
+.answer{min-height:66px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:16px}
+.bank{display:flex;flex-wrap:wrap;gap:10px}.tile{padding:10px 15px;min-height:52px}.tile.used{visibility:hidden}
+input[type=text],textarea,select{width:100%;font-size:20px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--field)}
+.accents{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.accents button{min-width:52px;min-height:52px;border:2px solid var(--line);border-radius:12px;font-size:20px;font-weight:800;background:var(--card)}
+.reveal{font-size:27px;font-weight:900;margin:10px 0}
+.sheet{position:fixed;left:0;right:0;bottom:0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));z-index:9}
+.sheet>div{max-width:528px;margin:0 auto}
+.sheet.good{background:var(--goodbg);color:var(--goodink)}
+.sheet.bad{background:var(--badbg);color:var(--badink)}
+.sheet h3{margin:0 0 4px;font-size:24px}
+.sheet.good .btn{background:var(--good);box-shadow:0 5px 0 #1d5a21}.sheet.bad .btn{background:var(--bad);box-shadow:0 5px 0 #8e1d26}
+.tip{border-left:8px solid var(--gold)}
+.tip b{display:block;color:var(--rosa);margin-bottom:4px}
+.done-big{font-size:58px;font-weight:900;color:var(--rosa);text-align:center;margin:20px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;font-weight:900;font-size:24px}
+.stat small{display:block;font-size:14px;color:var(--mute);font-weight:700}
+/* walk */
+.track{display:flex;align-items:center;gap:14px}
+.track + .track{margin-top:0}
+.wbtn{flex:none;width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 4px 0 var(--blue-d)}
+.wbtn.on{background:var(--rosa);box-shadow:0 4px 0 #8a3c06}
+.track .t{flex:1}.track b{display:block;font-size:20px;line-height:1.2}
+.track .bar{height:10px;margin-top:8px}
+.locked{opacity:.55}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.choice button{min-height:60px;border:2px solid var(--line);border-radius:16px;font-weight:800;background:var(--field);padding:8px;line-height:1.2}
+.choice button.on{border-color:var(--blue);background:var(--sel);color:var(--blue)}
+/* love notes and prizes */
+.love{margin:8px 0 0;font-weight:800;font-size:17px;background:rgba(255,255,255,.6);color:#8a1f4a;border-radius:12px;padding:6px 10px;width:fit-content;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.note-big{border-color:#e58fb0;background:linear-gradient(135deg,var(--card),rgba(229,143,176,.18))}
+.note-big{white-space:pre-line}.note-big b{display:block;color:#b02e63;font-size:15px;margin-bottom:4px}
+:root[data-theme=dark] .note-big b,:root[data-theme=dark] .love{color:#ffb3d0}
+:root[data-theme=dark] .love{background:rgba(0,0,0,.35)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button.streak{min-height:44px}
+.pbal{text-align:center}.pbal b{display:block;font-size:44px;color:var(--rosa);line-height:1.1}
+.prize{display:flex;gap:12px;align-items:center}
+.prize .em{font-size:40px;flex:none;width:52px;text-align:center}
+.prize .t{flex:1;min-width:0}.prize .t b{display:block;font-size:20px;line-height:1.2}
+.prize .cost{font-weight:900;color:var(--rosa);font-size:15px}
+.prize .bar{height:8px;margin-top:6px}
+.prize .btn{width:auto;min-height:52px;padding:0 16px;margin:0;flex:none;font-size:17px}
+.prize.can{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,197,30,.35)}
+.ticket{background:#fff8dc;color:#3a2408;border:3px dashed #c4560a;border-radius:18px;padding:18px 14px;margin:6px 0 12px}
+.ticket .em{font-size:64px;line-height:1}.ticket h3{font-size:28px;margin:6px 0 0}
+.ticket small{display:block;font-weight:800;letter-spacing:.12em;color:#c4560a}
+.coupon{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.coupon .btn{width:auto;margin:0;min-height:44px;padding:0 14px;font-size:15px}
+.coupon.used{opacity:.55}
+details summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+/* corners: cheat (left) and dark mode (right) */
+.cornerL{position:fixed;top:12px;left:12px;z-index:30;display:flex;gap:8px;align-items:center}
+#theme{position:fixed;top:12px;right:12px;z-index:30}
+.corner{min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:900;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+#theme{font-size:22px;padding:0}
+#cheat.on{background:#111;color:#ffe14d;border-color:#111}
+.cornerL{align-items:flex-start}
+.count{position:relative;display:block;line-height:0;padding:0}
+.count img{height:64px;width:auto;display:block;margin-top:-6px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.count b{position:absolute;right:-6px;bottom:-4px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:15px;line-height:26px;text-align:center;border:2px solid var(--bg)}
+.count.bump img{animation:sob .9s ease}
+@keyframes sob{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.15)}40%{transform:rotate(12deg) scale(1.15)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.count.bump img{animation:none}}
+/* shame serenade: tap the mariachi */
+#shame{background:radial-gradient(circle at 50% 36%,#7a5418 0%,#3a2408 30%,#0d0703 62%);color:#fff}
+.stage{position:relative;text-align:center;max-width:420px;width:100%}
+.stage img{height:min(250px,34vh);width:auto;display:block;margin:0 auto;transform-origin:50% 100%;animation:sway 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.sh-es{font-size:38px;font-weight:900;margin:12px 0 0;color:#ffe14d;line-height:1.1}
+.sh-en{font-size:19px;font-weight:800;margin:6px 0 0}
+.sh-n{font-size:17px;margin:14px 0 4px;opacity:.9}
+.tear{display:flex;align-items:center;gap:12px;border-color:#5aa0d8}
+.tear img{height:72px;width:auto;flex:none;animation:sob .9s ease .3s}
+.tear b:first-child{display:block;font-size:19px;color:#2a6fa8}
+:root[data-theme=dark] .tear b:first-child{color:#8cc4f0}
+.sh-tip{font-size:15px;margin:4px 0 0;opacity:.8}
+.stage .btn{margin-top:14px;background:#f7c51e;color:#111;box-shadow:0 5px 0 #a07c08}
+.note{position:absolute;bottom:52%;font-size:30px;pointer-events:none;animation:float 2.4s ease-out forwards}
+@keyframes float{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(-190px) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.stage img,.note{animation:none}.note{display:none}}
+.cheat-en{display:none;width:fit-content;font-size:17px;font-weight:900;color:#111;background:#ffe14d;border:2px solid #111;border-radius:8px;padding:1px 8px;margin-top:4px;line-height:1.35}
+body.cheating .cheat-en{display:block}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.mbox{position:relative;background:var(--bg);border-radius:24px;padding:14px;max-width:520px;width:100%;text-align:center}
+.mbox img{width:100%;border-radius:16px;display:block}
+.mbox h3{margin:12px 0 0;font-size:22px}
+.mx{position:absolute;top:-14px;right:-6px;width:52px;height:52px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:24px;font-weight:900}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:20}
+@keyframes fall{to{transform:translateY(106vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.bar>div{transition:none}}
+</style>
+</head>
+<body>
+<div class="garden" aria-hidden="true"></div>
+<div class="cornerL"><button class="corner hidden" id="cheat">🤫 Cheat</button>
+<button class="count hidden" id="ccount"><img src="mariachi-cry.webp" alt=""><b id="cnum">0</b></button></div>
+<div class="modal hidden" id="shame" role="dialog" aria-modal="true" aria-label="Shame serenade"><div class="stage" id="stage">
+  <img src="mariachi-cry.webp" alt="The crying mariachi sings you a sad song">
+  <p class="sh-es" id="shEs"></p><p class="sh-en" id="shEn"></p>
+  <p class="sh-n" id="shN"></p><p class="sh-tip">💧 Finish a lesson without peeking to dry one tear.</p>
+  <button class="btn" id="shOk">🙏 Perdón <span style="font-weight:700;opacity:.8">(Sorry)</span></button>
+</div></div>
+<button class="corner" id="theme" aria-label="Dark mode">🌙</button>
+<div class="modal hidden" id="kanye" role="dialog" aria-modal="true" aria-label="Cheat?"><div class="mbox">
+  <img id="kimg" src="kanye-sad.jpg" alt="">
+  <div id="ksad"><h3>Show the English?</h3><button class="btn" id="kno" style="background:var(--good);box-shadow:0 5px 0 #1d5a21">💪 Be like the old Kanye</button><button class="btn" id="kyes" style="background:var(--bad);box-shadow:0 5px 0 #8e1d26">😢 You'll make Kanye sad</button></div>
+  <div id="khappy" class="hidden"><h3>¡Eso! No cheating. 💪</h3><button class="btn" id="kok">Back to Spanish</button></div>
+</div></div>
+<div class="modal hidden" id="pz" role="dialog" aria-modal="true" aria-label="Prize"><div class="mbox" id="pzBox"></div></div>
+<div class="app" id="app"><p class="mute">Cargando…</p></div>
+<nav id="nav" class="hidden">
+  <button data-tab="home"><i aria-hidden="true">🏠</i>Home</button>
+  <button data-tab="lessons"><i aria-hidden="true">📚</i>Lessons</button>
+  <button data-tab="walk"><i aria-hidden="true">🎧</i>Listen</button>
+  <button data-tab="prizes"><i aria-hidden="true">🎁</i>Prizes</button>
+  <button data-tab="more"><i aria-hidden="true">⚙️</i>Settings</button>
+</nav>
+<div class="sheet hidden" id="sheet"><div><h3 id="sheetT"></h3><p id="sheetP"></p><p class="love hidden" id="sheetL"></p><button class="btn" id="sheetNext">Continue</button></div></div>
+<audio id="wa" preload="none"></audio>
+
+<script>
+{
+/* ---------------- data & state ---------------- */
+const KEY = "esp-v2";
+const INTERVAL = [0, 1, 2, 4, 7, 14, 30];          // days until next review, by strength 0-6
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const CHEERS = ["¡Muy bien!", "¡Órale!", "¡Eso!", "¡Qué padre!", "¡Excelente!", "¡Perfecto!"];
+let UNITS = [], LESSONS = [], ITEMS = {}, ALL = [];
+// Little notes from Ali that pop up on right answers, and bigger ones at the end of a lesson.
+const LOVE = [
+  "no confidence but 100% accuracy. sureeee", "\"i don't know spanish\" ok juju 🙄", "lucky guess? sureeee",
+  "who are you and what did you do with my wife", "show offfff", "ok juju i see you",
+  "you said you were bad at this. liar ❤️", "too easy for you huh", "another one?? relax juju",
+  "acting surprised you got it right. every time.", "ok smart girl", "nailed it. you're welcome for the app",
+  "you're not even trying and still getting it", "corazón = heart. not chorizo 😂", "sureeee you don't know spanish",
+  "job's not finished juju", "stop being so good at this it's annoying ❤️", "keep going, i'm watching 👀",
+];
+const LOVE_BIG = [
+  "\"i'm so bad at spanish\" says the girl who just finished another lesson.\njob's not finished juju ❤️",
+  "no confidence, all the right answers. classic juju.\nsame time tomorrow?",
+  "you walked your whole route AND did this?\nok show off. proud of you ❤️",
+  "another lesson down. sureeee you can't learn spanish.\njob's not finished.",
+  "you're gonna be talking spanish with the whole family and act shocked about it.\nkeep going juju",
+  "love you mi corazón.\n(corazón. not chorizo. we've talked about this 😂)",
+  "told you you could do it. i always know.\nnow go rest those feet ❤️",
+  "9 years and you still think you can't do stuff. then you do it.\nsee you tomorrow juju",
+];
+// Prizes Julia can buy with points. [emoji, Spanish, what it means, points]
+const PRIZES = [
+  ["☕", "Un cafecito", "Ali makes your coffee, just how you like it", 300],
+  ["🦶", "Masaje de pies", "A foot rub after your route", 500],
+  ["🍫", "Un antojito", "Your favorite snack, delivered", 600],
+  ["💆", "Masaje de espalda", "A 15-minute back rub", 800],
+  ["🎬", "Noche de película", "You pick the movie, no complaints", 1000],
+  ["🌮", "Noche de tacos", "Taco night, Ali's treat", 1500],
+  ["🧹", "Cero platos", "Ali does the dishes for a whole week", 2500],
+  ["🌻", "Girasoles", "A bunch of sunflowers, just because", 3000],
+  ["🍽️", "Una cita", "Date night at a Mexican restaurant", 5000],
+  ["✈️", "¡Guadalajara!", "Our trip to Guadalajara", 30000],
+];
+const bal = () => (S.xp || 0) - (S.spent || 0);
+let S = {};
+const blank = () => ({ name: "Julia", goal: 50, speed: 1, placed: false, unlocked: 1, done: {}, cards: {}, xp: 0, streak: 0, last: "", days: {} });
+function load() { try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function today(off = 0) { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+/* ---------------- audio ---------------- */
+let cur = null;
+function play(id) {
+  const it = ITEMS[id]; if (!it) return;
+  try { if (cur) cur.pause(); } catch (e) {}
+  const a = new Audio("audio/" + id + ".mp3");
+  a.playbackRate = S.speed; cur = a;
+  a.play().catch(() => speakFallback(it.es));
+}
+function speakFallback(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "es-MX"; u.rate = .9 * S.speed; speechSynthesis.speak(u);
+}
+
+/* ---------------- progress helpers ---------------- */
+function addXp(n) {
+  const t = today();
+  if (S.last !== t) S.streak = S.last === today(-1) ? S.streak + 1 : 1;
+  S.last = t; S.xp += n; S.days[t] = (S.days[t] || 0) + n; save();
+}
+function checkStreak() { if (S.last && S.last !== today() && S.last !== today(-1)) { S.streak = 0; save(); } }
+const due = () => Object.keys(S.cards).filter(id => ITEMS[id] && S.cards[id].due <= today());
+function learn(id) { if (!S.cards[id]) S.cards[id] = { box: 1, due: today(1) }; }
+function grade(id, ok) {
+  const c = S.cards[id] || (S.cards[id] = { box: 0, due: today() });
+  c.box = ok ? Math.min(6, c.box + 1) : 1;
+  c.due = today(INTERVAL[c.box]);
+}
+const strength = id => (S.cards[id] ? S.cards[id].box : 0);
+
+/* ---------------- navigation ---------------- */
+let tab = "home";
+function go(t) {
+  tab = t; window.scrollTo(0, 0);
+  $("#nav").classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  ({ home, lessons, walk, words, prizes, more })[t]();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
+app.addEventListener("click", e => {
+  const p = e.target.closest("[data-play]"); if (p) play(p.dataset.play);
+});
+const itemRow = (it, showStr) => `<div class="item"><button class="play" data-play="${it.id}" aria-label="Play ${esc(it.es)}">${PLAY}</button>
+  <div class="t"><div class="es">${esc(it.es)}</div><div class="en">${esc(it.en)}</div></div>
+  ${showStr ? `<div class="str" title="Strength">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${strength(it.id) >= i ? "on" : ""}"></i>`).join("")}</div>` : ""}</div>`;
+
+/* ---------------- HOME ---------------- */
+function home() {
+  checkStreak();
+  const h = new Date().getHours();
+  const hi = h < 12 ? "¡Buenos días" : h < 19 ? "¡Buenas tardes" : "¡Buenas noches";
+  const xpToday = S.days[today()] || 0, d = due().length;
+  const next = LESSONS.findIndex(l => !S.done[l.key]);
+  const nl = LESSONS[next];
+  const learned = Object.keys(S.cards).filter(id => ITEMS[id]);
+  const wotd = learned.length ? ITEMS[learned[(new Date().getDate() * 7) % learned.length]] : ALL[0];
+  const goalMet = xpToday >= S.goal;
+  // One main button: review first if words are waiting, otherwise the next lesson.
+  const main = d ? { t: "Start today's practice", s: `Review ${Math.min(d, 15)} ${d === 1 ? "word" : "words"} · about ${Math.max(1, Math.round(Math.min(d, 15) * .25))} min`, f: startReview }
+    : nl ? { t: S.done[LESSONS[0].key] ? "Start today's practice" : "Start my first lesson", s: `New lesson: ${nl.title} · about 5 min`, f: () => intro(next) }
+    : null;
+  app.innerHTML = `
+  <div class="hello"><h1>${hi}, ${esc(S.name)}!<span class="cheat-en">${h < 12 ? "Good morning" : h < 19 ? "Good afternoon" : "Good evening"}, ${esc(S.name)}!</span></h1>
+    <div class="chips"><span class="streak">🔥 ${S.streak} ${S.streak === 1 ? "day" : "days"} in a row</span>
+    <button class="streak" id="pts">🎁 ${bal()} points</button></div></div>
+  <div class="card goal"><div class="row"><span>${goalMet ? "🌻 Today's goal done!" : "Today's goal"}</span><span>${Math.min(xpToday, S.goal)} / ${S.goal}</span></div>
+    <div class="bar"><div style="width:${Math.min(100, xpToday / S.goal * 100)}%"></div></div></div>
+  ${main ? `<button class="big" id="main"><span class="ic" aria-hidden="true">▶</span><span><b>${main.t}</b><span>${esc(main.s)}</span></span></button>`
+         : `<div class="card"><b>You finished every lesson. 🌻</b> Keep listening and reviewing so it sticks.</div>`}
+  ${d && nl ? `<button class="big soft" id="newl"><span class="ic" aria-hidden="true">📖</span><span><b>New lesson</b><span>${esc(nl.title)}</span></span></button>` : ""}
+  <button class="big gold" id="toWalk"><span class="ic" aria-hidden="true">🎧</span><span><b>Listen on my walk</b><span>Audio lessons for your headphones</span></span></button>
+  <h2>Palabra del día<span class="cheat-en">Word of the day</span></h2>
+  <div class="card">${itemRow(wotd)}</div>
+  <button class="btn ghost" id="myw">📝 See all my words (${learned.length})</button>`;
+  if (main) $("#main").onclick = main.f;
+  if (d && nl) $("#newl").onclick = () => intro(next);
+  $("#toWalk").onclick = () => go("walk");
+  $("#pts").onclick = () => go("prizes");
+  $("#myw").onclick = () => go("words");
+}
+
+/* ---------------- LESSON LIST ---------------- */
+function lessons() {
+  const firstOpen = LESSONS.findIndex(l => !S.done[l.key]);
+  app.innerHTML = `<h1>Lessons</h1><p class="mute">Each one takes about 5 minutes. Finish one to open the next.</p>` +
+    UNITS.map((u, ui) => `<div class="card unit"><h3>${ui + 1}. ${esc(u.title)}</h3><p class="mute small" style="margin:0 0 6px">${esc(u.en)}</p>` +
+      u.lessons.map(l => {
+        const L = LESSONS[l.idx], open = l.idx < S.unlocked || S.done[L.key];
+        const st = S.done[L.key] ? "done" : l.idx === firstOpen && open ? "now" : "";
+        return `<div class="lrow"><span class="dot ${st}">${S.done[L.key] ? "✓" : l.idx + 1}</span><div><b>${esc(l.title)}</b><div class="mute small">${l.items.length} phrases</div></div>
+          ${open ? `<button class="go" data-l="${l.idx}">${S.done[L.key] ? "Again" : "Start"}</button>` : `<span class="mute small" style="margin-left:auto">🔒</span>`}</div>`;
+      }).join("") + `</div>`).join("");
+  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => intro(+b.dataset.l));
+}
+
+function intro(i) {
+  const L = LESSONS[i];
+  $("#nav").classList.add("hidden"); window.scrollTo(0, 0);
+  app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><span class="mute small">${esc(L.unit.title)} · Lesson ${i + 1}</span></div>
+    <h1>${esc(L.title)}</h1><p class="cheat-en" style="margin-top:-4px">${esc(L.unit.en)}</p>
+    <div class="card tip"><b>Tip</b>${esc(L.tip)}</div>
+    <h2>New phrases</h2><p class="mute small">Tap to hear each one. Say it out loud after it.</p>
+    <div class="card">${L.items.map(it => itemRow(it)).join("")}</div>
+    <button class="btn" id="go">Start practice</button>`;
+  $("#back").onclick = () => go("lessons");
+  $("#go").onclick = () => runLesson(i);
+}
+
+/* ---------------- EXERCISES ---------------- */
+function others(it, n, field) {
+  const same = ALL.filter(x => x.id !== it.id && x.id.split("-")[0] === it.id.split("-")[0]);
+  const rest = shuffle(ALL.filter(x => x.id !== it.id && !same.includes(x)));
+  const pool = shuffle(same).concat(rest), out = [];
+  for (const x of pool) { if (out.length >= n) break; if (x[field] !== it[field] && !out.some(o => o[field] === x[field])) out.push(x); }
+  return out;
+}
+const toks = s => s.split(" ");
+function makeEx(it, kind) {
+  if (kind === "build" && toks(it.es).length < 3) kind = "choose";
+  if (kind === "type" && it.es.length > 28) kind = "build";
+  return { it, kind };
+}
+let X = null;   // current session
+function session(exs, mode, onEnd) {
+  X = { exs, i: 0, mode, onEnd, xp: 0, right: 0, missed: new Set(), peeked: false };
+  $("#nav").classList.add("hidden");
+  render();
+}
+function runLesson(i) {
+  const L = LESSONS[i];
+  const first = shuffle(L.items).map(it => makeEx(it, pick(["listen", "choose"])));
+  const second = shuffle(L.items).map(it => makeEx(it, pick(["build", "type", "speak", "build"])));
+  session(first.concat(second), "lesson", () => {
+    L.items.forEach(it => learn(it.id));
+    S.done[L.key] = true; S.unlocked = Math.max(S.unlocked, i + 2); save();
+    finish(`Lesson complete!`, `${L.items.length} new phrases. They'll come back in your reviews so you don't forget them.`);
+  });
+}
+function startReview() {
+  const ids = shuffle(due()).slice(0, 15);
+  session(ids.map(id => makeEx(ITEMS[id], pick(["listen", "choose", "type", "build", "speak"]))), "review", () => {
+    finish("Review done!", "Words you knew will wait longer before coming back. Missed ones come back tomorrow.");
+  });
+}
+function placement() {
+  const qs = UNITS.map(u => makeEx(pick(u.lessons[0].items.concat(u.lessons[1].items)), "choose"));
+  session(qs, "placement", () => {
+    let n = 0;
+    for (const e of X.exs.slice(0, UNITS.length)) { if (X.missed.has(e.it.id)) break; n++; }
+    S.placed = true;
+    S.unlocked = Math.max(1, UNITS.slice(0, n).reduce((a, u) => a + u.lessons.length, 0) + 1);
+    save();
+    finish(n ? `You already know some!` : `Let's start from the beginning`,
+      n ? `You can start anywhere in the first ${n + 1} units. Lessons you skip still show up in Lessons if you want them.` :
+          `No problem. Your first lessons are short and every phrase has audio.`, true);
+  });
+}
+
+function render() {
+  const e = X.exs[X.i], it = e.it;
+  X.cheat = false;
+  const pct = X.i / X.exs.length * 100;
+  let body = "";
+  const head = `<div class="xhead"><button class="x" id="quit" aria-label="Quit">✕</button><div class="bar"><div style="width:${pct}%"></div></div></div>`;
+  if (e.kind === "choose") {
+    const opts = shuffle([it].concat(others(it, 3, "es")));
+    body = `<p class="qkind">Choose the Spanish</p><p class="qtext">${esc(it.en)}</p><div class="opts">${opts.map(o => `<button class="opt" data-v="${o.id}">${esc(o.es)}<span class="cheat-en">${esc(o.en)}</span></button>`).join("")}</div>`;
+  } else if (e.kind === "listen") {
+    const opts = shuffle([it].concat(others(it, 3, "en")));
+    body = `<p class="qkind">What did you hear?</p><div class="row" style="margin-bottom:18px"><button class="bigplay" data-play="${it.id}" aria-label="Play again">${PLAY}</button><span class="mute">Tap to hear it again</span></div><p class="cheat-en" style="margin:-6px 0 14px">You heard: ${esc(it.es)} = ${esc(it.en)}</p>
+      <div class="opts">${opts.map(o => `<button class="opt" data-v="${o.id}">${esc(o.en)}</button>`).join("")}</div>`;
+    setTimeout(() => play(it.id), 250);
+  } else if (e.kind === "build") {
+    const extra = others(it, 4, "es").flatMap(o => toks(o.es)).filter(w => !toks(it.es).includes(w));
+    const tiles = shuffle(toks(it.es).concat(shuffle([...new Set(extra)]).slice(0, 3)));
+    body = `<p class="qkind">Build it in Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p><div class="answer" id="ans"></div><div class="bank" id="bank">${tiles.map((w, k) => `<button class="tile" data-k="${k}">${esc(w)}</button>`).join("")}</div>`;
+  } else if (e.kind === "type") {
+    body = `<p class="qkind">Type it in Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p>
+      <input type="text" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
+      <div class="accents">${"á é í ó ú ñ ¿ ¡".split(" ").map(c => `<button data-c="${c}" aria-label="Add ${c}">${c}</button>`).join("")}</div>
+      <p class="mute small" style="margin-top:8px">Accents won't count against you, but try them.</p>`;
+  } else {
+    body = `<p class="qkind">Say it out loud</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p><p class="mute">Say the Spanish out loud first, then check.</p>
+      <div id="rv"></div>`;
+  }
+  app.innerHTML = head + body + `<div style="height:110px"></div>`;
+  $("#quit").onclick = () => { if (X.mode === "placement") { S.placed = true; save(); } go("home"); };
+  const sheet = $("#sheet"); sheet.classList.add("hidden");
+
+  // bottom button
+  const btn = document.createElement("button"); btn.className = "btn"; btn.id = "check";
+  btn.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;z-index:8";
+  app.appendChild(btn);
+  let val = null, built = [];
+  if (e.kind === "choose" || e.kind === "listen") {
+    btn.textContent = "Check"; btn.disabled = true;
+    app.querySelectorAll(".opt").forEach(o => o.onclick = () => {
+      app.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); o.classList.add("sel");
+      val = o.dataset.v; btn.disabled = false;
+      if (e.kind === "choose") play(val);
+    });
+    btn.onclick = () => answer(val === it.id);
+  } else if (e.kind === "build") {
+    btn.textContent = "Check"; btn.disabled = true;
+    app.querySelectorAll("#bank .tile").forEach(t => t.onclick = () => {
+      t.classList.add("used"); built.push(t.textContent);
+      const c = document.createElement("button"); c.className = "tile"; c.textContent = t.textContent;
+      c.onclick = () => { c.remove(); t.classList.remove("used"); built = [...$("#ans").children].map(x => x.textContent); btn.disabled = !built.length; };
+      $("#ans").appendChild(c); btn.disabled = false;
+    });
+    btn.onclick = () => answer(norm(built.join(" ")) === norm(it.es));
+  } else if (e.kind === "type") {
+    const inp = $("#typed"); btn.textContent = "Check"; btn.disabled = true;
+    inp.oninput = () => btn.disabled = !inp.value.trim();
+    inp.onkeydown = ev => { if (ev.key === "Enter" && inp.value.trim()) btn.click(); };
+    app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const p = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, p) + b.dataset.c + inp.value.slice(p); inp.focus(); btn.disabled = false; });
+    btn.onclick = () => {
+      const ok = loose(inp.value) === loose(it.es);
+      const exact = norm(inp.value) === norm(it.es);
+      answer(ok, ok && !exact ? "Watch the accents: " + it.es : "");
+    };
+  } else {
+    btn.textContent = "Check my answer";
+    btn.onclick = () => {
+      $("#rv").innerHTML = `<p class="reveal">${esc(it.es)}</p><button class="btn ghost" data-play="${it.id}">Hear it again</button>
+        <div class="row" style="flex-wrap:nowrap"><button class="btn" id="yes" style="background:var(--good);box-shadow:0 5px 0 #0b5a33">I said it</button><button class="btn" id="no" style="background:var(--bad);box-shadow:0 5px 0 #8e1d26">Not quite</button></div>`;
+      play(it.id); btn.remove();
+      $("#yes").onclick = () => answer(true, "", true);
+      $("#no").onclick = () => answer(false, "", true);
+    };
+  }
+}
+const norm = s => s.toLowerCase().replace(/[¿?¡!.,]/g, "").replace(/\s+/g, " ").trim();
+const loose = s => norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function answer(ok, note = "", quiet = false) {
+  const e = X.exs[X.i], it = e.it;
+  if (X.mode === "review") grade(it.id, ok && !X.missed.has(it.id));
+  X.row = ok ? (X.row || 0) + 1 : 0;
+  if (ok) { X.right++; if ((!X.missed.has(it.id) || X.mode !== "placement") && !X.cheat) X.xp += 10; if (!quiet && e.kind !== "listen") play(it.id); }
+  else { X.missed.add(it.id); if (X.mode !== "placement") X.exs.push(makeEx(it, pick(["choose", "listen"]))); }
+  save();
+  const sh = $("#sheet");
+  sh.className = "sheet " + (ok ? "good" : "bad");
+  $("#sheetT").textContent = ok ? pick(CHEERS) : X.mode === "placement" ? "That's OK" : "Almost";
+  $("#sheetP").textContent = ok ? (X.cheat ? "No points this time, because you peeked. " : "") + (note || `${it.es} = ${it.en}`) : `Correct answer: ${it.es} = ${it.en}`;
+  const L = $("#sheetL"), showLove = ok && !X.cheat && X.mode !== "placement" && (X.row % 3 === 0 || Math.random() < .12);
+  L.classList.toggle("hidden", !showLove); if (showLove) { let n; do n = pick(LOVE); while (n === L.dataset.last); L.dataset.last = n; L.textContent = "💌 " + n + " — ali"; }
+  const ch = $("#check"); if (ch) ch.classList.add("hidden");
+  $("#sheetNext").onclick = () => { X.i++; X.i < X.exs.length ? render() : X.onEnd(); };
+  $("#sheetNext").focus();
+}
+
+function finish(title, text, placed) {
+  $("#sheet").classList.add("hidden");
+  const before = S.days[today()] || 0, balBefore = bal();
+  if (X.xp) addXp(X.xp);
+  const newPrize = PRIZES.filter(p => balBefore < p[3] && bal() >= p[3]).pop();
+  const after = S.days[today()] || 0;
+  const goalHit = before < S.goal && after >= S.goal;
+  let dried = "";
+  if (X.mode !== "placement" && !X.peeked && S.cheats > 0) {   // a clean lesson dries one tear
+    S.cheats--; save();
+    dried = S.cheats
+      ? `<div class="card tear"><img src="mariachi-cry.webp" alt=""><div><b>💧 You dried one of his tears!</b>No peeking this time. Cheats left: <b>${S.cheats}</b></div></div>`
+      : `<div class="card tear"><img src="mariachi-cry.webp" alt="" style="filter:saturate(1.3)"><div><b>🎉 ¡Ya no llora!</b>His tears are all dry. He's proud of you, ${esc(S.name || "mija")}.</div></div>`;
+  }
+  window.scrollTo(0, 0);
+  app.innerHTML = `<p class="done-big">${X.mode === "placement" ? "¡Listo!" : "¡Muy bien!"}</p><h1 style="text-align:center">${esc(title)}</h1>
+    <p class="mute" style="text-align:center">${esc(text)}</p>
+    ${X.mode === "placement" ? "" : `<div class="stats"><div class="stat">+${X.xp}<small>points</small></div><div class="stat">${Math.round(X.right / Math.max(1, X.exs.length) * 100)}%<small>right first time</small></div><div class="stat">${S.streak}<small>day streak</small></div></div>`}
+    ${X.mode === "placement" ? "" : `<div class="card note-big"><b>💌 from ali</b>${esc(pick(LOVE_BIG))}</div>`}
+    ${newPrize ? `<button class="card tip" id="toPz" style="width:100%;text-align:left;font-size:inherit"><b>🎁 You can get a prize!</b>${newPrize[0]} ${esc(newPrize[1])}: ${esc(newPrize[2])}. Tap to see your prizes.</button>` : ""}
+    ${dried}
+    ${goalHit ? `<div class="card tip"><b>Daily goal reached!</b>¡Qué padre, ${esc(S.name)}! You hit today's goal.</div>` : ""}
+    <button class="btn" id="fin">Continue</button>`;
+  $("#fin").onclick = () => go(placed ? "lessons" : "home");
+  if ($("#toPz")) $("#toPz").onclick = () => go("prizes");
+  if (X.mode !== "placement") confetti();
+}
+function confetti() {
+  const c = ["#6b3f0e", "#f7c51e", "#c4560a", "#4f7d25"];
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement("div"); d.className = "confetti";
+    d.style.left = Math.random() * 100 + "vw"; d.style.background = c[i % 4];
+    d.style.animationDuration = 1.6 + Math.random() * 1.4 + "s"; d.style.animationDelay = Math.random() * .4 + "s";
+    document.body.appendChild(d); setTimeout(() => d.remove(), 3600);
+  }
+}
+
+/* ---------------- WALK (one big play button per audio lesson) ---------------- */
+const wa = $("#wa");
+let waUnit = null;
+function walkPaint() {
+  app.querySelectorAll("[data-walk]").forEach(b => {
+    const on = b.dataset.walk === waUnit && !wa.paused;
+    b.classList.toggle("on", on); b.textContent = on ? "❚❚" : "▶";
+    b.setAttribute("aria-label", (on ? "Pause " : "Play ") + b.dataset.name);
+  });
+  app.querySelectorAll("[data-wbar]").forEach(d => {
+    d.style.width = d.dataset.wbar === waUnit && wa.duration ? (wa.currentTime / wa.duration * 100) + "%" : "0%";
+  });
+}
+["play", "pause", "ended", "timeupdate"].forEach(ev => wa.addEventListener(ev, () => { if (tab === "walk") walkPaint(); }));
+function walkToggle(u, name) {
+  if (waUnit === u && !wa.paused) { wa.pause(); return; }
+  if (waUnit !== u) {
+    waUnit = u; wa.src = "audio/walk-" + u + ".mp3";
+    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: "Español para ti" }); } catch (e) {}
+    if (S.walked !== today()) { S.walked = today(); addXp(10); }
+  }
+  wa.play().catch(() => {});
+}
+function walk() {
+  app.innerHTML = `<h1>Listen 🎧</h1>
+  <div class="card"><p style="margin:0">Put in your headphones and tap <b>▶</b>. You hear English, then a pause to <b>say it in Spanish in your head</b>, or mouth it quietly. Then you hear the Spanish slowly, then at normal speed.</p></div>
+  ${UNITS.map((u, i) => {
+    const open = LESSONS.find(l => l.unit === u).idx < S.unlocked;
+    const name = `${i + 1}. ${u.title}`;
+    return `<div class="card track ${open ? "" : "locked"}">
+      ${open ? `<button class="wbtn" data-walk="${u.id}" data-name="${esc(name)}">▶</button>` : `<span class="wbtn" style="background:var(--line);box-shadow:none;color:var(--mute)">🔒</span>`}
+      <div class="t"><b>${esc(name)}</b><span class="mute small">${open ? esc(u.en) + " · about 5 min" : "Opens when you reach this lesson"}</span>
+      ${open ? `<div class="bar"><div data-wbar="${u.id}"></div></div>` : ""}</div></div>`;
+  }).join("")}
+  <details class="card"><summary>Audio stops when the phone locks?</summary>
+    <p class="small">Open the lesson in its own page instead, then press play there:</p>
+    ${UNITS.filter(u => LESSONS.find(l => l.unit === u).idx < S.unlocked).map(u => `<p class="small" style="margin:6px 0"><a href="audio/walk-${u.id}.mp3" target="_blank" rel="noopener">${esc(u.title)}</a></p>`).join("")}</details>`;
+  app.querySelectorAll("[data-walk]").forEach(b => b.onclick = () => walkToggle(b.dataset.walk, b.dataset.name));
+  walkPaint();
+}
+
+/* ---------------- WORDS ---------------- */
+function words() {
+  const learned = ALL.filter(it => S.cards[it.id]);
+  app.innerHTML = `<h1>My words</h1><p class="mute">${learned.length} of ${ALL.length} phrases learned. More green bars = you know it better.</p>
+    <input type="text" id="q" placeholder="🔍 Search" aria-label="Search words">
+    <label class="row small" style="margin:12px 0"><input type="checkbox" id="all" style="width:24px;height:24px"> Also show phrases I haven't learned yet</label>
+    <div class="card" id="list"></div>`;
+  const draw = () => {
+    const q = loose($("#q").value), all = $("#all").checked;
+    const rows = (all ? ALL : learned).filter(it => !q || loose(it.es).includes(q) || loose(it.en).includes(q));
+    $("#list").innerHTML = rows.length ? rows.map(it => itemRow(it, true)).join("") : `<p class="mute" style="margin:0">${learned.length || all ? "Nothing matches." : "Finish a lesson and its phrases appear here."}</p>`;
+  };
+  $("#q").oninput = draw; $("#all").onchange = draw; draw();
+}
+
+/* ---------------- SETTINGS ---------------- */
+/* ---------------- PRIZES ---------------- */
+function prizes() {
+  const b = bal(), C = S.coupons || [];
+  app.innerHTML = `<h1>🎁 Premios<span class="cheat-en">Prizes</span></h1>
+  <div class="card pbal"><b>${b}</b>points to spend<p class="small mute" style="margin:6px 0 0">You get 10 points for every right answer. Trade them for treats from Ali. 💛</p></div>
+  ${PRIZES.map((p, i) => { const can = b >= p[3]; return `<div class="card prize${can ? " can" : ""}"><span class="em" aria-hidden="true">${p[0]}</span>
+    <div class="t"><b>${esc(p[1])}</b><span class="small">${esc(p[2])}</span><div class="cost">${p[3].toLocaleString()} points</div>
+    ${can ? "" : `<div class="bar"><div style="width:${Math.min(100, b / p[3] * 100)}%"></div></div><span class="small mute">${(p[3] - b).toLocaleString()} more to go</span>`}</div>
+    ${can ? `<button class="btn" data-buy="${i}">Get it</button>` : ""}</div>`; }).join("")}
+  ${C.length ? `<h2>Mis cupones<span class="cheat-en">My coupons</span></h2>` + C.map((c, i) => `<div class="card coupon${c.used ? " used" : ""}">
+    <span><b>${c.e} ${esc(c.n)}</b><br><span class="small mute">${esc(c.w)} · ${c.d}</span></span>
+    ${c.used ? `<span class="small">✓ Used</span>` : `<button class="btn ghost" data-show="${i}">Show Ali</button>`}</div>`).reverse().join("") : ""}`;
+  app.querySelectorAll("[data-buy]").forEach(x => x.onclick = () => askPrize(+x.dataset.buy));
+  app.querySelectorAll("[data-show]").forEach(x => x.onclick = () => showCoupon(+x.dataset.show));
+}
+const pz = $("#pz"), closePz = () => { pz.classList.add("hidden"); prizes(); };
+function askPrize(i) {
+  const p = PRIZES[i];
+  $("#pzBox").innerHTML = `<div style="font-size:72px;line-height:1.1" aria-hidden="true">${p[0]}</div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p>
+    <p><b>${p[3].toLocaleString()} points</b> · you'll have ${(bal() - p[3]).toLocaleString()} left</p>
+    <button class="btn" id="pzYes">🎉 Yes, I want it!</button><button class="btn ghost" id="pzNo">Not yet</button>`;
+  pz.classList.remove("hidden"); $("#pzYes").focus();
+  $("#pzNo").onclick = closePz;
+  $("#pzYes").onclick = () => {
+    if (bal() < p[3]) return closePz();
+    S.spent = (S.spent || 0) + p[3]; (S.coupons = S.coupons || []).push({ e: p[0], n: p[1], w: p[2], d: new Date().toLocaleDateString(), used: false }); save();
+    showCoupon(S.coupons.length - 1); confetti();
+  };
+}
+function showCoupon(i) {
+  const c = S.coupons[i];
+  $("#pzBox").innerHTML = `<div class="ticket"><small>CUPÓN · COUPON</small><div class="em" aria-hidden="true">${c.e}</div><h3>${esc(c.n)}</h3><p style="margin:6px 0">${esc(c.w)}</p>
+    <p class="small" style="margin:0">Válido para / Good for: <b>${esc(S.name)}</b> · ${c.d}<br>💛 With love, Ali</p></div>
+    <p><b>Show this screen to Ali!</b></p>
+    <button class="btn" id="pzOk">¡Gracias!</button><button class="btn ghost" id="pzUse">Ali gave it to me ✓</button>`;
+  pz.classList.remove("hidden"); $("#pzOk").focus();
+  $("#pzOk").onclick = closePz;
+  let sure = false;
+  $("#pzUse").onclick = e => { if (!sure) { sure = true; e.target.textContent = "Tap again to mark it used"; return; } c.used = true; save(); closePz(); };
+}
+pz.onclick = e => { if (e.target === pz) closePz(); };
+
+function more() {
+  const goals = [[30, "Easy", "5 min"], [50, "Regular", "10 min"], [80, "Serious", "15 min"], [120, "Intense", "20+ min"]];
+  app.innerHTML = `<h1>Settings</h1>
+  <div class="card"><label for="nm"><b>Your name</b></label><input type="text" id="nm" value="${esc(S.name)}" style="margin-top:6px"></div>
+  <div class="card"><b>Daily goal</b><div class="choice">${goals.map(([v, t, m]) => `<button data-goal="${v}" class="${S.goal === v ? "on" : ""}">${t}<br><span class="small">${m}</span></button>`).join("")}</div></div>
+  <div class="card"><b>Voice speed</b><div class="choice">${[[.75, "🐢 Slow"], [1, "Normal"]].map(([v, t]) => `<button data-speed="${v}" class="${S.speed === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
+  <div class="card"><b>Back up my progress</b><p class="mute small" style="margin:4px 0 0">Progress is saved on this phone. Tap below, then paste it into Notes to keep it safe.</p>
+    <button class="btn" id="copy">📋 Copy my backup</button>
+    <p class="small" id="msg" role="status"></p>
+    <details><summary>Bring back progress from a backup</summary>
+      <textarea id="code" rows="3" aria-label="Paste backup here" placeholder="Paste your backup here"></textarea>
+      <button class="btn ghost" id="restore">Bring it back</button></details></div>
+  <div class="card"><b>Start over</b><p class="mute small">Erases all progress on this phone.</p><button class="btn ghost" id="reset">Reset everything</button></div>`;
+  $("#nm").oninput = e => { S.name = e.target.value.trim() || "Julia"; save(); };
+  app.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); app.querySelectorAll("[data-goal]").forEach(x => x.classList.toggle("on", x === b)); });
+  app.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => { S.speed = +b.dataset.speed; save(); app.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("on", x === b)); });
+  const backup = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  $("#copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(backup()); $("#msg").textContent = "✅ Copied! Now open Notes and paste it."; }
+    catch (e) { const c = $("#code"); c.closest("details").open = true; c.value = backup(); c.select(); $("#msg").textContent = "Press and hold the text below, then choose Copy."; }
+  };
+  $("#restore").onclick = () => {
+    try { const d = JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim())))); if (!d || typeof d.cards !== "object") throw 0; S = Object.assign(blank(), d); save(); $("#msg").textContent = "✅ Progress is back."; }
+    catch (e) { $("#msg").textContent = "That didn't work. Make sure you pasted the whole backup."; }
+  };
+  let armed = false;
+  $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Tap again to erase everything"; return; } S = blank(); save(); welcome(); };
+}
+
+/* ---------------- WELCOME ---------------- */
+function welcome() {
+  $("#nav").classList.add("hidden");
+  app.innerHTML = `<div class="hello" style="margin-top:30px"><h1>¡Hola, ${esc(S.name)}! 🌻</h1></div>
+    <div class="card"><p style="margin:0">Spanish the way your family speaks it: Mexican Spanish from Guadalajara, Jalisco. A few minutes a day, plus audio lessons for your route.</p></div>
+    <button class="big" id="pl"><span class="ic" aria-hidden="true">✨</span><span><b>Find my level</b><span>${UNITS.length} quick questions. It's OK to guess.</span></span></button>
+    <button class="big soft" id="sk"><span class="ic" aria-hidden="true">🌱</span><span><b>Start from the beginning</b><span>Best if Spanish is new to you</span></span></button>`;
+  $("#pl").onclick = placement;
+  $("#sk").onclick = () => { S.placed = true; save(); go("home"); };
+}
+
+/* ---------------- dark mode & cheat ---------------- */
+const root = document.documentElement;
+function setTheme(t) { root.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀️" : "🌙"; $("#theme").setAttribute("aria-label", t === "dark" ? "Light mode" : "Dark mode"); try { localStorage.setItem("esp-theme", t); } catch (e) {} }
+setTheme((() => { try { return localStorage.getItem("esp-theme"); } catch (e) {} })() || "light");
+$("#theme").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+// Every new page starts without cheating; the button shows only if the page has Spanish to translate.
+function cheatOff() { document.body.classList.remove("cheating"); $("#cheat").classList.remove("on"); $("#cheat").textContent = "🤫 Cheat"; }
+function showCount(bump) {
+  const n = S.cheats || 0, c = $("#ccount");
+  c.classList.toggle("hidden", !n);   // only shows up after the first cheat
+  $("#cnum").textContent = n; c.setAttribute("aria-label", `You've cheated ${n} ${n === 1 ? "time" : "times"}. Tap for a song.`);
+  if (bump) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+}
+new MutationObserver(() => {
+  cheatOff(); showCount();
+  $("#cheat").classList.toggle("hidden", !app.querySelector(".cheat-en"));
+}).observe(app, { childList: true });
+const kanye = $("#kanye");
+const closeK = () => { kanye.classList.add("hidden"); $("#cheat").focus(); };
+$("#cheat").onclick = () => {
+  if (document.body.classList.contains("cheating")) { cheatOff(); return; }   // second tap: back to Spanish
+  $("#kimg").src = "kanye-sad.jpg"; $("#kimg").alt = "Sad Kanye in a mariachi hat: You'll make Kanye sad";
+  $("#ksad").classList.remove("hidden"); $("#khappy").classList.add("hidden");
+  kanye.classList.remove("hidden"); $("#kno").focus();
+};
+$("#kyes").onclick = () => {
+  document.body.classList.add("cheating"); $("#cheat").classList.add("on"); $("#cheat").textContent = "🙈 Hide English";
+  S.cheats = (S.cheats || 0) + 1; save(); showCount(true); if (X && app.querySelector(".xhead")) X.cheat = X.peeked = true; closeK(); };
+$("#kno").onclick = () => {
+  $("#kimg").src = "kanye-happy.jpg"; $("#kimg").alt = "Happy Kanye in a mariachi hat: You're like old Kanye, straight from the soul";
+  $("#ksad").classList.add("hidden"); $("#khappy").classList.remove("hidden"); $("#kok").focus();
+};
+$("#kok").onclick = closeK;
+// Tap the crying mariachi: he sings a sad song of shame and teaches a Mexican phrase.
+const SHAME = [
+  ["¡Qué oso!", "How embarrassing!"],
+  ["¡Ay, qué vergüenza!", "Oh, the shame!"],
+  ["¡No manches!", "Come on, no way!"],
+  ["Ya ni la amuelas.", "Now you've really done it."],
+  ["Me das pena ajena.", "I'm embarrassed for you."],
+  ["Mi corazón llora.", "My heart is crying."],
+  ["¿Otra vez, mija?", "Again, sweetie?"],
+];
+let shameAt = 0, sad = null;
+function sadTrombone() {   // wah, wah, wah, waaah
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    sad = sad || new AC(); if (sad.state === "suspended") sad.resume();
+    const t0 = sad.currentTime + .05;
+    [[392, .45], [370, .45], [349, .45], [330, 1.3]].reduce((t, [f, d]) => {
+      const o = sad.createOscillator(), g = sad.createGain(), lp = sad.createBiquadFilter();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(f, t); lp.type = "lowpass"; lp.frequency.value = 1100;
+      if (d > 1) { const v = sad.createOscillator(), vg = sad.createGain(); v.frequency.value = 6; vg.gain.value = 9; v.connect(vg).connect(o.frequency); v.start(t); v.stop(t + d); o.frequency.linearRampToValueAtTime(f * .94, t + d); }
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .04); g.gain.setValueAtTime(.22, t + d - .12); g.gain.linearRampToValueAtTime(0, t + d);
+      o.connect(lp).connect(g).connect(sad.destination); o.start(t); o.stop(t + d + .02);
+      return t + d + .06;
+    }, t0);
+  } catch (e) {}
+}
+$("#ccount").onclick = () => {
+  const n = S.cheats || 0, [es, en] = SHAME[shameAt++ % SHAME.length];
+  $("#shEs").textContent = es; $("#shEn").textContent = en;
+  $("#shN").textContent = `Te asomaste ${n} ${n === 1 ? "vez" : "veces"} · You peeked ${n} ${n === 1 ? "time" : "times"}`;
+  const stage = $("#stage"); stage.querySelectorAll(".note").forEach(x => x.remove());
+  for (let i = 0; i < 7; i++) {
+    const s = document.createElement("span"); s.className = "note"; s.setAttribute("aria-hidden", "true");
+    s.textContent = ["🎵", "🎶", "💧"][i % 3]; s.style.left = (18 + Math.random() * 64) + "%";
+    s.style.animationDelay = (i * .3) + "s"; s.style.setProperty("--r", (Math.random() * 60 - 30) + "deg"); stage.appendChild(s);
+  }
+  $("#shame").classList.remove("hidden"); $("#shOk").focus();
+  sadTrombone(); setTimeout(() => { if (!$("#shame").classList.contains("hidden")) speakFallback(es); }, 2900);
+};
+const closeShame = () => { $("#shame").classList.add("hidden"); try { speechSynthesis.cancel(); } catch (e) {} $("#ccount").focus(); };
+$("#shOk").onclick = closeShame;
+$("#shame").onclick = e => { if (e.target.id === "shame") closeShame(); };
+new Image().src = "kanye-happy.jpg";
+
+/* ---------------- boot ---------------- */
+fetch("content.json").then(r => r.json()).then(units => {
+  UNITS = units; let idx = 0;
+  UNITS.forEach(u => u.lessons.forEach((l, li) => {
+    l.idx = idx; LESSONS.push({ idx, key: u.id + "-" + li, title: l.title, tip: l.tip, items: l.items, unit: u }); idx++;
+    l.items.forEach(it => { ITEMS[it.id] = it; ALL.push(it); });
+  }));
+  load();
+  S.placed ? go("home") : welcome();
+}).catch(() => { app.innerHTML = `<h1>Couldn't load the lessons</h1><p>Check your connection and open the app again.</p>`; });
+}
+</script>
+</body>
+</html>
