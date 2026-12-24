@@ -25,11 +25,11 @@
   --sel:var(--sel);--field:#fff;--sky:linear-gradient(#fff4cf,#fff8e6 40%,#fdf3d6);--navbg:rgba(255,250,235,.97);--goodbg:#d9f2d4;--goodink:#1d5a21;--badbg:#fde0e2;--badink:#8e1d26}
 :root[data-theme=dark]{color-scheme:dark;--bg:#17130c;--card:rgba(38,31,20,.94);--line:#4d3f27;--ink:#f6ecd6;--mute:#c9b99a;--blue:#a8661a;--blue-d:#6e420f;--rosa:#ffa257;
   --sel:#4a3a14;--field:#241d12;--sky:linear-gradient(#241b0d,#17130c 45%);--navbg:rgba(28,23,15,.97);--goodbg:#173b1b;--goodink:#bfeec3;--badbg:#45161a;--badink:#ffd2d5}
-:root[data-theme=dark] .garden{filter:brightness(.5) saturate(.85)}
+:root[data-theme=dark] .garden{background-image:url(art/home-night.webp)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{margin:0;background:var(--sky);min-height:100vh;color:var(--ink);font:18px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.garden{position:fixed;left:0;right:0;bottom:0;height:46vh;background:url(sunflowers.svg) center bottom/cover no-repeat;z-index:0;pointer-events:none}
+.garden{position:fixed;left:0;right:0;bottom:0;height:100vh;height:100lvh;background:url(art/home-day.webp) center bottom/cover no-repeat;z-index:0;pointer-events:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
@@ -38,6 +38,9 @@ h1{font-size:34px;line-height:1.1;margin:8px 0 6px;font-weight:900}
 h2{font-size:24px;margin:24px 0 10px;font-weight:900}
 p{margin:0 0 12px}
 .mute{color:var(--mute)}
+/* soft halo so loose text stays readable over the painting */
+.app>h1,.app>h2,.app>p,.done-in>h2,.done-in>p,.hello h1{text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 10px var(--bg),0 0 14px var(--bg)}
+.hint{width:fit-content;margin:0 auto 12px;padding:6px 16px;border-radius:999px;background:var(--card);text-align:center}
 .hidden{display:none!important}
 .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(120,80,10,.08)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -52,6 +55,7 @@ p{margin:0 0 12px}
 /* home */
 .hello{text-align:center;padding:6px 0 2px}
 .hello h1{font-size:36px}
+.wotd h2{margin:0;font-size:21px}.wotd .item{border-top:0;padding-bottom:0}
 .streak{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:900;font-size:19px}
 .goal{margin:16px 0 4px}
 .goal .row{justify-content:space-between;font-weight:800;margin-bottom:6px}
@@ -71,6 +75,11 @@ nav button i{font-style:normal;font-size:26px;line-height:1}
 nav button.on{color:var(--blue);background:var(--sel)}
 /* lesson list */
 .unit h3{margin:0;font-size:21px}
+.uhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.pic{flex:none;width:84px;height:84px;border-radius:18px;object-fit:cover;display:block;border:2px solid var(--line)}
+:root[data-theme=dark] .pic,:root[data-theme=dark] .scene,:root[data-theme=dark] .env{filter:brightness(.86)}
+.scene{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:2px solid var(--line);margin:0 0 14px}
+.env{display:block;width:210px;height:180px;margin:0 auto 14px;border-radius:22px;border:2px solid var(--line)}
 .lrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .lrow:first-of-type{border-top:0}
 .dot{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--line);color:var(--mute)}
@@ -119,7 +128,11 @@ input[type=text],textarea,select{width:100%;font-size:20px;padding:14px 16px;bor
 .wbtn.on{background:var(--rosa);box-shadow:0 4px 0 #8a3c06}
 .track .t{flex:1}.track b{display:block;font-size:20px;line-height:1.2}
 .track .bar{height:10px;margin-top:8px}
-.locked{opacity:.55}
+/* locked cards: solid, so the background art never shows through the text */
+.card.locked{background:#f4ead0;border-style:dashed;box-shadow:none;color:var(--mute)}
+:root[data-theme=dark] .card.locked{background:#221b11}
+.card.locked .pic{filter:saturate(.35) brightness(.94)}
+:root[data-theme=dark] .card.locked .pic{filter:saturate(.35) brightness(.55)}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .choice button{min-height:60px;border:2px solid var(--line);border-radius:16px;font-weight:800;background:var(--field);padding:8px;line-height:1.2}
 .choice button.on{border-color:var(--blue);background:var(--sel);color:var(--blue)}
@@ -414,8 +427,7 @@ function home() {
     <button class="btn ghost" id="remNo" style="margin-bottom:0">No thanks</button></div>` : ""}
   <button class="big gold" id="toWalk"><span class="ic" aria-hidden="true">🎧</span><span><b>Listen on my walk</b><span>Audio lessons for your headphones</span></span></button>
   ${TALKS.length ? `<button class="big soft" id="toTalks"><span class="ic" aria-hidden="true">💬</span><span><b>Real conversations</b><span>Hear Spanish like it's really spoken</span></span></button>` : ""}
-  <h2>Palabra del día<span class="cheat-en">Word of the day</span></h2>
-  <div class="card">${itemRow(wotd)}</div>
+  <div class="card wotd"><h2>Palabra del día<span class="cheat-en">Word of the day</span></h2>${itemRow(wotd)}</div>
   <button class="btn ghost" id="myw">📝 See all my words (${learned.length})</button>`;
   if (main) $("#main").onclick = main.f;
   if (d && nl) $("#newl").onclick = () => intro(next);
@@ -430,7 +442,7 @@ function home() {
 function lessons() {
   const firstOpen = LESSONS.findIndex(l => !S.done[l.key]);
   app.innerHTML = `<h1>Lessons</h1><p class="mute">Each one takes about 5 minutes. Finish one to open the next.</p>` +
-    UNITS.map((u, ui) => `<div class="card unit"><h3>${ui + 1}. ${esc(u.title)}</h3><p class="mute small" style="margin:0 0 6px">${esc(u.en)}</p>` +
+    UNITS.map((u, ui) => `<div class="card unit"><div class="uhead"><img class="pic" src="art/unit-${u.id}.webp" alt="" width="84" height="84" loading="lazy"><div><h3>${ui + 1}. ${esc(u.title)}</h3><span class="mute small">${esc(u.en)}</span></div></div>` +
       u.lessons.map(l => {
         const L = LESSONS[l.idx], open = l.idx < S.unlocked || S.done[L.key];
         const st = S.done[L.key] ? "done" : l.idx === firstOpen && open ? "now" : "";
@@ -784,7 +796,7 @@ function words() {
 /* ---------------- WELCOME NOTE (first open only) ---------------- */
 function hello() {
   $("#nav").classList.add("hidden"); window.scrollTo(0, 0);
-  app.innerHTML = `<p class="done-big" style="font-size:44px">💌</p><div class="done-in">
+  app.innerHTML = `<img class="env" src="art/envelope.webp" alt="" width="210" height="180"><div class="done-in">
     <div class="letter">hey juju ❤️
 i made this for you. it's spanish the way your family speaks it, guadalajara style.
 5 minutes a day. that's it. no pressure.
@@ -806,7 +818,6 @@ function hookTimes(after) {
 }
 
 /* ---------------- CONVERSATIONS ---------------- */
-const TALK_EM = { saludos: "👋", trabajo: "📬", familia: "📷", serestar: "📞", comida: "🌮", diario: "🏠", platicar: "🎉", tradiciones: "🎄" };
 // A conversation opens once the first lesson of its topic is done.
 const talkOpen = d => { const L = LESSONS.find(l => l.unit.id === d.unit); return !L || !!S.done[L.key] || L.idx < S.unlocked - 1; };
 function talks() {
@@ -814,7 +825,7 @@ function talks() {
   app.innerHTML = `<h1>💬 Pláticas<span class="cheat-en">Conversations</span></h1>
     <p class="mute">Short, real conversations. Listen first, then answer 3 questions.</p>` +
     TALKS.map((d, i) => { const open = talkOpen(d), L = LESSONS.find(l => l.unit.id === d.unit);
-      return `<button class="card tcard${open ? "" : " locked"}" data-talk="${i}" ${open ? "" : "disabled"}><span class="em" aria-hidden="true">${TALK_EM[d.unit] || "💬"}</span>
+      return `<button class="card tcard${open ? "" : " locked"}" data-talk="${i}" ${open ? "" : "disabled"}><img class="pic" src="art/talk-${d.id}-s.webp" alt="" width="84" height="84" loading="lazy">
       <span style="flex:1"><b>${esc(d.title)}</b><span class="small mute">${open ? esc(d.scene) : `🔒 Finish “${esc(L.title)}” to open`}</span></span>
       ${done[d.id] ? `<span aria-label="Done" style="font-size:24px">✅</span>` : ""}</button>`; }).join("");
   app.querySelectorAll("[data-talk]").forEach(b => b.onclick = () => talk(+b.dataset.talk));
@@ -826,9 +837,10 @@ function talk(i) {
   $("#nav").classList.add("hidden");
   app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><span class="mute small">Conversation</span></div>
     <h1>${esc(d.title)}</h1><p class="mute" style="margin-top:-4px">${esc(d.scene)}</p>
+    <img class="scene" src="art/talk-${d.id}.webp" alt="">
     <button class="btn" id="playAll">▶ Play the conversation</button>
     <div class="talk">${d.lines.map((l, n) => `<button class="bub${l.me ? " me" : ""}" data-line="${n}"><small>${esc(l.who === "Julia" ? (S.name || "Julia") : l.who)}</small>${esc(l.es)}<span class="cheat-en">${esc(l.en)}</span></button>`).join("")}</div>
-    <p class="mute small" style="text-align:center">Tap any line to hear it again.</p>
+    <p class="mute small hint">Tap any line to hear it again.</p>
     <button class="btn gold" id="toQuiz">I listened. Ask me questions!</button>`;
   $("#back").onclick = () => { stopTalk(); go("talks"); };
   const bubs = [...app.querySelectorAll(".bub")], mark = n => bubs.forEach((b, k) => b.classList.toggle("now", k === n));
