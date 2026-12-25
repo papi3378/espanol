@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Español para ti</title>
-<meta name="claude:search" content="A Spanish learning app in Mexican Spanish for one learner: a placement check, short lessons with plain-English grammar tips, daily review of words that come back at growing intervals, and audio lessons to play while walking. Exercises include picking answers, listening, building sentences, typing and saying phrases aloud, with a streak and daily goal. Similar to gamified language courses.">
+<meta name="claude:search" content="A Spanish learning app in Mexican Spanish for one learner: a placement check, short lessons with plain-English grammar tips, daily review at growing intervals, conversations, a choice of four voices, and audio lessons for walking with speed, skip and transcript controls. Exercises include picking answers, listening, building sentences, typing and saying phrases aloud with a pronunciation score. Also has word-by-word help, animated prize coupons, feedback notes, a streak and a daily goal.">
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Nunito';font-style:normal;font-weight:500 900;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
@@ -73,6 +73,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--navbg);border-top:2p
 nav button{flex:1;max-width:130px;min-height:64px;border-radius:16px;font-weight:900;font-size:15px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button i{font-style:normal;font-size:26px;line-height:1}
 nav button.on{color:var(--blue);background:var(--sel)}
+:root[data-theme=dark] nav button.on{color:#ffd66b}
 /* lesson list */
 .unit h3{margin:0;font-size:21px}
 .uhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
@@ -153,9 +154,6 @@ button.streak{min-height:44px}
 .prize .bar{height:8px;margin-top:6px}
 .prize .btn{width:auto;min-height:52px;padding:0 16px;margin:0;flex:none;font-size:17px}
 .prize.can{border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,197,30,.35)}
-.ticket{background:#fff8dc;color:#3a2408;border:3px dashed #c4560a;border-radius:18px;padding:18px 14px;margin:6px 0 12px}
-.ticket .em{font-size:64px;line-height:1}.ticket h3{font-size:28px;margin:6px 0 0}
-.ticket small{display:block;font-weight:800;letter-spacing:.12em;color:#c4560a}
 .coupon{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .coupon .btn{width:auto;margin:0;min-height:44px;padding:0 14px;font-size:15px}
 .coupon.used{opacity:.55}
@@ -189,6 +187,55 @@ button.streak{min-height:44px}
 .times a{display:grid;place-items:center;min-height:54px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--field);font-weight:800;text-decoration:none;color:var(--ink)}
 .times a.on{border-color:var(--blue);background:var(--sel);color:var(--blue)}
 .times a:active{transform:scale(.97)}
+/* home: one clear thing to do, and room to see the painting */
+.home .hello{padding:0}.home .hello h1{font-size:32px;margin:0 0 10px}
+.home .chips .streak{font-size:17px;padding:4px 14px;min-height:44px}
+.home .big{margin:14px 0 18px;padding:16px 18px;border-radius:24px}
+.home .big .ic{width:54px;height:54px;font-size:26px}
+.home .big b{font-size:22px}
+.gline{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:14px;font-weight:800;opacity:1}
+.gline i{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;display:block}
+.gline i u{display:block;height:100%;background:var(--gold);border-radius:99px}
+.big .gline,.big .gline span{display:flex;font-size:14px;margin-top:0;opacity:1}.big .gline{margin-top:9px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.links button{min-height:78px;padding:9px 4px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:15px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform 140ms var(--ease-out)}
+.links button i{font-style:normal;font-size:24px;line-height:1}
+.links button:active{transform:scale(.97)}
+.pill{display:flex;align-items:center;gap:4px;margin:10px auto 0;width:fit-content;max-width:100%;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:16px}
+.pill button{min-height:44px;padding:0 14px;font-weight:800;font-size:16px}
+.pill button + button{padding:0 14px 0 4px;color:var(--mute)}
+/* listen player */
+.chipsrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin-top:8px}
+.chipsrow button{min-height:46px;border:2px solid var(--line);border-radius:13px;font-weight:800;font-size:16px;background:var(--field);padding:2px;line-height:1.15}
+.chipsrow button small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.chipsrow button.on{border-color:var(--blue);background:linear-gradient(var(--sel),var(--sel)),var(--card);color:var(--blue)}
+:root[data-theme=dark] .chipsrow button.on,:root[data-theme=dark] .choice button.on,:root[data-theme=dark] .times a.on{color:#ffd66b}
+.player{margin-top:14px;border-top:2px solid var(--line);padding-top:8px}
+.seek{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;touch-action:none}
+.seek::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--rosa) var(--p,0%),var(--line) var(--p,0%))}
+.seek::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--rosa) var(--p,0%),var(--line) var(--p,0%))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--blue);border:3px solid #fff;margin-top:-9px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.seek::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--blue);border:3px solid #fff}
+.ptime{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--mute);margin-top:-6px;font-variant-numeric:tabular-nums}
+.skips{display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;gap:8px;align-items:center;margin:8px 0 4px}
+.skips button:not(.wbtn){min-height:54px;border-radius:15px;background:var(--field);border:2px solid var(--line);font-weight:900;font-size:18px}
+.skips button:active{transform:scale(.97)}
+.lbl{font-size:14px;font-weight:800;color:var(--mute);margin:10px 0 -3px;display:block}
+.tr{max-height:min(46vh,420px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:10px;border:2px solid var(--line);border-radius:16px;background:var(--field);padding:6px;position:relative}
+.tr h4{margin:10px 8px 4px;font-size:15px;color:var(--rosa)}
+.tr button{display:flex;gap:10px;width:100%;text-align:left;padding:9px 10px;min-height:44px;border-radius:11px;font-size:17px;line-height:1.3;border:2px solid transparent}
+.tr button time{flex:none;width:40px;font-size:13px;line-height:1.7;color:var(--mute);font-variant-numeric:tabular-nums}
+.tr .en-l{color:var(--mute)}.tr .es{font-weight:800}
+.tr .slow small{font-size:12px;color:var(--mute);font-weight:700}
+.tr button.now{background:var(--sel);border-color:var(--rosa)}
+.said{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:96px;margin-top:10px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:13px;font-weight:800;color:var(--mute)}
+.week i{width:100%;max-width:28px;border-radius:8px 8px 3px 3px;background:var(--line);min-height:5px;display:block}
+.week i.on{background:var(--gold)}
+.msgbox{white-space:pre-line;background:var(--field);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0 0;font-size:17px;line-height:1.45}
+body{touch-action:manipulation}
+.app{-webkit-user-select:none;user-select:none}.app input,.app textarea,.msgbox{-webkit-user-select:text;user-select:text}
 details summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
 /* corners: cheat (left) and dark mode (right) */
 .cornerL{position:fixed;top:12px;left:12px;z-index:30;display:flex;gap:8px;align-items:center}
@@ -221,7 +268,16 @@ details summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
 @keyframes float{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(-190px) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){.stage img,.note{animation:none}.note{display:none}}
 .cheat-en{display:none;width:fit-content;font-size:17px;font-weight:900;color:#111;background:#ffe14d;border:2px solid #111;border-radius:8px;padding:1px 8px;margin-top:4px;line-height:1.35}
-body.cheating .cheat-en{display:block}
+body.cheating .cheat-en,body.cheating .cheat-es{display:block}
+.app .cheat-en,.app .cheat-es,.cheat-tip{text-shadow:none}
+.cheat-es{display:none}
+.opt .cheat-en{font-size:16px;font-weight:800;margin-top:6px}.tile{text-align:center}.tile .cheat-en{font-size:14px;font-weight:800;padding:0 6px;margin:3px auto 0}
+.coach{text-align:center;margin:0 0 14px;padding:26px 14px 16px;border-radius:22px;background:var(--card);border:2px solid var(--line)}.coach .mic{width:104px;height:104px;border-radius:50%;font-size:46px;background:var(--gold);color:#2b2210;box-shadow:0 6px 0 var(--gold-d),0 0 0 calc(var(--lv,0)*34px) rgba(247,197,30,.35);transition:box-shadow 90ms linear,transform 140ms var(--ease-out)}
+.coach .mic:active{transform:scale(.96)}.coach .mic.on{background:var(--bad);box-shadow:0 0 0 calc(8px + var(--lv,0)*34px) rgba(196,45,40,.28)}.coach .mic.think{opacity:.6}.coach p{margin:12px 0 4px}
+.score{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 12px;font-size:20px;font-weight:800}.score b{min-width:74px;padding:6px 10px;border-radius:18px;font-size:34px;line-height:1.1;color:#fff}.score.good b{background:#2c7a33}.score.ok b{background:#a86400}.score.bad b{background:#b3261e}
+.heard{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.heard .w{min-height:52px;padding:6px 14px;border-radius:14px;font-size:20px;font-weight:800;border:2px solid;background:var(--card);color:var(--ink)}.heard .w small{display:block;font-size:13px;color:var(--mute)}
+.heard .good{border-color:#2c7a33}.heard .ok{border-color:#d98a00}.heard .bad{border-color:#c42d28}
+.cheat-tip{display:none;width:fit-content;margin:12px auto;padding:6px 16px;border-radius:999px;background:var(--card);font-size:15px;font-weight:700;text-align:center}body.cheating .cheat-tip{display:block}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
 .mbox{position:relative;background:var(--bg);border-radius:24px;padding:14px;max-width:520px;width:100%;text-align:center}
 .mbox img{width:100%;border-radius:16px;display:block}
@@ -253,6 +309,69 @@ body.cheating .cheat-en{display:block}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
 @media (prefers-reduced-motion:reduce){.sheet:not(.hidden),.modal:not(.hidden)>*,.opt.wrong,.shake,.done-big,.done-in>*{animation:fadeIn 200ms ease}
   .opt:active,.tile:active,.corner:active,button.streak:active,nav button:active,.choice button:active{transform:none}}
+/* ---- the gift she unwraps when she redeems a prize ---- */
+#gift{position:fixed;inset:0;z-index:60;overflow:hidden auto;background:radial-gradient(circle at 50% 42%,#7a1f4d,#2b0d2b 58%,#120616);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;animation:fadeIn 220ms ease}
+#gift canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#gift .rays{position:fixed;left:50%;top:42%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(rgba(255,214,79,.34) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 46%);mask:radial-gradient(circle,#000 6%,transparent 46%);opacity:0;pointer-events:none;transition:opacity 500ms ease}
+#gift.open .rays{opacity:1;animation:spin 26s linear infinite}#gift.calm .rays{opacity:.45}
+@keyframes spin{to{transform:rotate(360deg)}}
+#gift .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}#gift.open .flash{animation:flash 520ms ease-out}@keyframes flash{0%{opacity:1}100%{opacity:0}}
+#gift .ring{position:fixed;left:50%;top:44%;width:60px;height:60px;margin:-30px;border-radius:50%;border:10px solid #ffe07a;opacity:0;pointer-events:none}
+#gift.open .ring{animation:ring 800ms var(--ease-out)}#gift.open .ring+.ring{animation-delay:130ms;border-color:#ff5fa8}@keyframes ring{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(16);border-width:1px}}
+#gift.kick>.gin{animation:kick 420ms ease-out}@keyframes kick{10%{transform:translate(-10px,8px) rotate(-1.4deg)}30%{transform:translate(9px,-7px) rotate(1.1deg)}50%{transform:translate(-6px,4px)}75%{transform:translate(3px,-2px)}}
+.gin{position:relative;z-index:2;width:100%;max-width:420px;margin:auto}
+.gpts{display:inline-block;padding:8px 20px;border-radius:999px;background:rgba(0,0,0,.35);font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.gsay{min-height:44px;margin:14px 0 0;font-size:30px;font-weight:900;line-height:1.15}.gsay small{display:block;font-size:17px;font-weight:700;opacity:.85}
+.gbox{display:block;width:min(290px,74vw);margin:6px auto 0;padding:0;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));animation:drop 720ms cubic-bezier(.3,1.5,.5,1) backwards;-webkit-tap-highlight-color:transparent}
+.gbox svg{display:block;width:100%;overflow:visible;animation:nudge 2.2s ease-in-out infinite}.gbox *{transform-box:fill-box}
+@keyframes drop{0%{transform:translateY(-70vh) rotate(-14deg)}}
+@keyframes nudge{0%,62%,100%{transform:none}68%{transform:rotate(-5deg)}74%{transform:rotate(5deg)}80%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}}
+.gbox .leak{opacity:var(--leak,0);transition:opacity 160ms ease}.gbox .lid{transform-origin:50% 100%;transform:translateY(var(--lift,0)) rotate(var(--tilt,0deg));transition:transform 180ms cubic-bezier(.3,1.8,.5,1)}
+.gbox.hit svg{animation:hit 380ms ease-out}@keyframes hit{0%{transform:scale(1)}18%{transform:scale(1.16,.8)}42%{transform:scale(.88,1.18) rotate(-5deg)}66%{transform:scale(1.06,.95) rotate(4deg)}}
+.gbox.charge svg{animation:charge 70ms linear infinite}@keyframes charge{0%{transform:translate(-5px,3px) scale(.92)}50%{transform:translate(5px,-3px) scale(.9)}}
+.gbox.gone{animation:gone 260ms ease-in forwards}@keyframes gone{to{transform:scale(1.7);opacity:0}}
+.gwin{font-size:clamp(38px,12vw,56px);font-weight:900;line-height:1;margin:0 0 14px;color:#ffe07a;text-shadow:0 4px 0 #b0005e,0 8px 22px rgba(0,0,0,.45)}
+.gwin i{display:inline-block;font-style:normal;white-space:pre;animation:letter 620ms cubic-bezier(.3,1.8,.5,1) backwards;animation-delay:calc(180ms + var(--i)*48ms)}@keyframes letter{0%{transform:translateY(60px) scale(0) rotate(-40deg)}}
+.gnote{margin:14px auto 0;max-width:360px;padding:12px 16px;border-radius:18px;background:#fff8dc;color:#3a2408;font-size:18px;font-weight:700;line-height:1.35;white-space:pre-line;animation:rise 480ms var(--ease-out) 1500ms backwards}
+.gin .btn{animation:rise 420ms var(--ease-out) backwards}.gin.won .btn{animation-delay:1900ms}
+/* ---- the coupon ---- */
+.tkwrap{perspective:900px}.tkwrap.fly{animation:fly 1000ms cubic-bezier(.2,1.25,.4,1) backwards}@keyframes fly{0%{transform:translateY(90px) scale(.05) rotate(-200deg)}}
+.tk{position:relative;overflow:hidden;border-radius:26px;color:#3a2408;background:#fff8dc;text-align:center;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 220ms var(--ease-out);touch-action:pan-y;
+ -webkit-mask:radial-gradient(circle 13px at 0 var(--cut,72%),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--cut,72%),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 var(--cut,72%),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--cut,72%),#0000 97%,#000) right/51% 100% no-repeat}
+.tk header{display:flex;justify-content:space-between;padding:10px 18px;background:var(--c,#c4560a);color:#fff;font-size:14px;font-weight:900}
+.tk .sc{display:block;width:100%;height:auto;cursor:pointer}
+.tk h3{margin:14px 14px 2px;font-size:32px;line-height:1.05;font-weight:900;color:var(--c,#c4560a)}.tk p{margin:0 18px 14px;font-size:18px;font-weight:700;line-height:1.35}
+.tk footer{border-top:3px dashed var(--c,#c4560a);margin:0 20px;padding:12px 0 16px;font-size:16px;line-height:1.4}.tk footer b{display:block;font-size:20px}
+.tk::after{content:"";position:absolute;inset:-20% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.1) 45%,rgba(255,255,255,.75) 50%,rgba(255,180,220,.35) 53%,rgba(160,220,255,.3) 56%,transparent 60%);transform:translateX(-70%);animation:foil 4.2s ease-in-out 1.2s infinite}@keyframes foil{0%{transform:translateX(-70%)}38%,100%{transform:translateX(70%)}}
+.tk.pulse{animation:tkp 420ms cubic-bezier(.3,1.7,.5,1)}@keyframes tkp{35%{transform:scale(1.07) rotate(-1.5deg)}}
+.stampd{position:absolute;left:50%;top:40%;z-index:3;padding:8px 20px;border:7px solid #b3261e;border-radius:14px;color:#b3261e;background:rgba(255,248,220,.82);font-size:38px;font-weight:900;white-space:nowrap;transform:translate(-50%,-50%) rotate(-14deg);animation:slam 260ms cubic-bezier(.5,0,.9,.4)}@keyframes slam{0%{transform:translate(-50%,-50%) rotate(8deg) scale(4.4);opacity:0}}
+.prize.can{position:relative;overflow:hidden;border-color:var(--gold);box-shadow:0 0 0 3px rgba(247,197,30,.35),0 6px 20px rgba(196,86,10,.22)}.prize.can .em{animation:hop 1.7s cubic-bezier(.3,0,.4,1) infinite}@keyframes hop{0%,40%,100%{transform:none}14%{transform:translateY(-9px) rotate(-7deg)}26%{transform:translateY(0) scale(1.12,.9)}}
+.prize.can::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 3.4s ease-in-out infinite;pointer-events:none}@keyframes sheen{45%,100%{transform:translateX(100%)}}
+.coupon .sc{flex:none;width:92px;height:69px;border-radius:14px}.coupon>span:nth-of-type(1){flex:1;min-width:0}
+/* scenes */
+.sc *{transform-box:fill-box;transform-origin:center}.sc .spin{animation:spin var(--d,7s) linear infinite}.sc .back{animation-direction:reverse}
+.sc .steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{transform:translateY(10px) scaleX(.7);opacity:0}35%{opacity:.75}100%{transform:translateY(-34px) scaleX(1.35);opacity:0}}
+.sc .bob{animation:bob var(--d,2.2s) ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.sc .sway{transform-origin:50% 100%;animation:sway var(--d,3s) ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.sc .tw{animation:tw var(--d,1.8s) ease-in-out infinite}@keyframes tw{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1);opacity:1}}
+.sc .up{animation:up var(--d,2.8s) ease-out infinite}@keyframes up{0%{transform:translateY(12px) scale(.3);opacity:0}25%{opacity:1}100%{transform:translateY(-58px) scale(1.1);opacity:0}}
+.sc .toe{animation:toe 1.3s ease-in-out infinite}@keyframes toe{0%,55%,100%{transform:none}25%{transform:translateY(-6px) scale(1.12)}}
+.sc .pul{animation:pul 1.8s ease-out infinite}@keyframes pul{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.sc .kn{animation:kn 1.5s ease-in-out infinite}@keyframes kn{0%,100%{transform:none}25%{transform:translate(7px,-6px) rotate(8deg)}50%{transform:translate(12px,2px)}75%{transform:translate(4px,8px) rotate(-6deg)}}
+.sc .kn2{animation:kn2 1.5s ease-in-out infinite}@keyframes kn2{0%,100%{transform:none}25%{transform:translate(-7px,-6px) rotate(-8deg)}50%{transform:translate(-12px,2px)}75%{transform:translate(-4px,8px) rotate(6deg)}}
+.sc .clap{transform-origin:0 100%;animation:clap 1.9s cubic-bezier(.6,0,.3,1) infinite}@keyframes clap{0%,42%,100%{transform:rotate(-24deg)}56%,70%{transform:rotate(0)}62%{transform:rotate(-3deg)}}
+.sc .popc{animation:popc 1.3s cubic-bezier(.2,.7,.5,1) infinite}@keyframes popc{0%{transform:translateY(26px)}45%{transform:translateY(-26px) rotate(140deg)}90%,100%{transform:translateY(26px) rotate(280deg)}}
+.sc .fall{animation:fallin 2.4s cubic-bezier(.5,0,.8,.5) infinite}@keyframes fallin{0%{transform:translateY(-78px) rotate(-90deg);opacity:0}12%{opacity:1}60%{transform:none;opacity:1}66%{transform:translateY(-6px)}72%,88%{transform:none;opacity:1}100%{opacity:0}}
+.sc .sq{animation:sq 5s steps(1) infinite}@keyframes sq{0%{opacity:0}50%,100%{opacity:1}}
+.sc .bite{animation:bite 5.6s linear infinite}@keyframes bite{0%{opacity:1;transform:none}4%{opacity:1;transform:scale(1.14)}8%,70%{opacity:0;transform:scale(.2)}78%,100%{opacity:1;transform:none}}
+.sc .wipe{animation:wipe 2.6s ease-in-out infinite}@keyframes wipe{0%,100%{transform:translate(-26px,10px) rotate(-14deg)}25%{transform:translate(10px,-24px) rotate(10deg)}50%{transform:translate(28px,8px) rotate(18deg)}75%{transform:translate(-4px,26px)}}
+.sc .flame{transform-origin:50% 100%;animation:flame 520ms ease-in-out infinite alternate}@keyframes flame{0%{transform:scale(1,.92) rotate(-3deg)}50%{transform:scale(.9,1.08)}100%{transform:scale(1.06,1) rotate(4deg)}}
+.sc .cl{transform-origin:50% 100%;animation:cl 2.6s cubic-bezier(.5,0,.3,1) infinite}@keyframes cl{0%,30%,100%{transform:none}48%,56%{transform:translateX(9px) rotate(13deg)}}
+.sc .cr{transform-origin:50% 100%;animation:cr 2.6s cubic-bezier(.5,0,.3,1) infinite}@keyframes cr{0%,30%,100%{transform:none}48%,56%{transform:translateX(-9px) rotate(-13deg)}}
+.sc .ping{animation:ping 2.6s linear infinite}@keyframes ping{0%,46%{transform:scale(0);opacity:0}52%{transform:scale(1.2);opacity:1}72%,100%{transform:scale(1.7);opacity:0}}
+.sc .fly2{animation:fly2 6s linear infinite}@keyframes fly2{0%{transform:translate(-150px,46px) rotate(-12deg)}100%{transform:translate(170px,-34px) rotate(-12deg)}}
+.sc .drift{animation:drift var(--d,14s) linear infinite}@keyframes drift{0%{transform:translateX(-160px)}100%{transform:translateX(200px)}}
+@media (prefers-reduced-motion:reduce){#gift *,#gift,.sc *,.prize.can *,.prize.can::after,.tk::after{animation:none!important}.prize.can::after,.tk::after{display:none}.sc .steam,.sc .up,.sc .tw{opacity:.7}}
 </style>
 </head>
 <body>
@@ -268,9 +387,10 @@ body.cheating .cheat-en{display:block}
 <button class="corner" id="theme" aria-label="Dark mode">🌙</button>
 <div class="modal hidden" id="kanye" role="dialog" aria-modal="true" aria-label="Cheat?"><div class="mbox">
   <img id="kimg" src="kanye-sad.jpg" alt="">
-  <div id="ksad"><h3>Show the English?</h3><button class="btn" id="kno" style="background:var(--good);box-shadow:0 5px 0 #1d5a21">💪 Be like the old Kanye</button><button class="btn" id="kyes" style="background:var(--bad);box-shadow:0 5px 0 #8e1d26">😢 You'll make Kanye sad</button></div>
+  <div id="ksad"><h3>Show the English?</h3><p class="small" style="margin:6px 0 0">You'll see what each Spanish word means, and you can <b>double-tap a word</b> to hear it. The answer is still up to you.</p><button class="btn" id="kno" style="background:var(--good);box-shadow:0 5px 0 #1d5a21">💪 Be like the old Kanye</button><button class="btn" id="kyes" style="background:var(--bad);box-shadow:0 5px 0 #8e1d26">😢 You'll make Kanye sad</button></div>
   <div id="khappy" class="hidden"><h3>¡Eso! No cheating. 💪</h3><button class="btn" id="kok">Back to Spanish</button></div>
 </div></div>
+<div id="gift" class="hidden" role="dialog" aria-modal="true" aria-label="Your prize"></div>
 <div class="modal hidden" id="pz" role="dialog" aria-modal="true" aria-label="Prize"><div class="mbox" id="pzBox"></div></div>
 <div class="app" id="app"><p class="mute">Cargando…</p></div>
 <nav id="nav" class="hidden">
@@ -329,6 +449,10 @@ const blank = () => ({ name: "Julia", goal: 50, speed: 1, placed: false, unlocke
 function load() { try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
+// Private codes (one-tap sending, speaking coach). Typed in once on this phone, never part of a backup and never in this file.
+let PRIV = {}; try { PRIV = JSON.parse(localStorage.getItem(KEY + "-private") || "{}") || {}; } catch (e) {}
+function keepPriv() { try { localStorage.setItem(KEY + "-private", JSON.stringify(PRIV)); } catch (e) {} }
+
 const $ = s => document.querySelector(s);
 const app = $("#app");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -337,13 +461,48 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 function today(off = 0) { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
 /* ---------------- audio ---------------- */
-let cur = null;
+// Four free voices (Kokoro). Phrases are packed per topic and voice, so one small download covers a whole lesson.
+const VOICES = [["dora", "Dora", "woman"], ["heart", "Heart", "woman"], ["alex", "Alex", "man"], ["santi", "Santi", "man"]];
+const voice = () => VOICES.some(v => v[0] === S.voice) ? S.voice : "dora";
+let VO = { buckets: 8, words: [], walk: {} }, WORDS = new Set();
+const packs = {};
+function pack(path) {   // {id: mp3 as base64}, fetched once
+  return packs[path] = packs[path] || fetch("audio/" + path + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete packs[path]; throw e; });
+}
+const ready = {};       // clips already unpacked, so they can start right inside the tap
+function clip(path, key) {
+  const k = path + "|" + key;
+  if (ready[k]) return ready[k];
+  return pack(path).then(p => {
+    if (!p[key]) throw 0;
+    return ready[k] = ready[k] || URL.createObjectURL(new Blob([Uint8Array.from(atob(p[key]), c => c.charCodeAt(0))], { type: "audio/mpeg" }));
+  });
+}
+const voicePack = id => voice() + "/" + id.split("-")[0];
+const gloss = t => (t.toLowerCase().match(/[a-záéíóúüñ]+/g) || []).map(w => (VO.en || {})[w]).filter(Boolean).join(" · ");
+const under = t => { const g = gloss(t); return g ? `<span class="cheat-en">${esc(g)}</span>` : ""; };   // English under a Spanish choice, never the answer
+const TIP2 = `<p class="cheat-tip">👆 Double-tap a Spanish word to hear it</p>`;
+const warm = items => [...new Set(items.map(it => voicePack(it.id)))].forEach(p => pack(p).catch(() => {}));
+// One player is reused for every short clip: once a tap has started it, iPhones let it play again later.
+const say = new Audio(); let sayN = 0, unlocked = false;
+const HUSH = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+document.addEventListener("click", () => { if (!unlocked) { unlocked = true; if (say.paused && !say.src) { say.src = HUSH; say.play().catch(() => {}); } } }, true);
+function stopSay() { sayN++; say.onended = null; try { say.pause(); } catch (e) {} }
+function playClip(path, key, text, done) {
+  stopSay(); const n = sayN;
+  const go2 = src => {
+    if (n !== sayN) return;
+    say.src = src; say.defaultPlaybackRate = say.playbackRate = S.speed || 1;
+    say.onended = () => { if (n === sayN && done) done(); };
+    say.play().catch(e => { if (n === sayN && !(e && e.name === "AbortError")) { speakFallback(text); if (done) done(); } });
+  };
+  const c = clip(path, key);
+  if (typeof c === "string") go2(c); else c.then(go2, () => { if (n === sayN) { speakFallback(text); if (done) done(); } });
+}
 function play(id) {
   const it = ITEMS[id]; if (!it) return;
-  try { if (cur) cur.pause(); } catch (e) {}
-  const a = new Audio("audio/" + id + ".mp3");
-  a.playbackRate = S.speed; cur = a;
-  a.play().catch(() => speakFallback(it.es));
+  if (!wa.paused) wa.pause();
+  playClip(voicePack(id), id, it.es);
 }
 // Tiny right/wrong sounds (made in code, no files). Can be turned off in Settings.
 let AC = null;
@@ -360,10 +519,75 @@ function ding(ok) {
     });
   } catch (e) {}
 }
+// While cheat is on, double-tap a Spanish word to hear just that word. Rows with their own play button don't need it.
+const cheating = () => document.body.classList.contains("cheating");
+// These are words in both languages, so they only count inside a Spanish phrase.
+const BOTH = new Set("a me no son once come the he has red pan sin mi su el al dice van ten real animal capital hotel local natural normal total usual taco tacos tamales mariachi guadalajara julia ali texas mode case sales era favor hay fin pluma".split(" "));
+const ES_BOX = ".es,.cheat-es,.tile,.bub,.gapline,.reveal,.opt,.sh-es,h1";
+function wordAt(x, y, target) {
+  if (!cheating() || !target || !target.closest || target.closest("nav,input,textarea,select,.cornerL,#theme,.item,#gift") || target.textContent.length > 600) return null;
+  const walk = document.createTreeWalker(target, NodeFilter.SHOW_TEXT), L = /[a-záéíóúüñ]+/gi; let n, best = null;
+  while ((n = walk.nextNode())) for (const m of n.data.matchAll(L)) {
+    const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+    for (const q of r.getClientRects()) {
+      const dx = Math.max(q.left - x, x - q.right, 0), dy = Math.max(q.top - y, y - q.bottom, 0), d = Math.hypot(dx, dy);
+      if (q.width && d <= 12 && (!best || d < best.d)) best = { d, n, w: m[0] };
+    }
+  }
+  if (!best) return null;
+  const w = best.w.toLowerCase(), box = best.n.parentElement;
+  if (box.closest(".cheat-en,.en,.en-l,small")) return null;   // English lines
+  const known = WORDS.has(w), all = t => (t.toLowerCase().match(/[a-záéíóúüñ]+/g) || []).every(x => WORDS.has(x));
+  let inEs = box.closest(ES_BOX); if (inEs && BOTH.has(w) && inEs.matches(".opt,h1,.reveal") && !all(inEs.firstChild && inEs.firstChild.data || inEs.textContent)) inEs = null;   // "Tell me" is English, "Me llamo" isn't
+  if (!(known && (inEs || !BOTH.has(w))) && !(box.closest(".tile,.bub,.gapline,.es,.cheat-es"))) return null;
+  return { w, el: box.closest("button,.es,p,h1,h2,h3,b") || box };
+}
+function warmWords() {   // load the words on this screen ahead of the first double-tap
+  if (WORDS.size) [...new Set((app.textContent.toLowerCase().match(/[a-záéíóúüñ]+/g) || []).filter(w => WORDS.has(w)).map(wordPack))].forEach(n => pack(voice() + "/words-" + n).catch(() => {}));
+}
+const wordPack = w => [...w].reduce((n, c) => n + c.charCodeAt(0), 0) % VO.buckets;
+function sayWord(w, el) {
+  const again = !wa.paused, ta = talkAudio && !talkAudio.paused ? talkAudio : null; if (again) wa.pause(); if (ta) ta.pause();
+  if (el) { el.classList.add("said"); setTimeout(() => el.classList.remove("said"), 700); }
+  const back = () => {   // pick up where she was
+    if (again) wa.play().catch(() => {});
+    if (ta && ta === talkAudio) ta.play().catch(() => {}); else document.querySelectorAll(".bub.now").forEach(x => x.classList.remove("now"));
+  };
+  if (((VO.phone || {})[voice()] || []).includes(w)) { stopSay(); const n = sayN; speakFallback(w); setTimeout(() => { if (n === sayN) back(); }, 1100); }   // a few tiny words sound best in the phone's own Spanish voice
+  else playClip(voice() + "/words-" + wordPack(w), w, w, back);
+}
+// Taps are read from the finger lifting, not the click after it: iPhones sometimes hold back the second click of a quick pair.
+let tap1 = null, eat = 0, finger = 0;
+function tapped(x, y, target) {   // true when this was the second tap of a pair, on a word
+  const t = Date.now(), p = tap1;
+  if (p && t - p.t < 420 && Math.hypot(x - p.x, y - p.y) < 30) {
+    tap1 = null;
+    if (p.hit && cheating()) { if (p.undo) p.undo(); sayWord(p.hit.w, p.hit.el.isConnected ? p.hit.el : null); return true; }
+  }
+  const hit = wordAt(x, y, target); tap1 = { t, x, y, hit };
+  // A word tile moves when tapped once, so hearing it puts it back where it was.
+  const tile = target.closest && target.closest(".tile");
+  if (tile && hit) tap1.undo = tile.closest("#bank") ? () => { const l = $("#ans").lastElementChild; if (l) l.click(); }
+    : () => { const f = [...document.querySelectorAll("#bank .tile")].find(b => !b.classList.contains("used") && b.dataset.w === tile.dataset.w); if (f) f.click(); };
+  return false;
+}
+document.addEventListener("pointerup", e => {
+  if (e.pointerType === "mouse" || !e.isPrimary || !e.isTrusted) return;
+  finger = Date.now(); if (tapped(e.clientX, e.clientY, e.target)) eat = finger;
+}, true);
+document.addEventListener("click", e => {
+  if (!e.isTrusted) return;
+  const t = Date.now();
+  if (t - finger < 700) { if (t - eat < 700) { eat = 0; e.stopPropagation(); e.preventDefault(); } return; }   // the finger already handled it
+  if (tapped(e.clientX, e.clientY, e.target)) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+let uttered = null;   // kept so the phone doesn't drop it halfway
 function speakFallback(text) {
   if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = "es-MX"; u.rate = .9 * S.speed; speechSynthesis.speak(u);
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  const u = uttered = new SpeechSynthesisUtterance(text), all = speechSynthesis.getVoices(); u.lang = "es-MX"; u.rate = .9 * (S.speed || 1);
+  const v = all.find(x => /es[-_]MX/i.test(x.lang)) || all.find(x => /es[-_](US|419)/i.test(x.lang)); if (v) u.voice = v;
+  speechSynthesis.speak(u);
 }
 
 /* ---------------- progress helpers ---------------- */
@@ -385,10 +609,10 @@ const strength = id => (S.cards[id] ? S.cards[id].box : 0);
 /* ---------------- navigation ---------------- */
 let tab = "home";
 function go(t) {
-  tab = t; window.scrollTo(0, 0); stopTalk();
+  tab = t; window.scrollTo(0, 0); stopTalk(); stopSay(); app.classList.toggle("home", t === "home");
   $("#nav").classList.remove("hidden");
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ({ home, lessons, walk, words, prizes, more, talks })[t]();
+  ({ home, lessons, walk, words, prizes, more, talks, progress })[t]();
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
 app.addEventListener("click", e => {
@@ -413,29 +637,118 @@ function home() {
   const main = d ? { t: "Start today's practice", s: `Review ${Math.min(d, 15)} ${d === 1 ? "word" : "words"} · about ${Math.max(1, Math.round(Math.min(d, 15) * .25))} min`, f: startReview }
     : nl ? { t: S.done[LESSONS[0].key] ? "Start today's practice" : "Start my first lesson", s: nl.review ? `⭐ Checkpoint: ${nl.unit.title} · about 5 min` : `New lesson: ${nl.title} · about 5 min`, f: () => intro(next) }
     : null;
+  const goalBar = `<span class="gline"><i><u style="width:${Math.min(100, xpToday / S.goal * 100)}%"></u></i>${goalMet ? "🌻 Goal done!" : `Today ${xpToday} / ${S.goal}`}</span>`;
   app.innerHTML = `
   <div class="hello"><h1>${hi}, ${esc(S.name)}!<span class="cheat-en">${h < 12 ? "Good morning" : h < 19 ? "Good afternoon" : "Good evening"}, ${esc(S.name)}!</span></h1>
-    <div class="chips"><span class="streak">🔥 ${S.streak} ${S.streak === 1 ? "day" : "days"} in a row</span>
-    <button class="streak" id="pts">🎁 ${bal()} points</button></div></div>
-  <div class="card goal"><div class="row"><span>${goalMet ? "🌻 Today's goal done!" : "Today's goal"}</span><span>${Math.min(xpToday, S.goal)} / ${S.goal}</span></div>
-    <div class="bar"><div style="width:${Math.min(100, xpToday / S.goal * 100)}%"></div></div></div>
-  ${main ? `<button class="big" id="main"><span class="ic" aria-hidden="true">▶</span><span><b>${main.t}</b><span>${esc(main.s)}</span></span></button>`
-         : `<div class="card"><b>You finished every lesson. 🌻</b> Keep listening and reviewing so it sticks.</div>`}
-  ${d && nl ? `<button class="big soft" id="newl"><span class="ic" aria-hidden="true">📖</span><span><b>New lesson</b><span>${esc(nl.title)}</span></span></button>` : ""}
-  ${!S.remindAsked && S.done && Object.keys(S.done).length ? `<div class="card" id="remCard"><b>⏰ Want a daily reminder?</b><p class="small mute" style="margin:4px 0 0">Pick a time. Your phone will ask to add it to your calendar. Tap <b>Add</b>.</p>
-    <div class="times">${timeLinks(R_TIMES.filter(r => ["0700", "1200", "1700", "2000"].includes(r[0])))}</div>
-    <button class="btn ghost" id="remNo" style="margin-bottom:0">No thanks</button></div>` : ""}
-  <button class="big gold" id="toWalk"><span class="ic" aria-hidden="true">🎧</span><span><b>Listen on my walk</b><span>Audio lessons for your headphones</span></span></button>
-  ${TALKS.length ? `<button class="big soft" id="toTalks"><span class="ic" aria-hidden="true">💬</span><span><b>Real conversations</b><span>Hear Spanish like it's really spoken</span></span></button>` : ""}
-  <div class="card wotd"><h2>Palabra del día<span class="cheat-en">Word of the day</span></h2>${itemRow(wotd)}</div>
-  <button class="btn ghost" id="myw">📝 See all my words (${learned.length})</button>`;
-  if (main) $("#main").onclick = main.f;
-  if (d && nl) $("#newl").onclick = () => intro(next);
-  $("#toWalk").onclick = () => go("walk");
+    <div class="chips"><button class="streak" id="stk">🔥 ${S.streak} ${S.streak === 1 ? "day" : "days"}</button>
+    <button class="streak" id="pts">🎁 ${bal().toLocaleString()} points</button></div></div>
+  ${main ? `<button class="big" id="main"><span class="ic" aria-hidden="true">▶</span><span style="flex:1"><b>${main.t}</b><span>${esc(main.s)}</span>${goalBar}</span></button>`
+         : `<button class="big" id="main"><span class="ic" aria-hidden="true">🌻</span><span style="flex:1"><b>You finished every lesson!</b><span>Tap to listen and keep it fresh</span>${goalBar}</span></button>`}
+  <div class="links">
+    ${TALKS.length ? `<button id="toTalks"><i aria-hidden="true">💬</i>Conversations</button>` : ""}
+    <button id="myw"><i aria-hidden="true">📝</i>My words</button>
+    <button id="wotd"><i aria-hidden="true">🌻</i>Word of the day</button></div>
+  ${d && nl ? `<div class="pill"><button id="newl">📖 Or start: ${esc(nl.title)}</button></div>`
+    : !S.remindAsked && Object.keys(S.done).length ? `<div class="pill" id="remPill"><button id="remYes">⏰ Set a daily reminder</button><button id="remNo" aria-label="No thanks">✕</button></div>` : ""}`;
+  $("#main").onclick = main ? main.f : () => go("walk");
+  if ($("#newl")) $("#newl").onclick = () => intro(next);
+  $("#stk").onclick = () => go("progress");
   $("#pts").onclick = () => go("prizes");
   if ($("#toTalks")) $("#toTalks").onclick = () => go("talks");
-  if ($("#remCard")) { $("#remNo").onclick = () => { S.remindAsked = true; save(); $("#remCard").remove(); }; hookTimes(() => { const c = $("#remCard"); if (c) c.innerHTML = `<b>✅ Reminder set!</b><p class="small mute" style="margin:4px 0 0">If your phone asked, tap <b>Add</b>. You can change the time in Settings.</p>`; }); }
   $("#myw").onclick = () => go("words");
+  $("#wotd").onclick = () => showWotd(wotd);
+  if ($("#remPill")) {
+    $("#remNo").onclick = () => { S.remindAsked = true; save(); $("#remPill").remove(); };
+    $("#remYes").onclick = askReminder;
+  }
+  warm([wotd]);
+}
+function popup(html) { $("#pzBox").innerHTML = html; pz.classList.remove("hidden"); $("#pzOk").onclick = closePz; $("#pzOk").focus(); }
+function showWotd(it) {
+  popup(`<div style="font-size:44px;line-height:1.1" aria-hidden="true">🌻</div><p class="qkind" style="margin:6px 0 0">Palabra del día · Word of the day</p>
+    <p class="reveal es" style="margin:6px 0 2px">${esc(it.es)}</p><p class="mute">${esc(it.en)}</p>
+    <button class="btn gold" id="wPlay">🔊 Hear it</button><button class="btn ghost" id="pzOk">Close</button>`);
+  $("#wPlay").onclick = () => play(it.id); play(it.id);
+}
+function askReminder() {
+  popup(`<h3>⏰ Daily reminder</h3><p class="small mute" style="margin:6px 0 0">Pick a time. Your phone will ask to add it to your calendar. Tap <b>Add</b>.</p>
+    <div class="times">${timeLinks(R_TIMES.filter(r => ["0700", "1200", "1700", "2000"].includes(r[0])))}</div>
+    <p class="small" id="remMsg" role="status" style="margin:10px 0 0">More times are in Settings.</p><button class="btn ghost" id="pzOk">Close</button>`);
+  hookTimes(() => { const m = $("#remMsg"); if (m) m.innerHTML = "✅ <b>Reminder set!</b> If your phone asked, tap <b>Add</b>."; if ($("#remPill")) $("#remPill").remove(); }, $("#pzBox"));
+}
+
+/* ---------------- MY PROGRESS (and the note she can send to Ali) ---------------- */
+function progressText() {
+  const n = k => Object.keys(k || {}).length, les = LESSONS.filter(l => S.done[l.key]).length, ph = Object.keys(S.cards).filter(id => ITEMS[id]).length, t = S.days[today()] || 0;
+  const one = (c, a, b) => `${c} ${c === 1 ? a : b}`;
+  return [`${S.name === "Julia" ? "juju" : S.name}'s spanish update 🌻`,
+    `🔥 ${one(S.streak, "day", "days")} in a row`,
+    `📚 ${les} of ${LESSONS.length} lessons done`,
+    `🗣️ ${one(ph, "phrase", "phrases")} learned`,
+    `💬 ${one(n(S.talks), "conversation", "conversations")} finished`,
+    `🎁 ${bal().toLocaleString()} points to spend`,
+    S.cheats ? `🤫 cheated ${one(S.cheats, "time", "times")}` : `😇 zero cheating`,
+    t >= S.goal ? `today's goal: done ✅` : `today: ${t} of ${S.goal} points`].join("\n");
+}
+const herNote = () => (S.note || "").trim() ? `\n\n📝 ${S.name === "Julia" ? "juju" : S.name} says:\n${S.note.trim()}` : "";
+// One tap: goes to a small script in ali's own Google account (send_to_ali.gs), which emails it to him. The link is typed in once and stays on this phone.
+async function ping(text) {
+  const [title, ...rest] = text.split("\n");
+  const r = await fetch(PRIV.ali, { method: "POST", body: JSON.stringify({ title, message: rest.join("\n").trim() || title }) });   // plain text on purpose: Google's scripts don't answer the extra check browsers make for JSON
+  if (!r.ok || (await r.text()).trim() !== "ok") throw new Error("not sent");
+}
+const NOT_HERE = KEY === "esp-dev" ? " (This test page isn't allowed to send. The real app is.)" : "";
+async function sendProgress(msg, btn, noteToo) {
+  const text = progressText() + (noteToo ? herNote() : ""), sent = () => { if (noteToo && S.note) { S.note = ""; save(); if ($("#note")) $("#note").value = ""; } };
+  if (PRIV.ali) {
+    if (btn) btn.disabled = true; msg.textContent = "Sending…";
+    try { await ping(text); sent(); msg.textContent = "💌 Sent to ali!"; ding(true); }
+    catch (e) { msg.textContent = "That didn't go through. Check your signal and tap again." + NOT_HERE; }
+    if (btn) setTimeout(() => btn.disabled = false, 1500);
+    return;
+  }
+  share(text, msg);
+}
+async function share(text, msg) {
+  if (navigator.share) {
+    try { await navigator.share({ text }); msg.textContent = "💌 Ready! If you picked Messages, just hit send."; return; }
+    catch (e) { if (e && e.name === "AbortError") { msg.textContent = "No problem, nothing was sent."; return; } }
+  }
+  try { await navigator.clipboard.writeText(text); msg.textContent = "✅ Copied! Open your texts with Ali and paste it."; }
+  catch (e) { msg.textContent = "Press and hold the message above, copy it, then text it to Ali."; }
+}
+function progress() {
+  checkStreak();
+  const wk = [...Array(7)].map((_, i) => { const k = today(i - 6), p = k.split("-"); return [["S", "M", "T", "W", "T", "F", "S"][new Date(+p[0], p[1] - 1, +p[2]).getDay()], S.days[k] || 0]; });
+  const top = Math.max(S.goal, ...wk.map(w => w[1])), les = LESSONS.filter(l => S.done[l.key]).length;
+  app.innerHTML = `<h1>My progress</h1>
+    <div class="stats"><div class="stat">🔥 ${S.streak}<small>${S.streak === 1 ? "day" : "days"} in a row</small></div><div class="stat">${les}/${LESSONS.length}<small>lessons</small></div><div class="stat">${Object.keys(S.cards).filter(id => ITEMS[id]).length}<small>phrases</small></div></div>
+    <div class="card"><b>This week</b><div class="week" role="img" aria-label="Points each day: ${wk.map(w => w[1]).join(", ")}">${wk.map(([l, v]) => `<div><i class="${v ? "on" : ""}" style="height:${Math.round(v / top * 70)}%"></i>${l}</div>`).join("")}</div></div>
+    <div class="card"><b>💌 Send ali my progress</b>
+      <label class="lbl" for="note">Notes for ali</label>
+      <textarea id="note" rows="3" maxlength="1200" placeholder="Too easy? Too hard? Something broken? Tell him and he'll fix it.">${esc(S.note || "")}</textarea>
+      <p class="small mute" style="margin:12px 0 0">This is what he'll see. It only goes out when you send it.</p>
+      <div class="msgbox" id="preview"></div>
+      <button class="btn" id="send">${PRIV.ali ? "Send it to ali" : "Share it with ali"}</button>
+      <p class="small" id="sendMsg" role="status" style="margin:0"></p>
+      ${PRIV.ali ? `<button class="btn ghost" id="textIt">Text it instead</button>` : ""}
+      <details><summary>${PRIV.ali ? "✅ One-tap sending is on" : "⚡ Turn on one-tap sending"}</summary>
+        ${PRIV.ali ? `<p class="small">One tap and it lands in ali's email.</p><button class="btn ghost" id="aliOff">Turn it off</button>`
+          : `<p class="small">Paste the private link ali sent you. After that, one tap sends it straight to him.</p>
+        <input type="text" id="aliCode" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Private link" placeholder="Private link">
+        <button class="btn" id="aliOn">Connect</button><p class="small" id="aliMsg" role="status" style="margin:0"></p>`}</details></div>`;
+  const show = () => $("#preview").textContent = progressText() + herNote();
+  show(); $("#note").oninput = e => { S.note = e.target.value; save(); show(); };
+  $("#send").onclick = () => sendProgress($("#sendMsg"), $("#send"), true);
+  if ($("#textIt")) $("#textIt").onclick = () => share(progressText() + herNote(), $("#sendMsg"));
+  if ($("#aliOff")) $("#aliOff").onclick = () => { delete PRIV.ali; keepPriv(); progress(); };
+  if ($("#aliOn")) $("#aliOn").onclick = async () => {
+    const c = $("#aliCode").value.trim(), m = $("#aliMsg");
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[-\w]{20,}\/exec$/.test(c)) { m.textContent = "That link doesn't look right. Copy the whole thing from ali's message."; return; }
+    m.textContent = "Connecting…"; PRIV.ali = c;
+    try { await ping(`${S.name === "Julia" ? "juju" : S.name}'s phone is connected 🌻\nYou'll get her progress here when she sends it.`); keepPriv(); progress(); $("#sendMsg").textContent = "✅ Connected! Ali just got a hello."; }
+    catch (e) { delete PRIV.ali; m.textContent = "Couldn't reach it. Check your signal and try again." + NOT_HERE; }
+  };
 }
 
 /* ---------------- LESSON LIST ---------------- */
@@ -468,9 +781,10 @@ function intro(i) {
   app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><span class="mute small">${esc(L.unit.title)} · Lesson ${i + 1}</span></div>
     <h1>${esc(L.title)}</h1><p class="cheat-en" style="margin-top:-4px">${esc(L.unit.en)}</p>
     <div class="card tip"><b>Tip</b>${esc(L.tip)}</div>
-    <h2>New phrases</h2><p class="mute small">Tap to hear each one. Say it out loud after it.</p>
+    <h2>New phrases</h2><p class="mute small">Tap ▶ to hear each one, then say it out loud.</p>
     <div class="card">${L.items.map(it => itemRow(it)).join("")}</div>
     <button class="btn" id="go">Start practice</button>`;
+  warm(L.items);
   $("#back").onclick = () => go("lessons");
   $("#go").onclick = () => runLesson(i);
 }
@@ -528,6 +842,7 @@ function makeEx(it, kind) {
 }
 let X = null;   // current session
 function session(exs, mode, onEnd) {
+  warm(exs.map(e => e.it));
   X = { exs, i: 0, mode, onEnd, xp: 0, right: 0, missed: new Set(), peeked: false };
   $("#nav").classList.add("hidden");
   render();
@@ -593,33 +908,39 @@ function render() {
   const head = `<div class="xhead"><button class="x" id="quit" aria-label="Quit">✕</button><div class="bar"><div style="width:${pct}%"></div></div></div>`;
   if (e.kind === "choose") {
     const opts = shuffle([it.es].concat(nearMiss(it, 3)));
-    body = `<p class="qkind">Choose the Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">Answer: ${esc(it.es)}</p><div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${IDK}`;
+    body = `<p class="qkind">Choose the Spanish</p><p class="qtext">${esc(it.en)}</p><div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}${under(o)}</button>`).join("")}</div>${TIP2}${IDK}`;
   } else if (e.kind === "listen") {
     const sp = e.es, opts = sp ? shuffle([it.es].concat(nearMiss(it, 3))) : shuffle([it].concat(sameLesson(it, 3))).map(o => o.en);
-    body = `<p class="qkind">${sp ? "Which one did you hear?" : "What does it mean?"}</p><div class="row" style="margin-bottom:18px"><button class="bigplay" data-play="${it.id}" aria-label="Play again">${PLAY}</button><span class="mute">Tap to hear it again</span></div><p class="cheat-en" style="margin:-6px 0 14px">You heard: ${esc(it.es)} = ${esc(it.en)}</p>
-      <div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${IDK}`;
+    body = `<p class="qkind">${sp ? "Which one did you hear?" : "What does it mean?"}</p><div class="row" style="margin-bottom:18px"><button class="bigplay" data-play="${it.id}" aria-label="Play again">${PLAY}</button><span class="mute">Tap to hear it again</span></div>${sp ? "" : `<p class="cheat-es gapline">${esc(it.es)}</p>`}
+      <div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}${sp ? under(o) : ""}</button>`).join("")}</div>${TIP2}${IDK}`;
     setTimeout(() => play(it.id), 250);
   } else if (e.kind === "gap") {
     const w = toks(it.es), cand = w.map((t, i) => [i, split(t)[1]]).filter(([, c]) => c.length > 1), k = (cand.find(([, c]) => FLIP[c.toLowerCase()]) && Math.random() < .6 ? cand.filter(([, c]) => FLIP[c.toLowerCase()]) : cand);
     const [gi, gw] = pick(k), [ga, , gz] = split(w[gi]);
     const wrong = nearMiss(it, 6).map(s2 => toks(s2)[gi]).filter(Boolean).map(t => split(t)[1]);
-    const opts = shuffle([gw].concat([...new Set(wrong.filter(x => norm(x) !== norm(gw)).concat(FLIP[gw.toLowerCase()] ? [keepCase(gw, FLIP[gw.toLowerCase()])] : []))].slice(0, 3)));
+    const bad = [], twin = ["te", "le", "les"], lw = gw.toLowerCase(), offer = x => { const c = keepCase(gw, x.toLowerCase()); if (bad.length < 3 && loose(c) !== loose(gw) && !bad.some(b => loose(b) === loose(c)) && !(twin.includes(lw) && twin.includes(x.toLowerCase()))) bad.push(c); };
+    if (FLIP[lw]) offer(FLIP[lw]);
+    wrong.forEach(offer);
+    shuffle(others(it, 12, "es").flatMap(o => toks(o.es).slice(1).map(t => split(t)[1])).filter(x => x.length > 1 && x === x.toLowerCase() && !w.some(t => loose(split(t)[1]) === loose(x))))
+      .sort((a, b) => Math.abs(a.length - gw.length) - Math.abs(b.length - gw.length)).forEach(offer);   // words of about the same length, so the answer doesn't stand out
+    const opts = shuffle([gw].concat(bad));
     e.gap = gw;
-    body = `<p class="qkind">Fill in the missing word</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p>
+    body = `<p class="qkind">Fill in the missing word</p><p class="qtext">${esc(it.en)}</p>
       <p class="gapline">${w.map((t, i) => i === gi ? `${esc(ga)}<span class="blank" id="blank">?</span>${esc(gz)}` : esc(t)).join(" ")}</p>
-      <div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>${IDK}`;
+      <div class="opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}${under(o)}</button>`).join("")}</div>${TIP2}${IDK}`;
   } else if (e.kind === "build") {
     const mine = toks(it.es), flipT = mine.map(t => { const [a, c, z] = split(t); return FLIP[c.toLowerCase()] ? a + keepCase(c, FLIP[c.toLowerCase()]) + z : null; }).filter(t => t && !mine.includes(t));
     const extra = others(it, 4, "es").flatMap(o => toks(o.es)).filter(w => !mine.includes(w));
     const tiles = shuffle(mine.concat(shuffle(flipT).slice(0, 2), shuffle([...new Set(extra)]).slice(0, 4 - Math.min(2, flipT.length))));
-    body = `<p class="qkind">Build it in Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p><div class="answer" id="ans"></div><div class="bank" id="bank">${tiles.map((w, k) => `<button class="tile" data-k="${k}">${esc(w)}</button>`).join("")}</div>`;
+    body = `<p class="qkind">Build it in Spanish</p><p class="qtext">${esc(it.en)}</p><div class="answer" id="ans"></div><div class="bank" id="bank">${tiles.map((w, k) => `<button class="tile" data-k="${k}" data-w="${esc(w)}">${esc(w)}${under(w)}</button>`).join("")}</div>${TIP2}`;
   } else if (e.kind === "type") {
-    body = `<p class="qkind">Type it in Spanish</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p>
+    body = `<p class="qkind">Type it in Spanish</p><p class="qtext">${esc(it.en)}</p>
       <input type="text" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer">
       <div class="accents">${"á é í ó ú ñ ¿ ¡".split(" ").map(c => `<button data-c="${c}" aria-label="Add ${c}">${c}</button>`).join("")}</div>
       <p class="mute small" style="margin-top:8px">Accents won't count against you, but try them.</p>`;
   } else {
-    body = `<p class="qkind">Say it out loud</p><p class="qtext">${esc(it.en)}</p><p class="cheat-en" style="margin:-10px 0 12px">In Spanish: ${esc(it.es)}</p><p class="mute">Say the Spanish out loud first, then check.</p>
+    body = `<p class="qkind">Say it out loud</p><p class="qtext">${esc(it.en)}</p><p class="mute">${coachOn() ? "Say it in Spanish, and the coach will score you." : "Say the Spanish out loud first, then check."}</p>
+      <div id="coach"></div>
       <div id="rv"></div>`;
   }
   app.innerHTML = head + body + `<div style="height:110px"></div>`;
@@ -645,9 +966,9 @@ function render() {
   } else if (e.kind === "build") {
     btn.textContent = "Check"; btn.disabled = true;
     app.querySelectorAll("#bank .tile").forEach(t => t.onclick = () => {
-      t.classList.add("used"); built.push(t.textContent);
-      const c = document.createElement("button"); c.className = "tile"; c.textContent = t.textContent;
-      c.onclick = () => { c.remove(); t.classList.remove("used"); built = [...$("#ans").children].map(x => x.textContent); btn.disabled = !built.length; };
+      t.classList.add("used"); built.push(t.dataset.w);
+      const c = document.createElement("button"); c.className = "tile"; c.dataset.w = t.dataset.w; c.innerHTML = t.innerHTML;
+      c.onclick = () => { c.remove(); t.classList.remove("used"); built = [...$("#ans").children].map(x => x.dataset.w); btn.disabled = !built.length; };
       $("#ans").appendChild(c); btn.disabled = false;
     });
     btn.onclick = () => answer(norm(built.join(" ")) === norm(it.es));
@@ -662,8 +983,10 @@ function render() {
       answer(ok, ok && !exact ? "Watch the accents: " + it.es : "");
     };
   } else {
-    btn.textContent = "Check my answer";
+    btn.textContent = coachOn() ? "Skip the mic, show me" : "Check my answer";
+    if (coachOn()) coach($("#coach"), it.es, r => { btn.textContent = "Continue"; btn.onclick = () => { stopMic(); answer(r.score >= 60, "", true); }; });
     btn.onclick = () => {
+      stopMic(); $("#coach").remove();
       $("#rv").innerHTML = `<p class="reveal">${esc(it.es)}</p><button class="btn ghost" data-play="${it.id}">Hear it again</button>
         <div class="row" style="flex-wrap:nowrap"><button class="btn" id="yes" style="background:var(--good);box-shadow:0 5px 0 #0b5a33">I said it</button><button class="btn" id="no" style="background:var(--bad);box-shadow:0 5px 0 #8e1d26">Not quite</button></div>`;
       play(it.id); btn.remove();
@@ -721,7 +1044,9 @@ function finish(title, text, placed) {
     ${newPrize ? `<button class="card tip" id="toPz" style="width:100%;text-align:left;font-size:inherit"><b>🎁 You can get a prize!</b>${newPrize[0]} ${esc(newPrize[1])}: ${esc(newPrize[2])}. Tap to see your prizes.</button>` : ""}
     ${dried}
     ${goalHit ? `<div class="card tip"><b>Daily goal reached!</b>¡Qué padre, ${esc(S.name)}! You hit today's goal.</div>` : ""}
-    <button class="btn" id="fin">Continue</button></div>`;
+    <button class="btn" id="fin">Continue</button>
+    ${X.mode === "placement" ? "" : `<button class="btn ghost" id="tell">💌 Send ali my progress</button><p class="small mute" id="tellMsg" role="status" style="text-align:center"></p>`}</div>`;
+  if ($("#tell")) $("#tell").onclick = () => sendProgress($("#tellMsg"), $("#tell"));
   $("#fin").onclick = () => go(placed ? "lessons" : "home");
   if ($("#toPz")) $("#toPz").onclick = () => go("prizes");
   if (X.mode !== "placement") confetti();
@@ -738,43 +1063,150 @@ function confetti() {
 
 /* ---------------- WALK (one big play button per audio lesson) ---------------- */
 const wa = $("#wa");
-let waUnit = null;
+let waUnit = null, waOpen = null, waTr = false, dragging = false;
+const RATES = [[.5, "0.5×"], [.75, "0.75×"], [1, "1×"], [1.5, "1.5×"], [2, "2×"]];
+const rateRow = (cur2, attr) => `<div class="chipsrow" role="group" aria-label="Speed">${RATES.map(([v, t]) => `<button data-${attr}="${v}" class="${cur2 === v ? "on" : ""}" aria-pressed="${cur2 === v}">${t}</button>`).join("")}</div>`;
+const voiceRow = () => `<div class="chipsrow" role="group" aria-label="Voice">${VOICES.map(([v, n, w]) => `<button data-voice="${v}" class="${voice() === v ? "on" : ""}" aria-pressed="${voice() === v}">${n}<small>${w}</small></button>`).join("")}</div>`;
+const pressed = (list, on) => list.forEach(b => { const y = on(b); b.classList.toggle("on", y); b.setAttribute("aria-pressed", y); });
+const clock = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+const cues = u => (VO.walk[voice()] || {})[u] || [];
+const cueAt = (list, t) => { let n = -1; for (let k = 0; k < list.length && list[k][0] <= t + .05; k++) n = k; return n; };
+const walkSrc = u => `audio/${voice()}/walk-${u}.mp3`;
+function walkRate() { wa.defaultPlaybackRate = wa.playbackRate = S.wspeed || 1; }
+const whole = {};
+function wholeFile(url) {   // some hosts can't send part of a file, and skipping needs that: load it all once instead
+  return whole[url] = whole[url] || fetch(url).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => URL.createObjectURL(b.type ? b : new Blob([b], { type: "audio/mpeg" }))).catch(e => { delete whole[url]; throw e; });
+}
+const canSkip = a => a.seekable.length && a.seekable.end(a.seekable.length - 1) > 1;
+let wantT = null;   // where to start once the file is ready
+function walkSeek(t) {
+  if (wa.readyState < 1) { wantT = Math.max(0, t); walkPaint(); return; }
+  wa.currentTime = Math.min(Math.max(0, t), Math.max(0, (wa.duration || 1e9) - .2)); walkPaint();
+}
+const walkNow = () => wantT !== null ? wantT : wa.currentTime;
+let waTried = "";
+function walkWhole() {
+  const u = waUnit, url = u && walkSrc(u); if (!url || waTried === url) return;
+  waTried = url; const was = !wa.paused, t = wantT !== null ? wantT : wa.currentTime;
+  wholeFile(url).then(src => { if (waUnit !== u || walkSrc(u) !== url) return; const on = was || !wa.paused; wantT = Math.max(t, wa.currentTime || 0) || null; wa.src = src; walkRate(); if (on) wa.play().catch(() => {}); walkSay(""); })
+    .catch(() => { waTried = ""; walkSay("📶 Can't load this one right now. Check your signal, then tap ▶ again."); });
+}
+function walkSay(t) { const m = $("#pMsg"); if (m) m.textContent = t; }
+wa.addEventListener("error", walkWhole);
+wa.addEventListener("playing", () => walkSay(""));
+wa.addEventListener("loadedmetadata", () => { walkRate(); if (!wa.src.startsWith("blob:") && !canSkip(wa)) { walkWhole(); return; } if (wantT !== null) { const t = wantT; wantT = null; walkSeek(t); } });
+let savedAt = 0;
+function walkKeep(force) {   // remember the spot, so she can stop mid-route and pick up later
+  if (!waUnit || wantT !== null || (!force && Math.abs(wa.currentTime - savedAt) < 8)) return;
+  savedAt = wa.currentTime; const n = cueAt(cues(waUnit), wa.currentTime);
+  (S.wpos = S.wpos || {})[waUnit] = wa.ended ? 0 : Math.max(0, n); save();
+}
 function walkPaint() {
+  if (tab !== "walk") return;
   app.querySelectorAll("[data-walk]").forEach(b => {
     const on = b.dataset.walk === waUnit && !wa.paused;
     b.classList.toggle("on", on); b.textContent = on ? "❚❚" : "▶";
     b.setAttribute("aria-label", (on ? "Pause " : "Play ") + b.dataset.name);
   });
-  app.querySelectorAll("[data-wbar]").forEach(d => {
-    d.style.width = d.dataset.wbar === waUnit && wa.duration ? (wa.currentTime / wa.duration * 100) + "%" : "0%";
-  });
-}
-["play", "pause", "ended", "timeupdate"].forEach(ev => wa.addEventListener(ev, () => { if (tab === "walk") walkPaint(); }));
-function walkToggle(u, name) {
-  if (waUnit === u && !wa.paused) { wa.pause(); return; }
-  if (waUnit !== u) {
-    waUnit = u; wa.src = "audio/walk-" + u + ".mp3";
-    if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: "Español para ti" }); } catch (e) {}
-    if (S.walked !== today()) { S.walked = today(); addXp(10); }
+  const sk = $("#seek"); if (!sk || waOpen !== waUnit) return;
+  const d = wa.duration || 0, t = dragging ? +sk.value : walkNow();
+  if (d) { sk.max = d; if (!dragging) sk.value = t; sk.style.setProperty("--p", t / d * 100 + "%"); }
+  sk.setAttribute("aria-valuetext", clock(t) + " of " + clock(d));
+  $("#pNow").textContent = clock(t); $("#pLeft").textContent = d ? "-" + clock(d - t) : "";
+  const box = $("#tr"); if (!box) return;
+  const n = cueAt(cues(waUnit), t), was = box.querySelector(".now"), now = box.querySelector(`[data-cue="${n}"]`);
+  if (was !== now) {
+    if (was) was.classList.remove("now");
+    if (now) { now.classList.add("now"); if (Date.now() - trTouched > 4000) box.scrollTo({ top: now.offsetTop - box.clientHeight / 2 + now.offsetHeight / 2, behavior: "smooth" }); }
   }
-  wa.play().catch(() => {});
 }
-function walk() {
+let trTouched = 0;
+["play", "pause", "ended", "timeupdate", "seeked", "durationchange"].forEach(ev => wa.addEventListener(ev, () => { walkPaint(); if (ev !== "timeupdate") walkMedia(); if (ev !== "durationchange" && ev !== "play") walkKeep(ev !== "timeupdate"); }));
+function walkMedia() {   // lock screen and headphone buttons
+  if (!("mediaSession" in navigator)) return;
+  const ms = navigator.mediaSession;
+  try { ms.playbackState = wa.paused ? "paused" : "playing"; } catch (e) {}
+  try { if (wa.duration) ms.setPositionState({ duration: wa.duration, position: Math.min(wa.currentTime, wa.duration), playbackRate: wa.playbackRate }); } catch (e) {}
+}
+if ("mediaSession" in navigator) [["play", () => wa.play().catch(() => {})], ["pause", () => wa.pause()], ["seekbackward", () => walkSeek(wa.currentTime - 10)], ["seekforward", () => walkSeek(wa.currentTime + 10)], ["seekto", d => walkSeek(d.seekTime)]]
+  .forEach(([a, f]) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} });
+function walkLoad(u) {
+  waUnit = u; wantT = null; savedAt = 0;
+  const n = (S.wpos || {})[u] || 0, c = cues(u); waTried = "";
+  if (n > 0 && c[n]) wantT = c[n][0];
+  wa.src = walkSrc(u); wa.preload = "metadata"; walkRate();
+  const un = UNITS.find(x => x.id === u);
+  if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: `${UNITS.indexOf(un) + 1}. ${un.title}`, artist: "Español para ti", artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+}
+function walkPlay() {
+  stopSay(); stopTalk();
+  if (S.walked !== today()) { S.walked = today(); addXp(10); }
+  if (wa.error) { const t = walkNow(); wantT = t || null; waTried = ""; wa.src = walkSrc(waUnit); }   // lost signal earlier: try again
+  if (wa.ended) wa.currentTime = 0;
+  walkRate(); wa.play().catch(() => {});
+}
+function walkToggle(u) {
+  if (waUnit === u && !wa.paused) { wa.pause(); return; }
+  if (waUnit !== u) walkLoad(u);
+  if (waOpen !== u) { waOpen = u; walk(true); }
+  walkPlay();
+}
+function setVoice(v) {
+  if (voice() === v) return;
+  const n = waUnit ? cueAt(cues(waUnit), walkNow()) : -1, was = !wa.paused;
+  if (waUnit) wa.pause();
+  S.voice = v; save();
+  if (waUnit) {   // same line, new voice
+    const c = cues(waUnit); wantT = n > 0 && c[n] ? c[n][0] : null; waTried = ""; wa.src = walkSrc(waUnit); walkRate();
+    if (was) wa.play().catch(() => {});
+  }
+}
+const trRow = (c, k) => c[1] === "h" ? `<button data-cue="${k}"><time>${clock(c[0])}</time><span style="font-weight:800;color:var(--rosa)">${esc(c[2])}</span></button>`
+  : `<button data-cue="${k}"><time>${clock(c[0])}</time><span class="${c[1] === "en" ? "en-l" : "es " + c[1]}">${esc(c[2])}${c[1] === "slow" ? " <small>slow</small>" : ""}</span></button>`;
+function player(u) {
+  return `<div class="player"><input type="range" class="seek" id="seek" min="0" max="${wa.duration || 100}" step="0.1" value="0" aria-label="Move through the lesson">
+    <div class="ptime"><span id="pNow">0:00</span><span id="pLeft"></span></div>
+    <div class="skips"><button data-skip="-10" aria-label="Back 10 seconds">−10</button><button data-skip="-5" aria-label="Back 5 seconds">−5</button>
+      <button class="wbtn" data-walk="${u.id}" data-name="${esc(u.title)}">▶</button>
+      <button data-skip="5" aria-label="Forward 5 seconds">+5</button><button data-skip="10" aria-label="Forward 10 seconds">+10</button></div>
+    <p class="small" id="pMsg" role="status" style="margin:0;text-align:center"></p>
+    <span class="lbl">Speed</span>${rateRow(S.wspeed || 1, "wrate")}
+    <span class="lbl">Voice</span>${voiceRow()}
+    <button class="btn ghost" id="trBtn" aria-expanded="${waTr}" style="margin-bottom:0">${waTr ? "Hide transcript" : "📜 Transcript"}</button>
+    ${waTr ? `<p class="small mute" style="margin:8px 0 0">Tap a line to jump there.</p><div class="tr" id="tr">${cues(u.id).map(trRow).join("")}</div>` : ""}</div>`;
+}
+function walk(keep) {
+  const y = window.scrollY;
+  if (waOpen === null && waUnit) waOpen = waUnit;
   app.innerHTML = `<h1>Listen 🎧</h1>
-  <div class="card"><p style="margin:0">Put in your headphones and tap <b>▶</b>. You hear English, then a pause to <b>say it in Spanish in your head</b>, or mouth it quietly. Then you hear the Spanish slowly, then at normal speed.</p></div>
+  ${waOpen ? "" : `<div class="card"><p style="margin:0">Put in your headphones and tap <b>▶</b>. You hear English, then a pause to <b>say it in Spanish</b>, out loud or in your head. Then you hear it slowly, then at normal speed.</p>
+    <span class="lbl">Voice</span>${voiceRow()}</div>`}
   ${UNITS.map((u, i) => {
-    const open = LESSONS.find(l => l.unit === u).idx < S.unlocked;
-    const name = `${i + 1}. ${u.title}`;
-    return `<div class="card track ${open ? "" : "locked"}">
-      ${open ? `<button class="wbtn" data-walk="${u.id}" data-name="${esc(name)}">▶</button>` : `<span class="wbtn" style="background:var(--line);box-shadow:none;color:var(--mute)">🔒</span>`}
-      <div class="t"><b>${esc(name)}</b><span class="mute small">${open ? esc(u.en) + " · about 5 min" : "Opens when you reach this lesson"}</span>
-      ${open ? `<div class="bar"><div data-wbar="${u.id}"></div></div>` : ""}</div></div>`;
+    const open = LESSONS.find(l => l.unit === u).idx < S.unlocked, name = `${i + 1}. ${u.title}`, sel = open && waOpen === u.id;
+    return `<div class="card ${open ? "" : "locked"}"${sel ? ` id="nowCard"` : ""}><div class="track">
+      ${sel ? `<img class="pic" src="art/unit-${u.id}.webp" alt="" width="72" height="72" style="width:72px;height:72px">` : open ? `<button class="wbtn" data-walk="${u.id}" data-name="${esc(name)}">▶</button>` : `<span class="wbtn" style="background:var(--line);box-shadow:none;color:var(--mute)">🔒</span>`}
+      <div class="t"><b>${esc(name)}</b><span class="mute small">${open ? `${esc(u.en)} · ${S.wpos && S.wpos[u.id] > 0 && !sel ? "tap to keep going" : `about ${Math.round(((cues(u.id).at(-1) || [420])[0]) / 60)} min`}` : "Opens when you reach this lesson"}</span></div></div>
+      ${sel ? player(u) : ""}</div>`;
   }).join("")}
   <details class="card"><summary>Audio stops when the phone locks?</summary>
     <p class="small">Open the lesson in its own page instead, then press play there:</p>
-    ${UNITS.filter(u => LESSONS.find(l => l.unit === u).idx < S.unlocked).map(u => `<p class="small" style="margin:6px 0"><a href="audio/walk-${u.id}.mp3" target="_blank" rel="noopener">${esc(u.title)}</a></p>`).join("")}</details>`;
-  app.querySelectorAll("[data-walk]").forEach(b => b.onclick = () => walkToggle(b.dataset.walk, b.dataset.name));
-  walkPaint();
+    ${UNITS.filter(u => LESSONS.find(l => l.unit === u).idx < S.unlocked).map(u => `<p class="small" style="margin:6px 0"><a href="${walkSrc(u.id)}" target="_blank" rel="noopener">${esc(u.title)}</a></p>`).join("")}</details>`;
+  app.querySelectorAll("[data-walk]").forEach(b => b.onclick = () => walkToggle(b.dataset.walk));
+  app.querySelectorAll("[data-voice]").forEach(b => b.onclick = () => { setVoice(b.dataset.voice); walk(true); if (wa.paused) play(ALL[1].id); });
+  app.querySelectorAll("[data-skip]").forEach(b => b.onclick = () => walkSeek(walkNow() + +b.dataset.skip));
+  app.querySelectorAll("[data-wrate]").forEach(b => b.onclick = () => { S.wspeed = +b.dataset.wrate; save(); walkRate(); walkMedia(); pressed(app.querySelectorAll("[data-wrate]"), x => x === b); });
+  const sk = $("#seek");
+  if (sk) {
+    sk.oninput = () => { dragging = true; walkPaint(); };
+    sk.onchange = () => { dragging = false; walkSeek(+sk.value); };
+    $("#trBtn").onclick = () => { waTr = !waTr; walk(true); };
+  }
+  const box = $("#tr");
+  if (box) {
+    ["touchstart", "wheel", "pointerdown"].forEach(ev => box.addEventListener(ev, () => trTouched = Date.now(), { passive: true }));
+    box.querySelectorAll("[data-cue]").forEach(b => b.onclick = () => { walkSeek(cues(waOpen)[+b.dataset.cue][0]); if (wa.paused) walkPlay(); });
+  }
+  trTouched = 0; walkPaint(); if (keep) window.scrollTo(0, y);
 }
 
 /* ---------------- WORDS ---------------- */
@@ -813,8 +1245,146 @@ and yes, i'll know if you cheat 😏<span class="sig">— ali</span></div>
 // Daily reminder: each time is a small calendar file; the iPhone offers to add a daily alert.
 const R_TIMES = [["0600", "6:00 AM"], ["0700", "7:00 AM"], ["0800", "8:00 AM"], ["1200", "12:00 PM"], ["1500", "3:00 PM"], ["1700", "5:00 PM"], ["1800", "6:00 PM"], ["1900", "7:00 PM"], ["2000", "8:00 PM"], ["2100", "9:00 PM"]];
 const timeLinks = list => list.map(([t, label]) => `<a href="reminders/remind-${t}.ics" data-rt="${t}" class="${S.remindAt === t ? "on" : ""}">${label}</a>`).join("");
-function hookTimes(after) {
-  app.querySelectorAll("[data-rt]").forEach(a => a.addEventListener("click", () => { S.remindAt = a.dataset.rt; S.remindAsked = true; save(); setTimeout(after, 400); }));
+function hookTimes(after, box = app) {
+  box.querySelectorAll("[data-rt]").forEach(a => a.addEventListener("click", () => { S.remindAt = a.dataset.rt; S.remindAsked = true; save(); setTimeout(after, 400); }));
+}
+
+/* ---------------- SPEAKING COACH ---------------- */
+// She says a phrase, Azure Speech (Mexican Spanish) scores every word. Works once a key is typed in under Settings.
+const REGIONS = ["eastus", "eastus2", "westus", "westus2", "westus3", "centralus", "southcentralus", "northcentralus", "westcentralus", "canadacentral", "brazilsouth", "northeurope", "westeurope", "uksouth"];
+const coachOn = () => !!PRIV.azure;
+const why = (code, text) => Object.assign(new Error(text), { code });
+let mic = null;   // the recording in progress
+const stopMic = () => { if (mic) mic.stop(); };
+async function listen(onLevel) {   // record until she stops talking, then hand back a small WAV
+  if (!navigator.mediaDevices || !window.MediaRecorder) throw why("mic", "This page can't use the microphone.");
+  const A = new (window.AudioContext || window.webkitAudioContext)(); if (A.state === "suspended") A.resume().catch(() => {});
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { A.close(); throw why("mic", e && e.name === "NotFoundError" ? "I can't find a microphone." : "The microphone is off for this app. Turn it on in your phone's Settings, then try again."); }
+  const an = A.createAnalyser(); an.fftSize = 1024; A.createMediaStreamSource(stream).connect(an);
+  const rec = new MediaRecorder(stream), parts = [], raw = new Uint8Array(an.fftSize), ended = new Promise(ok => rec.onstop = ok);
+  rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  const me = mic = { stop: () => { if (rec.state !== "inactive") rec.stop(); } }, t0 = Date.now(); let spoke = 0, last = 0, floor = .02;
+  rec.start();
+  const tick = setInterval(() => {
+    an.getByteTimeDomainData(raw); let e = 0; for (const v of raw) e += ((v - 128) / 128) ** 2; e = Math.sqrt(e / raw.length);
+    const t = Date.now(); if (t - t0 < 250) floor = Math.max(floor, Math.min(.05, e * 1.8));   // how noisy is it right now?
+    if (e > floor) { spoke = spoke || t; last = t; } onLevel(Math.min(1, e * 6));
+    if ((spoke && t - last > 1300 && t - spoke > 500) || t - t0 > 12000 || (!spoke && t - t0 > 6000)) me.stop();
+  }, 60);
+  try {
+    await ended; clearInterval(tick); stream.getTracks().forEach(x => x.stop()); onLevel(0);
+    const a = await A.decodeAudioData(await new Blob(parts, { type: rec.mimeType }).arrayBuffer());
+    return await toWav(a);
+  } catch (e) { throw why("mic", "That recording didn't work. Try once more."); }
+  finally { clearInterval(tick); if (mic === me) mic = null; A.close().catch(() => {}); }
+}
+async function toWav(a) {   // 16 kHz, one channel, 16 bit
+  const n = Math.max(1600, Math.ceil(a.duration * 16000)), O = new OfflineAudioContext(1, n, 16000), src = O.createBufferSource(); src.buffer = a; src.connect(O.destination); src.start();
+  const d = (await O.startRendering()).getChannelData(0), b = new DataView(new ArrayBuffer(44 + d.length * 2)), str = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); b.setUint32(4, 36 + d.length * 2, true); str(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, 16000, true); b.setUint32(28, 32000, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, "data"); b.setUint32(40, d.length * 2, true);
+  d.forEach((v, i) => b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+  return new Blob([b], { type: "audio/wav" });
+}
+async function judge(wav, es) {
+  const cfg = { ReferenceText: es.replace(/[¿¡]/g, ""), GradingSystem: "HundredMark", Granularity: "Word", Dimension: "Comprehensive", EnableMiscue: "True" };
+  let r, j = null;
+  try {   // the free plan checks one recording at a time, so a busy answer gets a second and third try
+    for (const wait of [0, 1200, 3000]) { if (wait) await new Promise(ok => setTimeout(ok, wait));
+    r = await fetch(`https://${PRIV.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=es-MX&format=detailed`, { method: "POST", body: wav,
+      headers: { "Ocp-Apim-Subscription-Key": PRIV.azure, "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000", Accept: "application/json", "Pronunciation-Assessment": btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))) } });
+    if (r.status !== 429 && r.status < 500) break; }
+    if (r.ok) j = await r.json();
+  } catch (e) { throw why("net", "I couldn't check that one. Look for a better signal and try again."); }
+  if (r.status === 401) throw why("key", "The coach's key isn't working. Ali can fix it in Settings.");
+  if (r.status === 403 || r.status === 429) throw why("rest", "The coach is resting. Its free minutes may be used up, so try again later.");
+  if (!r.ok) throw why("net", "The coach had a hiccup. Try again in a minute.");
+  const n = j.NBest && j.NBest[0], num = o => { const q = o && (o.AccuracyScore != null ? o : o.PronunciationAssessment) || {}; return q; };
+  if (!n || (j.RecognitionStatus !== "Success" && j.RecognitionStatus !== 0) || num(n).AccuracyScore == null || (!num(n).AccuracyScore && !/[a-záéíóúñ]/i.test(n.Lexical || ""))) throw why("quiet", "I didn't catch that one. Say it again, a little louder.");
+  const all = num(n), heard = (n.Words || []).filter(w => num(w).ErrorType !== "Insertion"), toks2 = es.split(" ").filter(t => /[a-záéíóúüñ]/i.test(t));
+  const words = toks2.map((t, i) => { const w = heard[i], q = num(w); return { t, s: !w || q.ErrorType === "Omission" ? 0 : Math.round(q.AccuracyScore || 0), missed: !w || q.ErrorType === "Omission" }; });
+  // Her own name and ali's are said the English way at home, so they never count against her.
+  const names = ["julia", "ali", (S.name || "").toLowerCase()], isName = w => names.includes(w.t.toLowerCase().replace(/[^a-záéíóúüñ]/g, "")), rest = words.filter(w => !isName(w));
+  let score = Math.round(all.PronScore != null ? all.PronScore : all.AccuracyScore);
+  if (rest.length && rest.length < words.length) { score = Math.max(score, Math.round(rest.reduce((a, w) => a + w.s, 0) / rest.length)); words.forEach(w => { if (isName(w) && !w.missed) w.s = Math.max(w.s, 90); }); }
+  return { score, words };
+}
+// One friendly tip for the weakest word.
+const SOUNDS = [[/ll/, "“ll” sounds like the y in “yes”."], [/^h/, "The h is silent."], [/j|g[eiéí]/, "That sound is a strong, breathy h."], [/ñ/, "“ñ” sounds like the ny in “canyon”."], [/rr|^r/, "Roll that r a little."],
+  [/qu/, "“qu” is just a k sound."], [/z|c[eiéí]/, "Say it like an s."], [/v/, "The v is a soft b."], [/[áéíóú]/, "Lean on the part with the accent."], [/d/, "The d is soft, almost like the th in “this”."], [/[aeiou]$/, "Keep the last vowel short and clear."]];
+const tone = s => s >= 80 ? "good" : s >= 60 ? "ok" : "bad";
+function verdict(r) {
+  const low = [...r.words].sort((a, b) => a.s - b.s)[0], w = low ? low.t.toLowerCase().replace(/[^a-záéíóúüñ]/g, "") : "", tip = low && low.s < 80 && (SOUNDS.find(([x]) => x.test(w)) || [])[1];
+  return `<div class="score ${tone(r.score)}"><b>${r.score}</b><span>${r.score >= 90 ? "¡Perfecto! 🌟" : r.score >= 80 ? "¡Muy bien!" : r.score >= 60 ? "Good! They'd understand you." : "Almost. One more time?"}</span></div>
+    <div class="heard">${r.words.map(x => `<button class="w ${tone(x.s)}" data-hear="${esc(x.t.toLowerCase().replace(/[^a-záéíóúüñ]/g, ""))}">${esc(x.t)}<small>${x.missed ? "skipped" : x.s}</small></button>`).join("")}</div>
+    <p class="small mute" style="margin:8px 0 0">${low && low.s < 80 ? `<b>${esc(low.t.replace(/[¿?¡!.,]/g, ""))}</b>: ${low.missed ? "I didn't hear this one." : tip || "Listen to it once more, then copy it."} ` : ""}Tap a word to hear it.</p>`;
+}
+// A mic button with everything around it. done(result) runs after each scored try.
+function coach(box, es, done) {
+  box.innerHTML = `<div class="coach"><button class="mic" aria-label="Start recording"><span aria-hidden="true">🎤</span></button><p class="small" role="status">Tap the mic and say it</p><div class="res"></div></div>`;
+  const b = box.querySelector(".mic"), msg = box.querySelector("p"), res = box.querySelector(".res"); let busy = false;
+  b.onclick = async () => {
+    if (busy) { stopMic(); return; }
+    busy = true; stopSay(); if (!wa.paused) wa.pause(); if (talkAudio) talkAudio.pause();
+    b.classList.add("on"); b.setAttribute("aria-label", "Stop recording"); msg.textContent = "Listening… speak now"; res.innerHTML = "";
+    try {
+      const wav = await listen(v => b.style.setProperty("--lv", v.toFixed(2)));
+      b.classList.remove("on"); b.classList.add("think"); msg.textContent = "Checking…";
+      const r = await judge(wav, es); if (!box.isConnected) return;
+      msg.textContent = r.note || "Tap the mic to try again"; res.innerHTML = verdict(r); ding(r.score >= 60);
+      res.querySelectorAll("[data-hear]").forEach(x => x.onclick = () => sayWord(x.dataset.hear, x));
+      done(r);
+    } catch (e) { if (!e.code) console.warn(e); msg.textContent = e.code ? e.message : "Something went wrong. Try again."; }
+    busy = false; b.classList.remove("on", "think"); b.style.removeProperty("--lv"); b.setAttribute("aria-label", "Start recording");
+  };
+}
+const VOICE_NOTE = "Your recording goes to Microsoft's speech service to be scored. This app doesn't keep it.";
+// Conversations out loud: the app plays everyone else, she says Julia's lines.
+function talkOut(i) {
+  const d = TALKS[i], got = []; stopTalk(); window.scrollTo(0, 0); $("#nav").classList.add("hidden");
+  const step = n => {
+    stopMic(); stopSay();
+    if (n >= d.lines.length) return end();
+    const l = d.lines[n], name = l.who === "Julia" ? (S.name || "Julia") : l.who;
+    app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><div class="bar"><div style="width:${n / d.lines.length * 100}%"></div></div></div>
+      <p class="qkind">${esc(d.title)} · ${l.me ? "your turn" : "listen"}</p>
+      <div class="talk">${d.lines.slice(Math.max(0, n - 2), n + 1).map((x, k, a) => `<div class="bub${x.me ? " me" : ""}${k === a.length - 1 ? " now" : ""}"><small>${esc(x.who === "Julia" ? (S.name || "Julia") : x.who)}</small>${esc(x.es)}${k === a.length - 1 ? `<span class="small mute" style="display:block">${esc(x.en)}</span>` : ""}</div>`).join("")}</div>
+      ${l.me ? `<div id="coach"></div><button class="btn ghost" id="hear">🔊 Hear it first</button><button class="btn hidden" id="next">Keep going</button><button class="btn ghost" id="skip">Skip this line</button>${n === d.lines.findIndex(x => x.me) ? `<p class="small hint" style="border-radius:18px">${VOICE_NOTE}</p>` : ""}`
+        : `<button class="btn" id="next">Keep going</button><button class="btn ghost" id="hear">🔊 Hear it again</button>`}`;
+    const hear = () => playClip("talk/" + d.id, String(n), l.es);
+    $("#back").onclick = () => { stopMic(); stopTalk(); talk(i); }; $("#hear").onclick = hear; $("#next").onclick = () => step(n + 1);
+    if (!l.me) return hear();
+    $("#skip").onclick = () => step(n + 1);
+    coach($("#coach"), l.es, r => { got[n] = Math.max(got[n] || 0, r.score); $("#next").classList.remove("hidden"); $("#skip").classList.add("hidden"); });
+  };
+  const end = () => {
+    const s = got.filter(x => x != null), avg = s.length ? Math.round(s.reduce((a, b) => a + b, 0) / s.length) : 0, pts = s.filter(x => x >= 60).length * 5; if (pts) addXp(pts);
+    app.innerHTML = `<p class="done-big">${avg >= 80 ? "¡Perfecto!" : avg >= 60 ? "¡Muy bien!" : "¡Órale!"}</p><div class="done-in"><h1 style="text-align:center">${s.length ? `You scored ${avg} out loud` : "You listened to the whole thing"}</h1>
+      <p class="mute" style="text-align:center">${s.length ? `${s.length} of ${d.lines.filter(x => x.me).length} lines said · +${pts} points` : "Next time, try saying one line."}</p>
+      ${s.length ? `<div class="card note-big"><b>💌 from ali</b>${esc(pick(LOVE_BIG))}</div>` : ""}<button class="btn" id="again">Do it again</button><button class="btn ghost" id="more">More conversations</button></div>`;
+    $("#again").onclick = () => talkOut(i); $("#more").onclick = () => go("talks"); if (avg >= 60) confetti();
+  };
+  pack("talk/" + d.id).catch(() => {}); step(0);
+}
+function coachCard() {
+  return `<div class="card"><b>🎤 Speaking coach</b>${coachOn() ? `<p class="small mute" style="margin:4px 0 0">✅ On. It scores your Spanish in conversations and in lessons. ${VOICE_NOTE}</p><button class="btn ghost" id="azOff">Turn it off</button>`
+    : `<p class="small mute" style="margin:4px 0 0">Scores how you say each word. It needs a free Azure key, typed in once on this phone.</p>
+    <details><summary>Turn it on</summary><input type="text" id="azKey" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Azure key" placeholder="Azure key">
+      <label class="lbl" for="azRegion">Region (it's next to the key)</label><select id="azRegion">${REGIONS.map(r => `<option>${r}</option>`).join("")}</select>
+      <button class="btn" id="azOn">Save and test</button><p class="small" id="azMsg" role="status" style="margin:0"></p></details>`}</div>`;
+}
+function coachWire() {
+  if ($("#azOff")) $("#azOff").onclick = () => { delete PRIV.azure; keepPriv(); more(); };
+  if ($("#azOn")) $("#azOn").onclick = async () => {
+    const m = $("#azMsg"), k = $("#azKey").value.trim(); if (!/^\w{30,}$/.test(k)) { m.textContent = "That doesn't look like a whole key. Copy it again."; return; }
+    PRIV.azure = k; PRIV.region = $("#azRegion").value; m.textContent = "Testing…"; let e = null;
+    const hush = new OfflineAudioContext(1, 16000, 16000).createBuffer(1, 16000, 16000);
+    try { await judge(await toWav(hush), "Hola"); } catch (x) { e = x; }   // silence: a working key answers "didn't catch that"
+    if (!e || e.code === "quiet") { keepPriv(); more(); return; }
+    delete PRIV.azure; m.textContent = e.code === "key" ? "Azure said no to that key. Check the key and the region." : e.message + (KEY === "esp-dev" ? NOT_HERE : "");
+  };
 }
 
 /* ---------------- CONVERSATIONS ---------------- */
@@ -831,7 +1401,9 @@ function talks() {
   app.querySelectorAll("[data-talk]").forEach(b => b.onclick = () => talk(+b.dataset.talk));
 }
 let talkAudio = null;
-function stopTalk() { if (talkAudio) { talkAudio.pause(); talkAudio = null; } }
+const talkSrc = {};   // conversations are small, so the whole file is loaded up front and skipping is instant
+const talkLoad = id => wholeFile(`audio/talk/${id}.mp3`).then(u => talkSrc[id] = u).catch(() => {});
+function stopTalk() { stopMic(); if (talkAudio) { talkAudio.pause(); talkAudio = null; } stopSay(); }
 function talk(i) {
   const d = TALKS[i]; stopTalk(); window.scrollTo(0, 0);
   $("#nav").classList.add("hidden");
@@ -839,22 +1411,32 @@ function talk(i) {
     <h1>${esc(d.title)}</h1><p class="mute" style="margin-top:-4px">${esc(d.scene)}</p>
     <img class="scene" src="art/talk-${d.id}.webp" alt="">
     <button class="btn" id="playAll">▶ Play the conversation</button>
+    ${rateRow(S.speed || 1, "trate")}
     <div class="talk">${d.lines.map((l, n) => `<button class="bub${l.me ? " me" : ""}" data-line="${n}"><small>${esc(l.who === "Julia" ? (S.name || "Julia") : l.who)}</small>${esc(l.es)}<span class="cheat-en">${esc(l.en)}</span></button>`).join("")}</div>
-    <p class="mute small hint">Tap any line to hear it again.</p>
-    <button class="btn gold" id="toQuiz">I listened. Ask me questions!</button>`;
+    <p class="mute small hint">Tap a line to jump to it.</p>${TIP2}
+    <button class="btn gold" id="toQuiz">I listened. Ask me questions!</button>
+    ${coachOn() ? `<button class="btn" id="toSay">🎤 My turn: say Julia's lines</button>` : ""}`;
+  if ($("#toSay")) $("#toSay").onclick = () => talkOut(i);
   $("#back").onclick = () => { stopTalk(); go("talks"); };
   const bubs = [...app.querySelectorAll(".bub")], mark = n => bubs.forEach((b, k) => b.classList.toggle("now", k === n));
+  pack("talk/" + d.id).catch(() => {}); talkLoad(d.id);
+  const idle = t => { if ($("#playAll")) $("#playAll").textContent = t; };
+  app.querySelectorAll("[data-trate]").forEach(b => b.onclick = () => { S.speed = +b.dataset.trate; save(); if (talkAudio) talkAudio.playbackRate = S.speed; say.playbackRate = S.speed; pressed(app.querySelectorAll("[data-trate]"), x => x === b); });
   app.querySelectorAll("[data-line]").forEach(b => b.onclick = () => {
-    stopTalk(); const n = +b.dataset.line; mark(n);
-    talkAudio = new Audio(`audio/d-${d.id}-${n}.mp3`); talkAudio.playbackRate = S.speed; talkAudio.play().catch(() => speakFallback(d.lines[n].es));
-    talkAudio.onended = () => mark(-1);
+    const n = +b.dataset.line;
+    if (talkAudio && !talkAudio.paused) { talkAudio.currentTime = d.lines[n].t; mark(n); return; }   // playing: skip to this line
+    stopTalk(); idle("▶ Play the conversation"); mark(n);
+    playClip("talk/" + d.id, String(n), d.lines[n].es, () => mark(-1));
   });
   $("#playAll").onclick = () => {
-    if (talkAudio && !talkAudio.paused) { stopTalk(); mark(-1); $("#playAll").textContent = "▶ Play the conversation"; return; }
-    stopTalk(); const a = talkAudio = new Audio(`audio/d-${d.id}.mp3`); a.playbackRate = S.speed;
-    $("#playAll").textContent = "❚❚ Pause";
-    a.ontimeupdate = () => { let n = -1; d.lines.forEach((l, k) => { if (a.currentTime >= l.t) n = k; }); if (!bubs[n] || !bubs[n].classList.contains("now")) { mark(n); if (bubs[n]) bubs[n].scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
-    a.onended = () => { mark(-1); $("#playAll").textContent = "▶ Play it again"; };
+    if (talkAudio) {
+      if (talkAudio.paused) { stopSay(); talkAudio.play().catch(() => {}); idle("❚❚ Pause"); } else { talkAudio.pause(); idle("▶ Keep going"); }
+      return;
+    }
+    stopSay(); const a = talkAudio = new Audio(talkSrc[d.id] || `audio/talk/${d.id}.mp3`); a.defaultPlaybackRate = a.playbackRate = S.speed || 1;
+    idle("❚❚ Pause");
+    a.ontimeupdate = () => { if (a !== talkAudio || a.paused) return; let n = -1; d.lines.forEach((l, k) => { if (a.currentTime >= l.t - .05) n = k; }); if (!bubs[n] || !bubs[n].classList.contains("now")) { mark(n); if (bubs[n]) bubs[n].scrollIntoView({ block: "nearest", behavior: "smooth" }); } };
+    a.onended = () => { mark(-1); talkAudio = null; idle("▶ Play it again"); };
     a.play().catch(() => {});
   };
   $("#toQuiz").onclick = () => { stopTalk(); talkQuiz(i, 0, 0); };
@@ -879,9 +1461,11 @@ function talkQuiz(i, k, right) {
   app.innerHTML = `<div class="xhead"><button class="x" id="back" aria-label="Back">✕</button><div class="bar"><div style="width:${k / d.questions.length * 100}%"></div></div></div>
     <p class="qkind">${esc(d.title)} · question ${k + 1} of ${d.questions.length}</p><p class="qtext">${esc(q.q)}</p>
     <button class="btn ghost" id="replay" style="margin-top:0">🔊 Hear the conversation again</button>
+    <details class="card" style="padding:4px 16px"><summary>📜 Transcript</summary>${d.lines.map((l, n) => `<button class="item" data-ql="${n}" style="width:100%;text-align:left;font:inherit"><span class="t"><span class="small mute">${esc(l.who === "Julia" ? (S.name || "Julia") : l.who)}</span><br><span class="es">${esc(l.es)}</span></span></button>`).join("")}</details>
     <div class="q-opts">${opts.map(o => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
   $("#back").onclick = () => { stopTalk(); go("talks"); };
-  $("#replay").onclick = () => { stopTalk(); talkAudio = new Audio(`audio/d-${d.id}.mp3`); talkAudio.playbackRate = S.speed; talkAudio.play().catch(() => {}); };
+  $("#replay").onclick = () => { stopTalk(); talkAudio = new Audio(talkSrc[d.id] || `audio/talk/${d.id}.mp3`); talkAudio.defaultPlaybackRate = talkAudio.playbackRate = S.speed || 1; talkAudio.play().catch(() => {}); };
+  app.querySelectorAll("[data-ql]").forEach(b => b.onclick = () => { const n = +b.dataset.ql; if (talkAudio && !talkAudio.paused) { talkAudio.currentTime = d.lines[n].t; return; } stopTalk(); playClip("talk/" + d.id, String(n), d.lines[n].es); });
   app.querySelectorAll(".opt").forEach(o => o.onclick = () => {
     const ok = o.dataset.v === q.a; ding(ok); stopTalk();
     app.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.v === q.a) x.classList.add("right"); });
@@ -890,45 +1474,171 @@ function talkQuiz(i, k, right) {
   });
 }
 
+/* ---------------- THE GIFT & ANIMATED COUPONS ---------------- */
+const rep = (n, f) => [...Array(n)].map((_, i) => f(i)).join("");
+const swirl = k => { let p = ""; for (let i = 0; i <= 26; i++) { const r = 5 + i * 1.52, a = k * 2.094 + i * .235; p += `${i ? "L" : "M"}${(120 + r * Math.cos(a)).toFixed(1)} ${(92 + r * Math.sin(a)).toFixed(1)}`; } return p; };
+const star = (x, y, r, d, c = "#fff") => `<path class="tw" style="animation-delay:-${d}s" fill="${c}" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}z"/>`;
+const heart = (x, y, s, c = "#e0284f", cls = "up", d = 0) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="${cls}" style="animation-delay:-${d}s" fill="${c}" d="M0 5C-9-6-20 5 0 20C20 5 9-6 0 5z"/></g>`;
+const bloom = (x, y, r, d) => `<g class="spin" style="--d:${d}s"><circle cx="${x}" cy="${y}" r="${r * 1.75}" fill="none"/>${rep(14, i => `<ellipse cx="${x}" cy="${y - r * 1.2}" rx="${r * .27}" ry="${r * .62}" fill="${i % 2 ? "#ffc21a" : "#f59f0a"}" style="transform-box:view-box;transform-origin:${x}px ${y}px;transform:rotate(${i * 25.7}deg)"/>`)}<circle cx="${x}" cy="${y}" r="${r * .74}" fill="#5b3210"/><circle cx="${x}" cy="${y}" r="${r * .46}" fill="#3d1f08"/></g>`;
+const cloud = (x, y, s, d, o = 0) => `<g class="drift" style="--d:${d}s;animation-delay:-${o}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".85"><ellipse rx="26" ry="11"/><circle cx="-9" cy="-8" r="11"/><circle cx="8" cy="-11" r="14"/></g></g>`;
+// One little moving picture per prize: [accent colour, svg]. Tap one and it speeds up.
+const SCENES = {
+  "☕": ["#8a4b1c", `<rect width="240" height="180" fill="#d99a4e"/><path d="M0 128h240v52H0z" fill="#c98438"/><circle cx="120" cy="96" r="80" fill="#a9682a" opacity=".45"/><circle cx="120" cy="92" r="78" fill="#fff6e4"/><circle cx="120" cy="92" r="66" fill="none" stroke="#2f6db5" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <path d="M168 74c30-8 38 22 14 34" fill="none" stroke="#fffdf6" stroke-width="13" stroke-linecap="round"/><circle cx="120" cy="92" r="55" fill="#fffdf6"/><circle cx="120" cy="92" r="47" fill="#5a2d10"/>
+    <g class="spin" style="--d:4.5s"><circle cx="120" cy="92" r="47" fill="#7b4319"/>${rep(3, k => `<path d="${swirl(k)}" fill="none" stroke="#f3d3a2" stroke-width="7" stroke-linecap="round" opacity=".92"/><path d="${swirl(k + .5)}" fill="none" stroke="#b87536" stroke-width="5" stroke-linecap="round"/>`)}</g>
+    <path d="M120 88c-7-9-19 0 0 15c19-15 7-24 0-15z" fill="#fff3dc"/>${rep(3, i => `<path class="steam" style="animation-delay:-${i}s" d="M${98 + i * 22} 72c-10-12 10-18 0-32s8-16 2-26" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`)}`],
+  "🦶": ["#7a4fb0", `<rect width="240" height="180" fill="#cfe7e3"/><path d="M0 134h240v46H0z" fill="#8fc6bd"/><rect x="34" y="112" width="172" height="56" rx="16" fill="#fffdf6"/><path d="M34 128h172M34 152h172" stroke="#e5a2bd" stroke-width="5"/>
+    ${rep(2, f => { const x = f ? 152 : 88, m = f ? 1 : -1; return `<g><path d="M${x - 25} 62c-3 26 9 34 8 60c0 26 36 26 36 0c-1-26 10-36 6-62c-4-22-46-22-50 2z" fill="#d9976b"/><ellipse cx="${x}" cy="74" rx="20" ry="13" fill="#e8b18a"/><ellipse cx="${x + 1}" cy="124" rx="13" ry="12" fill="#e8b18a"/>${rep(5, i => `<ellipse class="toe" style="animation-delay:${i * .11 + f * .3}s" cx="${x - m * (22 - i * 11)}" cy="${40 + i * i * 1.1}" rx="${8.5 - i * .9}" ry="${10.5 - i}" fill="#d9976b"/>`)}<circle class="pul" style="animation-delay:-${f * .9}s" cx="${x}" cy="98" r="19" fill="none" stroke="#fff" stroke-width="5"/></g>`; })}${heart(40, 66, .8, "#e0284f", "up", .4)}${heart(204, 74, .7, "#e0284f", "up", 1.7)}${heart(120, 60, .6, "#e0284f", "up", 2.3)}`],
+  "🍫": ["#7a3413", `<rect width="240" height="180" fill="#ffd7a8"/><circle cx="120" cy="92" r="78" fill="#ffe7c9"/><g class="bob" style="--d:2.6s"><g transform="rotate(-9 120 92)">${rep(8, i => `<g class="bite" style="animation-delay:${i * .42}s"><rect x="${62 + (i % 4) * 30}" y="${26 + Math.floor(i / 4) * 30}" width="28" height="28" rx="5" fill="#6b3413"/><rect x="${67 + (i % 4) * 30}" y="${31 + Math.floor(i / 4) * 30}" width="18" height="18" rx="4" fill="#8a4a20"/></g>`)}<path d="M56 86l8-7 8 7 8-7 8 7 8-7 8 7 8-7 8 7 8-7 8 7 8-7 8 7 8-7 8 7 8-7v72q0 7-7 7H63q-7 0-7-7z" fill="#e4007c"/><path d="M56 104h128v34H56z" fill="#ffc21a"/><text x="120" y="129" text-anchor="middle" font-size="22" font-weight="900" fill="#7a3413">¡ñam!</text></g></g>${star(36, 48, 10, .2)}${star(206, 60, 12, .9)}${star(200, 146, 9, 1.4)}`],
+  "💆": ["#b5476c", `<rect width="240" height="180" fill="#f4d9c6"/><rect x="18" y="18" width="204" height="150" rx="26" fill="#fffaf0"/><rect x="82" y="22" width="76" height="46" rx="20" fill="#cfe7e3"/><path d="M46 168c-4-54 12-84 48-92h52c36 8 52 38 48 92z" fill="#d9976b"/><path d="M120 92v60" stroke="#c07f55" stroke-width="4" stroke-linecap="round"/><path d="M40 168v-22q80-20 160 0v22z" fill="#e4007c"/><path d="M41 152q79-20 158 0" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="8 8"/>
+    <circle cx="120" cy="50" r="26" fill="#3a1f12"/><circle cx="120" cy="26" r="13" fill="#3a1f12"/><circle cx="120" cy="26" r="13" fill="none" stroke="#ffc21a" stroke-width="3"/>
+    ${[["kn", 82, 1], ["kn2", 158, -1]].map(([c, x, m]) => `<g class="${c}"><path d="M${x - m * 34} 196L${x - m * 8} 112" stroke="#9b6038" stroke-width="17" stroke-linecap="round"/><path d="M${x - m * 38} 206L${x - m * 21} 150" stroke="#1f6fb2" stroke-width="25" stroke-linecap="round"/><g fill="#9b6038"><ellipse cx="${x - m * 4}" cy="104" rx="19" ry="15"/>${rep(4, i => `<rect x="${x + m * (2 + i * 1) - 5}" y="${90 + i * 8}" width="${19}" height="7.5" rx="3.7" transform="${m < 0 ? `translate(-9 0)` : ""}"/>`)}</g></g>`).join("")}${rep(3, i => `<text class="up" style="animation-delay:-${i * .95}s" x="${168 + i * 14}" y="${62 - i * 6}" font-size="${20 + i * 3}" font-weight="900" fill="#7a4fb0">z</text>`)}`],
+  "🎬": ["#2b2f7a", `<rect width="240" height="180" fill="#1b1c4a"/><path d="M240 20L20 64v92l220 24z" fill="#fff4b8" opacity=".16"/><path d="M240 20L60 78v52l180 50z" fill="#fff4b8" opacity=".14"/>${rep(9, i => `<circle class="tw" style="animation-delay:-${i * .37}s" cx="${18 + i * 26}" cy="${12 + (i * 37) % 20}" r="2.6" fill="#ffe07a"/>`)}
+    <g><rect x="28" y="78" width="104" height="76" rx="8" fill="#15161c"/><path d="M40 104h80M40 122h52M40 138h66" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><g class="clap"><path d="M28 78V58h104v20z" fill="#fff"/><path d="M34 78l14-20h16L50 78zM66 78l14-20h16L82 78zM98 78l14-20h16l-14 20z" fill="#15161c"/></g></g>
+    ${rep(7, i => `<g class="popc" style="animation-delay:-${(i * .53) % 1.3}s"><circle cx="${158 + (i * 13) % 52}" cy="76" r="8" fill="#fff3c4"/><circle cx="${163 + (i * 13) % 52}" cy="72" r="6.5" fill="#ffe08a"/></g>`)}<path d="M146 84h70l-9 74h-52z" fill="#fff"/><path d="M146 84h14l3 74h-8zM174 84h14l-1 74h-12zM202 84h14l-9 74h-8z" fill="#d6263a"/>${rep(6, i => `<circle cx="${151 + i * 12}" cy="${83 - (i % 2) * 5}" r="8.5" fill="${i % 2 ? "#fff3c4" : "#ffe08a"}"/>`)}`],
+  "🌮": ["#c4560a", `<rect width="240" height="180" fill="#2f9e8f"/><path d="M0 0h240v14l-15 14-15-14-15 14-15-14-15 14-15-14-15 14-15-14-15 14-15-14-15 14-15-14-15 14-15-14-15 14L0 14z" fill="#ffc21a"/><ellipse cx="120" cy="154" rx="98" ry="15" fill="#1f7468"/><ellipse cx="120" cy="150" rx="92" ry="13" fill="#fff6e4"/>
+    <g class="bob" style="--d:1.2s"><path d="M46 142c0-60 32-88 74-88s74 28 74 88z" fill="#e8a33a"/><path d="M52 94c8-14 16 2 24-8s14 2 22-6 14 4 22-4 16 6 24-2 14 8 22 2 12 8 20 6l-8 22H60z" fill="#5fae3a" transform="translate(0 -18)"/>${rep(6, i => `<circle cx="${68 + i * 21}" cy="${78 - Math.sin(i / 5 * 3.14) * 14}" r="8" fill="${i % 2 ? "#d6263a" : "#7a3413"}"/>`)}<path d="M38 142c0-54 34-76 82-76s82 22 82 76q0 6-6 6H44q-6 0-6-6z" fill="#ffc65a"/>${rep(7, i => `<circle cx="${60 + i * 20}" cy="${128 - (i % 3) * 16}" r="3.4" fill="#e09a2c"/>`)}</g>
+    ${[["#7ccf4a", 74, 0], ["#fff", 100, .5], ["#d6263a", 126, 1.1], ["#7ccf4a", 150, 1.6], ["#fff", 170, 2]].map(([c, x, d]) => `<rect class="fall" style="animation-delay:-${d}s" x="${x}" y="58" width="13" height="9" rx="3" fill="${c}"/>`).join("")}`],
+  "🧹": ["#1f6fb2", `<rect width="240" height="180" fill="#bfe3f5"/><path d="M0 132h240v48H0z" fill="#e9f7ff"/><ellipse cx="120" cy="166" rx="70" ry="9" fill="#9cc9e0"/><g class="spin" style="--d:9s"><circle cx="120" cy="90" r="72" fill="#fff"/><circle cx="120" cy="90" r="64" fill="none" stroke="#1f4fa8" stroke-width="6"/>${rep(12, i => `<g style="transform-box:view-box;transform-origin:120px 90px;transform:rotate(${i * 30}deg)"><path d="M120 34q9 8 0 18q-9-10 0-18z" fill="${i % 2 ? "#1f4fa8" : "#f59f0a"}"/></g>`)}<circle cx="120" cy="90" r="34" fill="#eef7fc" stroke="#1f4fa8" stroke-width="3"/>${rep(6, i => `<g style="transform-box:view-box;transform-origin:120px 90px;transform:rotate(${i * 60}deg)"><ellipse cx="120" cy="74" rx="6" ry="12" fill="#1f4fa8"/></g>`)}<circle cx="120" cy="90" r="7" fill="#f59f0a"/></g>
+    <g class="wipe"><rect x="92" y="72" width="58" height="36" rx="10" fill="#ffd23c"/><rect x="92" y="72" width="58" height="12" rx="6" fill="#3f9a4b"/><circle cx="104" cy="96" r="3" fill="#e0ad12"/><circle cx="124" cy="98" r="4" fill="#e0ad12"/><circle cx="139" cy="93" r="3" fill="#e0ad12"/></g>${rep(8, i => `<circle class="up" style="animation-delay:-${i * .36}s" cx="${40 + i * 23}" cy="${118 + (i * 17) % 30}" r="${6 + i % 4 * 2.5}" fill="#fff" fill-opacity=".65" stroke="#7fc4e6" stroke-width="2"/>`)}${star(172, 44, 15, .3)}${star(66, 54, 11, 1.1)}`],
+  "🌻": ["#b06a00", `<rect width="240" height="180" fill="#9fd3ef"/><circle cx="204" cy="34" r="20" fill="#fff1a8"/>${cloud(40, 34, .7, 17, 4)}<path d="M0 146q60-22 120-6t120-4v44H0z" fill="#5a9a32"/>
+    ${[[62, 80, 20, 14, 0], [178, 88, 18, 12, 1], [120, 62, 27, 18, .5]].map(([x, y, r, d, o]) => `<g class="sway" style="animation-delay:-${o * 2}s;--d:${3 + o}s"><path d="M${x} ${y}q6 50 0 104" fill="none" stroke="#3f7d22" stroke-width="7"/><path d="M${x + 2} ${y + 62}q26-20 34 0q-18 14-34 0z" fill="#4f9429"/><path d="M${x + 2} ${y + 48}q-26-20-34 0q18 14 34 0z" fill="#4f9429"/>${bloom(x, y, r, d)}</g>`).join("")}
+    <g><animateMotion dur="7s" repeatCount="indefinite" path="M30 60C70 10 110 90 150 40S230 60 200 110 60 130 30 60z"/><ellipse rx="8" ry="6" fill="#ffc21a"/><path d="M-2-6v12M3-5v10" stroke="#3a2408" stroke-width="2.6"/><ellipse cx="-1" cy="-8" rx="4" ry="6" fill="#fff" opacity=".85"/></g>`],
+  "🍽️": ["#9c1f3a", `<rect width="240" height="180" fill="#3a1030"/><circle cx="120" cy="86" r="84" fill="#7a2a3a" opacity=".55"/><circle cx="120" cy="86" r="54" fill="#d9683a" opacity=".35"/><path d="M0 0h240v8H0z" fill="#ffc21a"/>${rep(6, i => `<path d="M${i * 40 + 3} 8h34v22l-6 7-6-7-5 7-6-7-5 7-6-7z" fill="${["#e4007c", "#2f9e8f", "#ffc21a", "#7a4fb0", "#5fae3a", "#e8731a"][i]}"/><circle cx="${i * 40 + 20}" cy="18" r="4.5" fill="#3a1030"/>`)}
+    <path d="M0 150h240v30H0z" fill="#fff6e4"/><path d="M0 150h240v7H0z" fill="#d6263a"/><rect x="110" y="98" width="20" height="54" rx="5" fill="#fffdf6"/><path d="M110 104q5 12 8 0z" fill="#e8e0cf"/><path class="flame" d="M120 62c16 18 12 34 0 34s-16-16 0-34z" fill="#ffb21a"/><path class="flame" style="animation-delay:-.2s" d="M120 76c8 10 6 19 0 19s-8-9 0-19z" fill="#fff4b8"/>
+    ${[["cl", 72, "#c9d94a"], ["cr", 168, "#ff7a9c"]].map(([c, x, k]) => `<g class="${c}"><path d="M${x - 24} 74h48q0 26-20 30v36h13v7h-34v-7h13v-36q-20-4-20-30z" fill="#e6f6fb" opacity=".95"/><path d="M${x - 20} 81h40q-2 16-20 18q-18-2-20-18z" fill="${k}"/><circle cx="${x + 19}" cy="73" r="8" fill="#7ccf4a" stroke="#fff" stroke-width="2"/></g>`).join("")}<g class="ping">${star(120, 72, 1, 0)}<path d="M120 50v-14M104 56l-9-10M136 56l9-10" stroke="#ffe07a" stroke-width="5" stroke-linecap="round"/></g>${heart(44, 78, .8, "#ff5f7f", "up", .3)}${heart(198, 84, .9, "#ff5f7f", "up", 1.4)}${heart(152, 60, .6, "#ff5f7f", "up", 2.2)}`],
+  "✈️": ["#d1355e", `<defs><linearGradient id="gdl" x2="0" y2="1"><stop stop-color="#ff7a59"/><stop offset=".55" stop-color="#ffb36b"/><stop offset="1" stop-color="#ffe3a1"/></linearGradient></defs><rect width="240" height="180" fill="url(#gdl)"/><g class="spin" style="--d:24s"><circle cx="120" cy="104" r="104" fill="none"/>${rep(12, i => `<path d="M120 104l-9-104h18z" fill="#fff4b8" opacity=".3" style="transform-box:view-box;transform-origin:120px 104px;transform:rotate(${i * 30}deg)"/>`)}</g><circle cx="120" cy="104" r="36" fill="#fff1b0"/>${cloud(60, 44, .9, 16, 2)}${cloud(150, 66, .6, 22, 12)}
+    <g><rect x="58" y="112" width="124" height="60" fill="#f3d9a4"/><path d="M96 112q24-34 48 0z" fill="#e8b04a"/><rect x="117" y="76" width="6" height="16" fill="#c98438"/>${[70, 158].map(x => `<rect x="${x - 14}" y="92" width="28" height="80" fill="#f8e6bd"/><path d="M${x - 14} 92L${x} 34l14 58z" fill="#f2b01e"/><path d="M${x} 24v14M${x - 5} 29h10" stroke="#7a3413" stroke-width="3"/><path d="M${x - 5} 122v-14a5 5 0 0 1 10 0v14z" fill="#a9682a"/><path d="M${x - 14} 98h28" stroke="#d9a94a" stroke-width="4"/>`).join("")}<path d="M108 172v-22a12 12 0 0 1 24 0v22z" fill="#8a4b1c"/><circle cx="120" cy="124" r="7" fill="#7fc4e6" stroke="#a9682a" stroke-width="3"/></g><path d="M0 168h240v12H0z" fill="#5a9a32"/>${rep(7, i => `<circle cx="${12 + i * 36}" cy="169" r="9" fill="#4f9429"/>`)}
+    <g class="fly2"><path d="M20 62H-60" stroke="#fff" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round" opacity=".8"/><path d="M22 60q0-9 14-9h52q14 0 20 10q-6 9-20 9H36q-12 0-14-10z" fill="#fff"/><path d="M26 54L16 34h12l14 18z" fill="#e4007c"/><path d="M58 64L42 90h13l27-26z" fill="#e4007c"/><path d="M60 52L50 36h10l18 16z" fill="#ff7ab4"/>${rep(5, i => `<circle cx="${50 + i * 10}" cy="59" r="2.6" fill="#1f6fb2"/>`)}</g>`],
+};
+const scene = e => { const s = SCENES[e]; return s ? `<svg class="sc" viewBox="0 0 240 180" aria-hidden="true">${s[1]}</svg>` : `<div style="font-size:84px;line-height:1.5" aria-hidden="true">${e}</div>`; };
+const ticket = (c, i) => `<div class="tkwrap"><div class="tk" style="--c:${(SCENES[c.e] || ["#c4560a"])[0]}"><header><span>CUPÓN</span><span>nº ${String(i + 1).padStart(3, "0")}</span></header>${scene(c.e)}<h3>${esc(c.n)}</h3><p>${esc(c.w)}</p>
+  <footer>Válido para · Good for<b>${esc(S.name)}</b>${c.d} · from ali ❤️</footer></div></div>`;
+// Lean the ticket toward her finger, and let her speed up the picture.
+function liven(box) {
+  const t = box.querySelector(".tk"), s = box.querySelector(".sc"); if (!t) return;
+  const f = t.querySelector("footer"); t.style.setProperty("--cut", (f.offsetTop + 1) / t.offsetHeight * 100 + "%");
+  t.onpointermove = e => { const r = t.getBoundingClientRect(); t.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 22 + "deg"); t.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 16 + "deg"); };
+  t.onpointerleave = t.onpointerup = t.onpointercancel = () => { t.style.setProperty("--ry", "0deg"); t.style.setProperty("--rx", "0deg"); };
+  let calm; if (s) s.onclick = e => { fx("tap2"); sparks(e.clientX, e.clientY, 26, 7); const rate = v => s.getAnimations && s.getAnimations({ subtree: true }).forEach(a => a.playbackRate = v); rate(5); clearTimeout(calm); calm = setTimeout(() => rate(1), 1500); };
+}
+// Prize sounds are real sound files, so they play even when the ringer is off, like the lessons do.
+const fxA = new Audio(), fxReady = () => pack("fx").then(p => Object.keys(p).forEach(k => clip("fx", k).then ? clip("fx", k) : 0)).catch(() => {});
+function fx(name) {
+  if (S.sounds === false) return;
+  const go2 = u => { fxA.src = u; fxA.play().catch(() => {}); }, c = clip("fx", name); typeof c === "string" ? go2(c) : c.then(go2, () => {});
+}
+/* everything that flies: confetti, petals, hearts and streaks on one canvas */
+const calmDown = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+let bits = [], cv = null, running = false;
+const COL = ["#ffc21a", "#e4007c", "#2f9e8f", "#ff7a1a", "#ffffff", "#7a4fb0", "#5fae3a"], stamps = {};
+function glyph(e) { if (stamps[e]) return stamps[e]; const c = document.createElement("canvas"); c.width = c.height = 96; const x = c.getContext("2d"); x.font = "72px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(e, 48, 52); return stamps[e] = c; }
+function sparks(x, y, n, power, faces = []) {
+  if (!cv || calmDown()) return;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.283, v = power * (.35 + Math.random()), k = Math.random();
+    bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - power * .45, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4, s: 7 + Math.random() * 9, c: pick(COL), k: faces.length && k < .16 ? glyph(pick(faces)) : k < .4 ? "streak" : k < .6 ? "petal" : "paper", life: 1, d: .006 + Math.random() * .008, w: Math.random() * 6 });
+  }
+  if (bits.length > 700) bits.splice(0, bits.length - 700);
+  if (!running) { running = true; requestAnimationFrame(draw); }
+}
+let then = 0;
+function draw(now) {
+  if (!cv || !cv.isConnected || !bits.length) { running = false; bits = cv && cv.isConnected ? bits : []; if (cv && cv.isConnected) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); then = 0; return; }
+  const q = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight, g = cv.getContext("2d"), dt = then ? Math.min(3, (now - then) / 16.7) : 1; then = now;
+  if (cv.width !== Math.round(W * q)) { cv.width = Math.round(W * q); cv.height = Math.round(H * q); }
+  g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, W, H);
+  bits = bits.filter(b => {
+    b.vx *= .985 ** dt; b.vy = b.vy * .985 ** dt + .24 * dt; b.x += (b.vx + Math.sin(b.w += .09 * dt) * .7) * dt; b.y += b.vy * dt; b.r += b.vr * dt; b.life -= b.d * dt;
+    if (b.life <= 0 || b.y > H + 40) return false;
+    g.globalAlpha = Math.min(1, b.life * 3); g.fillStyle = g.strokeStyle = b.c;
+    if (b.k === "streak") { g.lineWidth = 3.5; g.lineCap = "round"; g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx * 2.6, b.y - b.vy * 2.6); g.stroke(); return true; }
+    g.save(); g.translate(b.x, b.y); g.rotate(b.r);
+    if (b.k === "petal") { g.beginPath(); g.ellipse(0, 0, b.s * .42, b.s, 0, 0, 6.3); g.fill(); }
+    else if (b.k === "paper") { g.scale(1, Math.abs(Math.cos(b.w)) * .9 + .1); g.fillRect(-b.s / 2, -b.s * .7, b.s, b.s * 1.4); }
+    else g.drawImage(b.k, -b.s * 1.5, -b.s * 1.5, b.s * 3, b.s * 3);
+    g.restore(); return true;
+  });
+  requestAnimationFrame(draw);
+}
+const GIFT_NOTES = ["you earned it juju.\nno take backs ❤️", "ok ok a deal's a deal.\ncome collect juju", "look at you cashing in.\nworth every point ❤️", "told you you'd get here.\nnow go rub it in my face 😂", "show me this screen.\ni'm not allowed to say no ❤️"];
+const gift = $("#gift"); let giftT = [];
+const later = (ms, f) => giftT.push(setTimeout(() => { if (!gift.classList.contains("hidden")) f(); }, ms));
+function giftOpen(html, cls = "") { giftT.forEach(clearTimeout); giftT = []; bits = []; gift.className = cls; gift.innerHTML = `<div class="rays"></div><div class="ring"></div><div class="ring"></div><canvas></canvas><div class="gin">${html}</div><div class="flash"></div>`; cv = gift.querySelector("canvas"); gift.scrollTop = 0; }
+function giftClose() { giftT.forEach(clearTimeout); giftT = []; bits = []; gift.className = "hidden"; gift.innerHTML = ""; cv = null; try { fxA.pause(); } catch (e) {} if (tab === "prizes") prizes(); }
+const BOX = `<svg viewBox="0 0 240 236" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#fffbd6"/><stop offset=".4" stop-color="#ffd84a" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient></defs><ellipse class="leak" cx="120" cy="92" rx="170" ry="104" fill="url(#glow)"/><path d="M30 96h180v118q0 12-12 12H42q-12 0-12-12z" fill="#e4007c"/>${rep(12, i => `<path d="M${44 + (i % 4) * 46} ${116 + Math.floor(i / 4) * 34}l7 7-7 7-7-7z" fill="#ff7ab4"/>`)}<path d="M104 96h32v130h-32z" fill="#ffc21a"/><path class="leak" d="M26 84h188v18H26z" fill="#fffbe0"/><g class="lid"><rect x="18" y="62" width="204" height="40" rx="10" fill="#f5188f"/><path d="M104 62h32v40h-32z" fill="#ffd65a"/><path d="M120 62C70 60 58 14 86 16s32 30 34 46c2-16 6-44 34-46s16 44-34 46z" fill="#ffc21a" stroke="#e09a00" stroke-width="4"/>${rep(12, i => `<ellipse cx="120" cy="36" rx="6.5" ry="16" fill="${i % 2 ? "#ffd23c" : "#ff9d0a"}" style="transform-box:view-box;transform-origin:120px 58px;transform:rotate(${i * 30}deg)"/>`)}<circle cx="120" cy="58" r="13" fill="#5b3210"/></g></svg>`;
+function redeem(i, was) {   // three taps to open it, each one louder than the last
+  const c = S.coupons[i], now = bal(), mid = () => { const r = gift.querySelector(".gbox").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .42]; };
+  if (!wa.paused) wa.pause(); stopSay();
+  giftOpen(`<div class="gpts" id="gp">${was.toLocaleString()} points</div><p class="gsay" id="gs" role="status">¡Ábrelo!<small>Tap your gift</small></p><button class="gbox" id="gb" aria-label="Open your gift">${BOX}</button>`);
+  fx("coins"); const t0 = performance.now(), roll = () => { const k = Math.min(1, (performance.now() - t0) / 1000), el = $("#gp"); if (!el) return; el.textContent = Math.round(was + (now - was) * (1 - (1 - k) ** 3)).toLocaleString() + " points"; if (k < 1) requestAnimationFrame(roll); }; roll();
+  const b = $("#gb"); let hits = 0; b.focus({ preventScroll: true });
+  b.onclick = () => {
+    if (hits >= 3) return;
+    fx("tap" + hits); const [x, y] = mid(); hits++;
+    b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit");
+    b.style.setProperty("--leak", hits / 3); b.style.setProperty("--lift", -9 * hits + "px"); b.style.setProperty("--tilt", (hits % 2 ? -5 : 6) * (1 + hits * .3) + "deg");
+    sparks(x, y, 22 * hits, 6 + hits * 2.5); gift.classList.remove("kick"); void gift.offsetWidth; if (hits > 1) gift.classList.add("kick");
+    $("#gs").innerHTML = ["¡Otra vez!<small>Again!</small>", "¡Más fuerte!<small>Harder!</small>", "¡Ya casi!<small>Here it comes</small>"][hits - 1];
+    if (hits === 3) { later(330, () => { b.classList.remove("hit"); b.classList.add("charge"); fx("build"); }); later(930, () => { b.classList.add("gone"); won(i); }); }
+  };
+}
+function won(i) {
+  const c = S.coupons[i], H = innerHeight, W = innerWidth, f = [c.e, "❤️", "🌻"];
+  giftOpen(`<h2 class="gwin" aria-label="¡Es tuyo!">${[..."¡Es tuyo!"].map((l, k) => `<i style="--i:${k}" aria-hidden="true">${l}</i>`).join("")}</h2>${ticket(c, i)}<div class="gnote">${esc(pick(GIFT_NOTES))}\n— ali</div><button class="btn gold" id="gOk">¡Gracias!</button>`, "open kick");
+  gift.querySelector(".gin").classList.add("won"); gift.querySelector(".tkwrap").classList.add("fly"); liven(gift); fx("win");
+  sparks(W / 2, H * .44, 190, 17, f);
+  [[420, .06, .8], [620, .94, .8], [1150, .2, .35], [1500, .8, .3], [2100, .06, .85], [2300, .94, .85], [3000, .5, .25]].forEach(([t, x, y]) => later(t, () => sparks(W * x, H * y, 55, 13, f)));
+  const beat = n => { const t = gift.querySelector(".tk"); t.classList.remove("pulse"); void t.offsetWidth; t.classList.add("pulse"); sparks(W / 2, H * .4, n, 16, f); };
+  later(4080, () => beat(60)); later(4370, () => { beat(170); gift.classList.remove("kick"); void gift.offsetWidth; gift.classList.add("kick"); });   // tan-tán
+  later(6500, () => gift.classList.add("calm"));
+  $("#gOk").onclick = giftClose; setTimeout(() => $("#gOk") && $("#gOk").focus({ preventScroll: true }), 2000);
+}
+
 /* ---------------- PRIZES ---------------- */
 function prizes() {
   const b = bal(), C = S.coupons || [];
   app.innerHTML = `<h1>🎁 Premios<span class="cheat-en">Prizes</span></h1>
-  <div class="card pbal"><b>${b}</b>points to spend<p class="small mute" style="margin:6px 0 0">You get 10 points for every right answer. Trade them for treats from Ali. 💛</p></div>
+  <div class="card pbal"><b>${b.toLocaleString()}</b>points to spend<p class="small mute" style="margin:6px 0 0">You get 10 points for every right answer. Trade them for treats from ali. ❤️</p></div>
   ${PRIZES.map((p, i) => { const can = b >= p[3]; return `<div class="card prize${can ? " can" : ""}"><span class="em" aria-hidden="true">${p[0]}</span>
     <div class="t"><b>${esc(p[1])}</b><span class="small">${esc(p[2])}</span><div class="cost">${p[3].toLocaleString()} points</div>
     ${can ? "" : `<div class="bar"><div style="width:${Math.min(100, b / p[3] * 100)}%"></div></div><span class="small mute">${(p[3] - b).toLocaleString()} more to go</span>`}</div>
     ${can ? `<button class="btn" data-buy="${i}">Get it</button>` : ""}</div>`; }).join("")}
   ${C.length ? `<h2>Mis cupones<span class="cheat-en">My coupons</span></h2>` + C.map((c, i) => `<div class="card coupon${c.used ? " used" : ""}">
-    <span><b>${c.e} ${esc(c.n)}</b><br><span class="small mute">${esc(c.w)} · ${c.d}</span></span>
+    ${scene(c.e)}<span><b>${esc(c.n)}</b><br><span class="small mute">${esc(c.w)} · ${c.d}</span></span>
     ${c.used ? `<span class="small">✓ Used</span>` : `<button class="btn ghost" data-show="${i}">Show Ali</button>`}</div>`).reverse().join("") : ""}`;
+  fxReady();
   app.querySelectorAll("[data-buy]").forEach(x => x.onclick = () => askPrize(+x.dataset.buy));
   app.querySelectorAll("[data-show]").forEach(x => x.onclick = () => showCoupon(+x.dataset.show));
 }
-const pz = $("#pz"), closePz = () => { pz.classList.add("hidden"); prizes(); };
+const pz = $("#pz"), closePz = () => { pz.classList.add("hidden"); if (tab === "prizes") prizes(); };
 function askPrize(i) {
   const p = PRIZES[i];
-  $("#pzBox").innerHTML = `<div style="font-size:72px;line-height:1.1" aria-hidden="true">${p[0]}</div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p>
+  $("#pzBox").innerHTML = `<div style="width:min(260px,70%);margin:0 auto">${scene(p[0]).replace('class="sc"', 'class="sc" style="display:block;width:100%;border-radius:18px"')}</div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p>
     <p><b>${p[3].toLocaleString()} points</b> · you'll have ${(bal() - p[3]).toLocaleString()} left</p>
-    <button class="btn" id="pzYes">🎉 Yes, I want it!</button><button class="btn ghost" id="pzNo">Not yet</button>`;
+    <button class="btn gold" id="pzYes">🎁 Yes, I want it!</button><button class="btn ghost" id="pzNo">Not yet</button>`;
   pz.classList.remove("hidden"); $("#pzYes").focus();
   $("#pzNo").onclick = closePz;
   $("#pzYes").onclick = () => {
-    if (bal() < p[3]) return closePz();
+    const was = bal(); if (was < p[3]) return closePz();
     S.spent = (S.spent || 0) + p[3]; (S.coupons = S.coupons || []).push({ e: p[0], n: p[1], w: p[2], d: new Date().toLocaleDateString(), used: false }); save();
-    showCoupon(S.coupons.length - 1); confetti();
+    pz.classList.add("hidden"); redeem(S.coupons.length - 1, was);
   };
 }
 function showCoupon(i) {
   const c = S.coupons[i];
-  $("#pzBox").innerHTML = `<div class="ticket"><small>CUPÓN · COUPON</small><div class="em" aria-hidden="true">${c.e}</div><h3>${esc(c.n)}</h3><p style="margin:6px 0">${esc(c.w)}</p>
-    <p class="small" style="margin:0">Válido para / Good for: <b>${esc(S.name)}</b> · ${c.d}<br>💛 With love, Ali</p></div>
-    <p><b>Show this screen to Ali!</b></p>
-    <button class="btn" id="pzOk">¡Gracias!</button><button class="btn ghost" id="pzUse">Ali gave it to me ✓</button>`;
-  pz.classList.remove("hidden"); $("#pzOk").focus();
-  $("#pzOk").onclick = closePz;
+  giftOpen(`${ticket(c, i)}<p class="gsay" style="font-size:24px">Show this screen to ali!</p>
+    <button class="btn gold" id="gOk">¡Gracias!</button>${c.used ? "" : `<button class="btn ghost" id="gUse">Ali gave it to me ✓</button>`}`, "open calm");
+  gift.querySelector(".flash").remove(); gift.querySelector(".tkwrap").classList.add("fly"); liven(gift); fx("tap1"); sparks(innerWidth / 2, innerHeight * .4, 70, 11, [c.e, "❤️"]);
+  $("#gOk").focus({ preventScroll: true }); $("#gOk").onclick = giftClose;
   let sure = false;
-  $("#pzUse").onclick = e => { if (!sure) { sure = true; e.target.textContent = "Tap again to mark it used"; return; } c.used = true; save(); closePz(); };
+  if ($("#gUse")) $("#gUse").onclick = e => {
+    if (!sure) { sure = true; e.target.textContent = "Tap again to mark it used"; return; }
+    c.used = true; save(); $("#gUse").remove(); $("#gOk").disabled = true;
+    gift.querySelector(".tk").insertAdjacentHTML("beforeend", `<div class="stampd">¡DISFRUTADO!</div>`);
+    later(180, () => { fx("stamp"); gift.classList.remove("kick"); void gift.offsetWidth; gift.classList.add("kick"); sparks(innerWidth / 2, innerHeight * .4, 120, 13, [c.e, "❤️"]); });
+    later(2300, giftClose);
+  };
 }
 pz.onclick = e => { if (e.target === pz) closePz(); };
 
@@ -938,7 +1648,10 @@ function more() {
   <div class="card"><label for="nm"><b>Your name</b></label><input type="text" id="nm" value="${esc(S.name)}" style="margin-top:6px"></div>
   <div class="card"><b>Daily goal</b><div class="choice">${goals.map(([v, t, m]) => `<button data-goal="${v}" class="${S.goal === v ? "on" : ""}">${t}<br><span class="small">${m}</span></button>`).join("")}</div></div>
   <div class="card"><b>⏰ Daily reminder</b><p class="small mute" style="margin:4px 0 0">${S.remindAt ? `Set for ${R_TIMES.find(r => r[0] === S.remindAt)[1]}. ` : ""}Pick a time and your phone will ask to add a daily alert to your calendar. Tap <b>Add</b>. To change it later, delete the old one in your Calendar app.</p><div class="times">${timeLinks(R_TIMES)}</div></div>
-  <div class="card"><b>Voice speed</b><div class="choice">${[[.75, "🐢 Slow"], [1, "Normal"]].map(([v, t]) => `<button data-speed="${v}" class="${S.speed === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
+  <div class="card"><b>Voice</b><p class="small mute" style="margin:4px 0 0">Tap one to hear it. It's used in lessons and on the Listen tab.</p>${voiceRow()}
+    <span class="lbl">Speed in lessons</span>${rateRow(S.speed || 1, "speed")}</div>
+  ${coachCard()}
+  <div class="card"><b>💌 Send ali my progress</b><button class="btn" id="toProg" style="margin-bottom:0">See it and send it</button></div>
   <div class="card"><b>Right / wrong sounds</b><div class="choice">${[[true, "🔔 On"], [false, "🔕 Off"]].map(([v, t]) => `<button data-snd="${v}" class="${(S.sounds !== false) === v ? "on" : ""}">${t}</button>`).join("")}</div></div>
   <div class="card"><b>Back up my progress</b><p class="mute small" style="margin:4px 0 0">Progress is saved on this phone. Tap below, then paste it into Notes to keep it safe.</p>
     <button class="btn" id="copy">📋 Copy my backup</button>
@@ -950,7 +1663,9 @@ function more() {
   $("#nm").oninput = e => { S.name = e.target.value.trim() || "Julia"; save(); };
   app.querySelectorAll("[data-goal]").forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; save(); app.querySelectorAll("[data-goal]").forEach(x => x.classList.toggle("on", x === b)); });
   app.querySelectorAll("[data-snd]").forEach(b => b.onclick = () => { S.sounds = b.dataset.snd === "true"; save(); app.querySelectorAll("[data-snd]").forEach(x => x.classList.toggle("on", x === b)); ding(true); });
-  app.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => { S.speed = +b.dataset.speed; save(); app.querySelectorAll("[data-speed]").forEach(x => x.classList.toggle("on", x === b)); });
+  app.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => { S.speed = +b.dataset.speed; save(); pressed(app.querySelectorAll("[data-speed]"), x => x === b); play(ALL[1].id); });
+  app.querySelectorAll("[data-voice]").forEach(b => b.onclick = () => { setVoice(b.dataset.voice); pressed(app.querySelectorAll("[data-voice]"), x => x === b); play(ALL[1].id); });
+  $("#toProg").onclick = () => go("progress"); coachWire();
   const backup = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   $("#copy").onclick = async () => {
     try { await navigator.clipboard.writeText(backup()); $("#msg").textContent = "✅ Copied! Now open Notes and paste it."; }
@@ -990,7 +1705,7 @@ function showCount(bump) {
 }
 new MutationObserver(() => {
   cheatOff(); showCount();
-  $("#cheat").classList.toggle("hidden", !app.querySelector(".cheat-en"));
+  $("#cheat").classList.toggle("hidden", !app.querySelector(".cheat-en,.cheat-es"));
 }).observe(app, { childList: true });
 const kanye = $("#kanye");
 const closeK = () => { kanye.classList.add("hidden"); $("#cheat").focus(); };
@@ -1002,7 +1717,7 @@ $("#cheat").onclick = () => {
 };
 $("#kyes").onclick = () => {
   document.body.classList.add("cheating"); $("#cheat").classList.add("on"); $("#cheat").textContent = "🙈 Hide English";
-  S.cheats = (S.cheats || 0) + 1; save(); showCount(true); if (X && app.querySelector(".xhead")) X.cheat = X.peeked = true; closeK(); };
+  S.cheats = (S.cheats || 0) + 1; save(); showCount(true); if (X && app.querySelector(".xhead")) X.cheat = X.peeked = true; closeK(); warmWords(); };
 $("#kno").onclick = () => {
   $("#kimg").src = "kanye-happy.jpg"; $("#kimg").alt = "Happy Kanye in a mariachi hat: You're like old Kanye, straight from the soul";
   $("#ksad").classList.add("hidden"); $("#khappy").classList.remove("hidden"); $("#kok").focus();
@@ -1053,8 +1768,8 @@ $("#shame").onclick = e => { if (e.target.id === "shame") closeShame(); };
 new Image().src = "kanye-happy.jpg";
 
 /* ---------------- boot ---------------- */
-Promise.all([fetch("content.json").then(r => r.json()), fetch("dialogues.json").then(r => r.json()).catch(() => [])]).then(([units, talks]) => {
-  TALKS = talks;
+Promise.all([fetch("content.json").then(r => r.json()), fetch("dialogues.json").then(r => r.json()).catch(() => []), fetch("voices.json").then(r => r.json()).catch(() => null)]).then(([units, talks, vo]) => {
+  TALKS = talks; if (vo) { VO = vo; WORDS = new Set(vo.words); }
   UNITS = units; let idx = 0;
   UNITS.forEach(u => u.lessons.forEach((l, li) => {
     l.idx = idx; LESSONS.push({ idx, key: u.id + "-" + li, title: l.title, tip: l.tip, items: l.items, unit: u, review: !!l.review }); idx++;
